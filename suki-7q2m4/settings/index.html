@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Settings | Suki Thai Spa & Salon, Nagawara</title>
+<meta name="theme-color" content="#1f3b2c">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Suki">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="mark">ST</span>
+      <span class="brand-text">
+        <span class="brand-name">Suki Thai Spa & Salon</span>
+        <span class="brand-sub">Thai Spa &amp; Salon &middot; Nagawara</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="../first-visit/">First visit</a>
+      <a href="../book/">Book</a>
+      <a href="../gifts/">Gift vouchers</a>
+      <a href="../desk/">Front desk</a>
+      <a href="./">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="../book/">Book a treatment</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap narrow">
+    <p class="eyebrow">For the spa</p>
+    <h1 style="margin-bottom:10px">Settings</h1>
+    <p class="muted" style="font-size:19px;margin-bottom:24px">The assistant's key and the booking requests live in this phone's browser only.</p>
+
+    <div class="block">
+      <h3 style="margin-bottom:8px">Assistant key</h3>
+      <p class="small muted">Paste the key once. It stays in this browser, never in the site's code. <span id="keyState"></span></p>
+      <label for="groqKey">Groq API key</label>
+      <input id="groqKey" type="password" autocomplete="off" placeholder="gsk_...">
+      <div class="stepnav">
+        <button class="btn btn-primary" id="saveKey" type="button">Save key</button>
+        <button class="btn btn-soft" id="clearKey" type="button">Remove key</button>
+      </div>
+      <p class="formmsg" id="keyMsg"></p>
+    </div>
+
+    <div class="block">
+      <h3 style="margin-bottom:8px">Booking requests</h3>
+      <p class="small muted">Requests sent from this phone through the booking page.</p>
+      <div id="ownerList"></div>
+      <div class="stepnav">
+        <button class="btn btn-soft" id="clearReq" type="button">Clear the list</button>
+      </div>
+    </div>
+
+    <p class="tiny" style="margin-top:18px">Nothing on this page is sent anywhere. Clearing the browser's data removes the key and the list.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Suki Thai Spa & Salon</h4>
+        <p>Nagawara branch<br>Vyalikaval HBCS Layout, Nagawara,<br>Bengaluru 560045</p>
+      </div>
+      <div>
+        <h4>Reach the spa</h4>
+        <p><a href="tel:+919964127779">+91 99641 27779</a></p>
+        <p><a href="tel:+91"></a></p>
+        <p><a href="mailto:"></a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>This site does not give medical advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=4"></script>
+</body>
+</html>
