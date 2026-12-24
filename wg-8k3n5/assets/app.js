@@ -1345,7 +1345,7 @@ function load3D(cb) {
   wg3d.loading = true;
   var s = document.createElement("script");
   s.type = "module";
-  s.src = base() + "assets/three-scene.js?v=2";
+  s.src = base() + "assets/three-scene.js";
   s.onload = function () { cb(); };
   s.onerror = function () { wg3d.failed = true; document.body.classList.remove("pre3d"); };
   document.head.appendChild(s);
