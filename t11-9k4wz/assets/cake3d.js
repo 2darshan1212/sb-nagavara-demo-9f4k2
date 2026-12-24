@@ -280,7 +280,8 @@ import * as THREE from "./vendor/three.module.min.js";
 
   /* ---------- spin by finger, and a slow turn when left alone ---------- */
   var dragging = false, lastX = 0, lastY = 0, velX = 0, targetTilt = -0.06, tilt = -0.06;
-  var autoSpin = true;
+  /* still at first, so the writing on top reads; a drag starts the slow turn */
+  var autoSpin = false;
 
   function onDown(e) {
     dragging = true; autoSpin = false;
@@ -311,7 +312,7 @@ import * as THREE from "./vendor/three.module.min.js";
 
   /* ---------- the loop: only while the cake is on screen ---------- */
   var visible = false, running = false, raf = 0;
-  var slowFrames = 0, frames = 0, lastT = 0;
+  var slowFrames = 0, frames = 0, lastT = 0, idleFrames = 0;
 
   function tick(now) {
     if (!visible || document.hidden) { running = false; return; }
@@ -327,7 +328,11 @@ import * as THREE from "./vendor/three.module.min.js";
     var f = 1 + Math.sin(now * 0.012) * 0.06 + Math.sin(now * 0.031) * 0.03;
     flameLight.intensity = 0.75 * f;
 
-    renderer.render(scene, camera);
+    /* nothing moving: draw about ten frames a second instead of sixty */
+    idleFrames = (idleFrames + 1) % 6;
+    if (autoSpin || dragging || Math.abs(velX) > 0.0015 || Math.abs(tilt - cakeGroup.rotation.x) > 0.002 || idleFrames === 0) {
+      renderer.render(scene, camera);
+    }
 
     /* if the phone is struggling, drop the resolution, then give up quietly */
     frames++;
