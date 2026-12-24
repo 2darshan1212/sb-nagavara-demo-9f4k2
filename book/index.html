@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <title>Book a free demo class | S.B Coaching Centre</title>
-<link rel="stylesheet" href="../assets/style.css?v=13">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#12294a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=20">
 </head>
 <body data-base="../">
 
@@ -23,6 +26,7 @@
       <a href="../courses/">Courses</a>
       <a href="../about/">About</a>
       <a href="../contact/">Contact</a>
+      <a href="../parent/">Parent portal</a>
       <a href="../settings/">Settings</a>
     </nav>
     <div class="header-cta">
@@ -44,23 +48,41 @@
 <section class="section">
   <div class="wrap">
     <div class="grid grid-2">
-      <div class="form-card">
-        <form id="bookForm" novalidate>
-          <label for="sname">Student name</label>
-          <input id="sname" name="sname" type="text" autocomplete="off" placeholder="Full name">
+      <div class="form-card" id="bookFlow">
+        <ol class="steps">
+          <li data-step="1" class="on">Course</li>
+          <li data-step="2">Batch</li>
+          <li data-step="3">Your details</li>
+        </ol>
 
-          <label for="course">Course</label>
-          <select id="course" name="course"></select>
+        <section class="step on" data-step="1">
+          <h3>Which course?</h3>
+          <p class="small muted">Pick the class or exam your child is preparing for.</p>
+          <div class="choices" id="bkCourses"></div>
+        </section>
 
-          <label for="phone">Parent's phone number</label>
-          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="10 digit mobile number">
+        <section class="step" data-step="2">
+          <h3>Which batch?</h3>
+          <p class="small muted">Seats shown are for the current batch. Pick the one that fits school hours.</p>
+          <div class="choices" id="bkBatches"></div>
+        </section>
 
-          <label for="slot">Preferred batch time</label>
-          <select id="slot" name="slot"></select>
+        <section class="step" data-step="3">
+          <h3>Your details</h3>
+          <p class="small muted">The office replies on WhatsApp with the day and time for the demo class.</p>
+          <label for="bkName">Student name</label>
+          <input id="bkName" type="text" autocomplete="off" placeholder="Full name">
+          <label for="bkPhone">Parent's phone number</label>
+          <input id="bkPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="10 digit mobile number">
+          <label for="bkStart">Preferred start</label>
+          <input id="bkStart" type="text" autocomplete="off" placeholder="For example, next Monday">
+        </section>
 
-          <button class="btn btn-primary btn-block" type="submit">Send on WhatsApp</button>
-          <p class="formmsg" id="formMsg" role="status"></p>
-        </form>
+        <div class="stepnav">
+          <button class="btn btn-line" id="bkBack" type="button">Back</button>
+          <button class="btn btn-primary" id="bkNext" type="button">Next</button>
+        </div>
+        <p class="formmsg" id="bkMsg" role="status"></p>
       </div>
 
       <div>
@@ -102,7 +124,8 @@
       <div>
         <h4>Centre</h4>
         <p><a href="../about/">About</a></p>
-        <p><a href="../contact/">Contact</a></p>
+        <p><a href="../contact/">Contact</a>
+      <a href="../parent/">Parent portal</a></p>
         <p><a href="./">Book a demo</a></p>
         <p><a href="../settings/">Settings</a></p>
       </div>
@@ -114,7 +137,7 @@
   </div>
 </footer>
 
-<script src="../assets/config.js?v=13"></script>
-<script src="../assets/app.js?v=13"></script>
+<script src="../assets/config.js?v=20"></script>
+<script src="../assets/app.js?v=20"></script>
 </body>
 </html>
