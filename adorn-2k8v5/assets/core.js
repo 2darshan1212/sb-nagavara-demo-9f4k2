@@ -102,10 +102,18 @@ function realToday() {
   return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
 }
 
+function lastDayIso() {
+  var list = dayList(7);
+  return list[list.length - 1].iso;
+}
+
 /* state: free | taken | gone | late */
 function slotState(stylistId, day, slot, mins) {
   if (day === realToday() && slot.h <= nowHours() + 0.25) return "gone";
   if (mins && slot.h + mins / 60 > CONFIG.salon.closes) return "late";
+  /* The far end of the week is booked out, so the waitlist has somewhere to
+     show itself. Every slot state on this page is an example. */
+  if (day === lastDayIso()) return "taken";
   var h = hashOf(stylistId + "|" + day + "|" + slot.t);
   return h % 100 < 34 ? "taken" : "free";
 }

@@ -88,6 +88,71 @@ function renderSlots() {
       ? "This service takes " + minsLabel(svc.mins) + ", so the late slots are marked too late for it."
       : "The salon confirms the real slot on WhatsApp.");
   }
+  var free = 0;
+  for (var k = 0; k < CONFIG.slotTimes.length; k++) {
+    if (slotState(BOOK.stylistId, BOOK.day, CONFIG.slotTimes[k], mins) === "free") free++;
+  }
+  renderWaitlist(free, svc);
+}
+
+/* When the day is full, a name and a number is a better answer than a closed
+   tab. The place shown is only what this phone can see, and says so. */
+function renderWaitlist(free, svc) {
+  var host = document.getElementById("waitBlock");
+  if (!host) return;
+  if (free > 0) { host.innerHTML = ""; host.className = ""; return; }
+  var prior = (store("aa_requests") || []).filter(function (r) {
+    return r.kind === "waitlist" && r.day === BOOK.day && r.service === (svc ? svc.name : "");
+  }).length;
+  host.className = "wait";
+  host.innerHTML = '<h3>Nothing free that day</h3>'
+    + '<p class="small">Join the waitlist and the desk messages you the moment a slot opens. Most openings come the day before, when someone moves a booking.</p>'
+    + '<div class="form-grid two">'
+    + '<div class="field"><label for="wlName">Name</label><input id="wlName" type="text" autocomplete="name" placeholder="Your name"></div>'
+    + '<div class="field"><label for="wlPhone">Mobile</label><input id="wlPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number"></div>'
+    + "</div>"
+    + '<button class="btn btn-primary btn-block" type="button" id="wlSend">Join the waitlist on WhatsApp</button>'
+    + '<p class="tiny" style="margin-top:10px">This would be request ' + (prior + 1) + " from this phone for that day. The desk confirms your place on the list; this page cannot see the salon's queue.</p>"
+    + '<p class="formmsg" id="wlMsg"></p>';
+  var send = document.getElementById("wlSend");
+  send.addEventListener("click", function () {
+    var name = document.getElementById("wlName");
+    var phone = document.getElementById("wlPhone");
+    var msg = document.getElementById("wlMsg");
+    var bad = false;
+    if (!name.value.trim() || name.value.trim().length < 2) { name.className = "bad"; bad = true; } else name.className = "";
+    var digits = phone.value.replace(/\D/g, "").slice(-10);
+    if (!/^[6-9][0-9]{9}$/.test(digits)) { phone.className = "bad"; bad = true; } else phone.className = "";
+    if (bad) { msg.className = "formmsg"; msg.textContent = "Add your name and a 10 digit mobile number."; return; }
+    var day = null, list = days();
+    for (var i = 0; i < list.length; i++) if (list[i].iso === BOOK.day) day = list[i];
+    var ref = makeRef("WL");
+    var row = {
+      kind: "waitlist", ref: ref, name: name.value.trim(), phone: digits,
+      service: svc ? svc.name : "Any service", mins: svc ? svc.mins : 0,
+      day: BOOK.day, dayLabel: day ? day.full : BOOK.day,
+      stylist: BOOK.stylistId, stylistName: stylistById(BOOK.stylistId).name,
+      when: new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+    };
+    var saved = store("aa_requests") || [];
+    saved.unshift(row);
+    store("aa_requests", saved);
+
+    var text = "Waitlist request \u00b7 " + CONFIG.salon.full + ", Kalyan Nagar\n"
+      + "Reference: " + ref + "\n"
+      + "Service: " + row.service + (row.mins ? " (" + minsLabel(row.mins) + ")" : "") + "\n"
+      + "Day: " + row.dayLabel + "\n"
+      + "Stylist: " + row.stylistName + "\n"
+      + "Name: " + row.name + "\n"
+      + "Phone: " + row.phone + "\n"
+      + "Every slot I could see for that day was taken. Please tell me if anything opens, and my place on the list.\n"
+      + "Sent from the booking page.";
+    window.open(waLink(text), "_blank");
+    msg.className = "formmsg ok";
+    msg.innerHTML = "Joined with reference <strong>" + esc(ref) + "</strong>. If WhatsApp did not open, <a href=\"" + esc(waLink(text)) + "\" target=\"_blank\" rel=\"noopener\">open the message here</a>.";
+    send.disabled = true;
+    send.textContent = "Waitlist request sent";
+  });
 }
 
 function renderSummary() {
@@ -102,6 +167,7 @@ function renderSummary() {
     + '<div class="sum-row"><span>Service</span><strong>' + (svc ? esc(svc.name) : "Not picked") + "</strong></div>"
     + '<div class="sum-row"><span>Price</span><strong>' + (svc ? esc(money(svc.price)) : "-") + (svc ? ' <em class="tag">' + esc(CONFIG.exampleTag) + "</em>" : "") + "</strong></div>"
     + '<div class="sum-row"><span>Time taken</span><strong>' + (svc ? esc(minsLabel(svc.mins)) : "-") + "</strong></div>"
+    + (BOOK.shade ? '<div class="sum-row"><span>Shade</span><strong>' + esc(BOOK.shade) + "</strong></div>" : "")
     + '<div class="sum-row"><span>Stylist</span><strong>' + esc(st.name) + "</strong></div>"
     + '<div class="sum-row"><span>Day</span><strong>' + (day ? esc(day.full) : "-") + "</strong></div>"
     + '<div class="sum-row"><span>Slot</span><strong>' + (BOOK.slot ? esc(BOOK.slot) : "Not picked") + "</strong></div>"
@@ -134,8 +200,15 @@ function wireBooking() {
   var flow = document.getElementById("bookFlow");
   if (!flow) return;
 
-  var wanted = new URLSearchParams(location.search).get("s");
+  var params = new URLSearchParams(location.search);
+  var wanted = params.get("s");
   if (wanted && serviceById(wanted)) BOOK.serviceId = wanted;
+  var shade = params.get("shade");
+  if (shade) {
+    BOOK.shade = shade;
+    var noteEl = document.getElementById("bkNote");
+    if (noteEl && !noteEl.value) noteEl.value = "Shade: " + shade;
+  }
 
   renderServiceChoices();
   renderStylistChoices();
@@ -252,6 +325,7 @@ function sendBooking() {
     + "Name: " + row.name + "\n"
     + "Phone: " + row.phone + "\n"
     + (row.note ? "Note: " + row.note + "\n" : "")
+    + (BOOK.shade && row.note.indexOf(BOOK.shade) === -1 ? "Shade: " + BOOK.shade + "\n" : "")
     + (row.patch ? "This service needs a patch test 48 hours before.\n" : "")
     + "Sent from the booking page. Please confirm the price and the slot.";
 
@@ -356,6 +430,7 @@ function wireBridal() {
       + "Name: " + row.name + "\n"
       + "Phone: " + row.phone + "\n"
       + (row.note ? "Note: " + row.note + "\n" : "")
+    + (BOOK.shade && row.note.indexOf(BOOK.shade) === -1 ? "Shade: " + BOOK.shade + "\n" : "")
       + "Prices on the site are examples. Please send a plan and a quote.";
 
     window.open(waLink(text), "_blank");
@@ -374,6 +449,12 @@ function wireBridal() {
 function todayIso() { return realToday(); }
 
 function requestLine(r) {
+  if (r.kind === "waitlist") {
+    return '<li class="req"><div class="req-top"><strong>' + esc(r.name) + '</strong><span class="mono">' + esc(r.ref) + "</span></div>"
+      + '<p class="req-what">Waitlist \u00b7 ' + esc(r.service) + " \u00b7 " + esc(r.dayLabel) + "</p>"
+      + '<p class="req-when">' + esc(r.phone) + " &middot; asked " + esc(r.when) + "</p>"
+      + '<p class="req-act"><a class="link" href="' + esc("https://wa.me/91" + r.phone) + '" target="_blank" rel="noopener">Reply on WhatsApp</a></p></li>';
+  }
   if (r.kind === "enquiry") {
     return '<li class="req"><div class="req-top"><strong>' + esc(r.name) + '</strong><span class="mono">' + esc(r.ref) + "</span></div>"
       + '<p class="req-what">' + esc(r.event) + " \u00b7 " + esc(r.dateLabel) + " \u00b7 " + r.people + " people</p>"
@@ -416,6 +497,7 @@ function renderDesk() {
   }
 
   var later = saved.filter(function (r) { return r.kind === "booking" && r.day !== today; });
+  var waits = saved.filter(function (r) { return r.kind === "waitlist"; });
   var upcoming = "";
   if (later.length) {
     upcoming = '<h2 class="sub">Coming up</h2><ul class="req-list">' + later.map(requestLine).join("") + "</ul>";
@@ -433,6 +515,7 @@ function renderDesk() {
     + '<h2 class="sub">By stylist</h2>'
     + '<div class="desk-grid">' + columns + "</div>"
     + upcoming
+    + (waits.length ? '<h2 class="sub">Waitlist</h2><ul class="req-list">' + waits.map(requestLine).join("") + "</ul>" : "")
     + '<h2 class="sub">Requests that came in</h2>'
     + (saved.length ? '<ul class="req-list">' + saved.map(requestLine).join("") + "</ul>"
       : '<p class="empty">No requests yet. A booking or a bridal enquiry sent from this phone appears here with its reference, even after the salon has closed.</p>')
