@@ -361,3 +361,13 @@ input.bad,select.bad{box-shadow:inset 0 0 0 2px #a8341b}
 .brainlist li:last-child{border-bottom:0}
 .braintotal{display:flex;justify-content:space-between;font-family:var(--head);font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--olive);margin:10px 0 12px;padding-top:8px;border-top:2px solid var(--olive)}
 @media(min-width:720px){.sheet{align-items:center}.sheet-in{border-radius:18px}}
+
+/* ---------- the 3D plate ---------- */
+.plate3d{width:100%;height:300px;display:none;border-radius:var(--r);overflow:hidden;touch-action:none}
+body.has3d .plate3d{display:block}
+body.has3d #plate{display:none}
+body.has3d .plate-hint{display:block}
+.plate-hint{display:none;font-size:12.5px;color:var(--ink-3);text-align:center;margin:6px 0 0}
+.dish3d{height:190px;border-radius:var(--r);overflow:hidden;background:var(--ivory-2);margin-top:12px;touch-action:none}
+.dish3d.off{display:none}
+@media(min-width:720px){.plate3d{height:340px}}
