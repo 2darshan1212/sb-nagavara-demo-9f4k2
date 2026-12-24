@@ -130,3 +130,24 @@ var CONFIG = {
     }
   }
 };
+
+/* Aromas: choosing one changes the page's accent and nudges the suggestion. */
+CONFIG.aromas = [
+  { id: "lemongrass", name: "Lemongrass", note: "Bright and clean", ink: "#4a6b3d", soft: "#eef3e3", accent: "#6b8f3d", leans: "thai-dry" },
+  { id: "sandalwood", name: "Sandalwood", note: "Warm and woody", ink: "#6b4a2f", soft: "#f4ece2", accent: "#a06a3c", leans: "balinese" },
+  { id: "lavender", name: "Lavender", note: "Soft and quiet", ink: "#4b4566", soft: "#efecf5", accent: "#7a6f9c", leans: "swedish" },
+  { id: "eucalyptus", name: "Eucalyptus", note: "Cool and clear", ink: "#2f5a55", soft: "#e8f1ef", accent: "#3f7f76", leans: "deep-tissue" }
+];
+
+/* Stamp card and referral. */
+CONFIG.loyalty = {
+  needed: 5,
+  reward: "The sixth massage is free.",
+  line: "Five massages, the sixth on the house. The card stays on this phone."
+};
+
+/* The two messages the front desk schedules after a booking. */
+CONFIG.followUpLoop = [
+  { when: "The day before", head: "Reminder on WhatsApp", text: "A gentle reminder of your {treatment} tomorrow at {slot} at The Magic Hand, Nagavara. Reply here if you need to move it." },
+  { when: "The evening after", head: "Review ask", text: "Thank you for coming today. If the hour helped, a short review helps the Nagavara branch get found. Reply with one line and we will add it." }
+];
