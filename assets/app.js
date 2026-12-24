@@ -17,20 +17,21 @@ function money(c) { return '<span class="slot">' + esc(c.fee) + "</span>"; }
 /* ---- navigation: mark the current page, open the menu on phones ---- */
 function markNav() {
   var path = location.pathname.replace(/index\.html$/, "");
+  var rootEl = document.querySelector("a.brand");
+  var rootPath = rootEl ? new URL(rootEl.getAttribute("href"), location.href).pathname.replace(/index\.html$/, "") : "/";
   var links = document.querySelectorAll(".nav a");
+  var best = null, bestLen = -1;
   for (var i = 0; i < links.length; i++) {
     var href = links[i].getAttribute("href");
     if (!href) continue;
     var target = new URL(href, location.href).pathname.replace(/index\.html$/, "");
-    var on = target === path;
-    if (!on && target !== "/" && path.indexOf(target) === 0) on = true;
-    if (on) links[i].className = "on";
+    var hit = (target === path) || (target !== rootPath && path.indexOf(target) === 0);
+    if (hit && target.length > bestLen) { best = links[i]; bestLen = target.length; }
   }
+  if (best) best.className = "on";
   var btn = document.querySelector(".menu-btn");
   var nav = document.querySelector(".nav");
-  if (btn && nav) {
-    btn.addEventListener("click", function () { nav.classList.toggle("open"); });
-  }
+  if (btn && nav) btn.addEventListener("click", function () { nav.classList.toggle("open"); });
 }
 
 /* ---- home page: course cards ---- */
