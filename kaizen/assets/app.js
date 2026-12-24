@@ -317,12 +317,17 @@ function isMuted() {
   try { return localStorage.getItem("sb_mute") === "1"; } catch (e) { return false; }
 }
 
-/* Pick a real installed voice. On Android, asking for a language with no
-   installed voice gives silence, so fall back rather than fail. */
-function pickVoice(lang) {
-  var synth = window.speechSynthesis;
-  var voices = [];
-  try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+/* Speech: pick a real installed voice, wait for the voice list when Chrome
+   has not loaded it yet, and never speak into a language with no voice. */
+var currentUtterance = null;
+var voicesReady = false;
+
+function voiceList() {
+  try { return window.speechSynthesis.getVoices() || []; } catch (e) { return []; }
+}
+
+function pickVoice(lang, voices) {
+  voices = voices || voiceList();
   if (!voices.length) return null;
   var want = String(lang || "en-IN").toLowerCase();
   var base = want.split("-")[0];
@@ -333,19 +338,42 @@ function pickVoice(lang) {
   return voices[0];
 }
 
-/* Warm the speech engine up inside a real tap. Android will not speak a
-   reply that is produced after an await unless the engine was started here. */
+function speechAvailable() {
+  return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== "undefined");
+}
+
+function setVoiceState() {
+  var el = document.getElementById("chatVoice");
+  if (!el) return;
+  if (!speechAvailable()) {
+    el.textContent = "Voice: not available in this browser. Answers show as text.";
+    el.className = "chat-note warn";
+    return;
+  }
+  if (isMuted()) {
+    el.textContent = "Voice: off. Tap the speaker to turn it back on.";
+    el.className = "chat-note";
+    return;
+  }
+  var v = pickVoice(currentSpeechLang(), voiceList());
+  el.textContent = v ? ("Voice: on, " + (v.name || v.lang) + ".") : "Voice: on. Loading the phone's voices\u2026";
+  el.className = "chat-note";
+}
+
+/* Warm the engine inside a real tap: Android will not speak a reply that
+   arrives after an await unless the engine was started from the gesture. */
 function primeSpeech() {
-  if (!window.speechSynthesis) return;
+  if (!speechAvailable()) return;
   try {
     window.speechSynthesis.getVoices();
     if (!primeSpeech.done) {
       primeSpeech.done = true;
-      var warm = new SpeechSynthesisUtterance(" ");
+      var warm = new window.SpeechSynthesisUtterance(" ");
       warm.volume = 0;
       warm.lang = currentSpeechLang();
       var wv = pickVoice(warm.lang);
-      if (wv) warm.voice = wv;
+      if (wv) { warm.voice = wv; warm.lang = wv.lang || warm.lang; }
+      currentUtterance = warm;
       window.speechSynthesis.speak(warm);
     }
   } catch (e) {}
@@ -358,37 +386,54 @@ function speakNote(msg) {
   note.className = "chat-note warn";
 }
 
-function speak(text) {
-  if (!text) return;
-  if (isMuted()) return;
-  if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") {
-    speakNote("This browser cannot speak out loud. The answer is above as text.");
+function speakAttempt(text, lang, tries) {
+  var synth = window.speechSynthesis;
+  var voices = voiceList();
+  if (!voices.length && tries < 4) {
+    /* Chrome on Android fills the list after voiceschanged; give it a moment. */
+    window.setTimeout(function () { speakAttempt(text, lang, tries + 1); }, 350);
     return;
   }
-  var synth = window.speechSynthesis;
   try {
-    var lang = currentSpeechLang();
     var u = new window.SpeechSynthesisUtterance(String(text));
-    var voice = pickVoice(lang);
-    if (voice) { u.voice = voice; u.lang = voice.lang || lang; } else { u.lang = lang; }
+    var v = pickVoice(lang, voices);
+    if (v) { u.voice = v; u.lang = v.lang || lang; } else { u.lang = lang; }
     u.rate = 0.95;
     u.pitch = 1;
     u.volume = 1;
+    var started = false;
+    u.onstart = function () { started = true; };
     u.onerror = function (ev) {
-      var err = ev && ev.error ? ev.error : "";
+      var err = (ev && ev.error) ? ev.error : "";
       if (err && err !== "interrupted" && err !== "canceled") {
         speakNote("The phone blocked the spoken reply (" + err + "). The answer is above as text.");
       }
     };
-    /* cancel() immediately before speak() is swallowed on Chrome for Android. */
+    u.onend = function () {
+      currentUtterance = null;
+      if (!started) speakNote("The phone did not play the spoken reply. The answer is above as text.");
+    };
+    currentUtterance = u;
     if (synth.speaking || synth.pending) synth.cancel();
     window.setTimeout(function () {
-      try { synth.resume(); synth.speak(u); } catch (e) { speakNote("The phone could not speak the reply. The answer is above as text."); }
+      try { synth.resume(); synth.speak(u); }
+      catch (e) { speakNote("The phone could not speak the reply. The answer is above as text."); }
     }, 80);
   } catch (e) {
     speakNote("The phone could not speak the reply. The answer is above as text.");
   }
 }
+
+function speak(text) {
+  if (!text) return;
+  if (isMuted()) return;
+  if (!speechAvailable()) {
+    speakNote("This browser cannot speak out loud. The answer is above as text.");
+    return;
+  }
+  speakAttempt(text, currentSpeechLang(), 0);
+}
+
 
 function buildChat() {
   var fab = document.createElement("button");
@@ -403,6 +448,7 @@ function buildChat() {
     + '<div class="chat-tools">'
     + '<button class="chat-mute" type="button" id="chatMute" aria-label="Mute replies">\ud83d\udd07</button>'
     + '<button class="chat-close" type="button" aria-label="Close">&times;</button></div></div>'
+    + '<p class="chat-note" id="chatVoice" style="margin:8px 16px 0;font-size:12px"></p>'
     + '<div class="chat-body" id="chatBody"></div>'
     + '<p class="chat-note" id="chatNote"></p>'
     + '<button class="chat-book" type="button" id="chatBook">Book a free demo class</button>'
@@ -420,6 +466,10 @@ function buildChat() {
   var input = document.getElementById("chatInput");
 
   if (isMuted()) mute.textContent = "\ud83d\udd08";
+  setVoiceState();
+  if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
+    window.speechSynthesis.addEventListener("voiceschanged", function () { voicesReady = true; setVoiceState(); });
+  }
 
   fab.addEventListener("click", function () {
     primeSpeech();
@@ -444,6 +494,7 @@ function buildChat() {
     var m = !isMuted();
     try { localStorage.setItem("sb_mute", m ? "1" : "0"); } catch (e) {}
     mute.textContent = m ? "\ud83d\udd08" : "\ud83d\udd07";
+    setVoiceState();
     if (m && window.speechSynthesis) window.speechSynthesis.cancel();
   });
 
