@@ -516,6 +516,15 @@ function callGroq(messages) {
 
 /* ---- keep repeated contact details in sync with CONFIG ---- */
 function fillConfig() {
+  var bn = document.querySelector(".brand-name");
+  if (bn) bn.textContent = CONFIG.centre.name;
+  var bs = document.querySelector(".brand-sub");
+  if (bs) bs.textContent = CONFIG.centre.area.split(",")[0];
+  var fh = document.querySelector(".footer-grid h4");
+  if (fh) fh.textContent = CONFIG.centre.name;
+  if (!document.getElementById("coursePage")) {
+    document.title = CONFIG.centre.name + " | " + CONFIG.centre.tagline;
+  }
   var tb = document.querySelector(".trustbar-in");
   if (tb) {
     tb.innerHTML = '<div class="trust-item"><strong>' + esc(CONFIG.centre.rating) + '</strong> <span class="stars">\u2605\u2605\u2605\u2605\u2605</span> <span>' + esc(CONFIG.centre.reviews) + ' Google reviews</span></div>'
