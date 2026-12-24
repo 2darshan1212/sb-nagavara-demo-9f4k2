@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>The Magic Hand Thai Wellness Spa, Nagavara</title>
+<meta name="description" content="Thai massage and wellness spa in Nagavara, Bengaluru. Swedish, aroma, deep tissue, Thai dry, Balinese and foot massage.">
+<meta name="theme-color" content="#1f3b2c">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body data-base="">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="./">
+      <span class="mark">MH</span>
+      <span class="brand-text">
+        <span class="brand-name">The Magic Hand</span>
+        <span class="brand-sub">Thai Wellness Spa &middot; Nagavara</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="./">Home</a>
+      <a href="first-visit/">First visit</a>
+      <a href="book/">Book</a>
+      <a href="gifts/">Gift vouchers</a>
+      <a href="desk/">Front desk</a>
+      <a href="settings/">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="book/">Book a treatment</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hook">
+      <p class="eyebrow" style="color:#cfdccf">Nagavara &middot; next to Manyata Tech Park</p>
+      <h1>Nine hours at a desk?</h1>
+      <p>Then it is probably your neck and shoulders. Three taps and we will tell you which massage to book, and take the booking on WhatsApp.</p>
+      <button class="btn btn-soft btn-block" type="button" id="hookStart" onclick="startQuizNeck()">Start with the quiz</button>
+      <p class="small" style="margin:14px 0 0;color:#cfdccf">Neck and shoulders already picked for you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quiz">
+  <div class="wrap">
+    <div class="quiz" id="quiz">
+      <h2>What do you need today?</h2>
+      <p class="hint">Three taps. No typing.</p>
+      <div class="qdots" id="quizDots"><span class="on"></span><span></span><span></span></div>
+      <div id="quizSteps">
+        <div class="qstep on" data-q="1">
+          <h3>Where does it hurt, or where do you feel it most?</h3>
+          <div class="opts" id="qAreas"></div>
+        </div>
+        <div class="qstep" data-q="2">
+          <h3>How does it feel?</h3>
+          <div class="opts" id="qFeelings"></div>
+        </div>
+        <div class="qstep" data-q="3">
+          <h3>When was your last massage?</h3>
+          <div class="opts" id="qLast"></div>
+        </div>
+      </div>
+      <div class="result" id="quizResult"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-sand">
+  <div class="wrap">
+    <p class="eyebrow">Choose your scent</p>
+    <h2 style="margin-bottom:8px">The room smells of one thing</h2>
+    <p class="muted" style="font-size:19px;margin-bottom:22px">Pick one and the page takes its colour. Your booking carries the same scent to the therapist.</p>
+    <div class="aromas" id="aromaList"></div>
+    <p class="small" id="aromaNote" style="margin-top:16px"></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="calm">
+      <h2>Thirty seconds, here</h2>
+      <p>Breathe with the ring, slowly, in and out. Press start when you are ready. You can stop at any time.</p>
+      <div class="ring-wrap"><div class="ring" id="calmRing"></div></div>
+      <p class="count" id="calmCount">30</p>
+      <p><button class="btn btn-primary" type="button" id="calmStart" onclick="startCalm()">Start the thirty seconds</button>
+      <button class="btn btn-ghost" type="button" id="calmStop" style="display:none" onclick="stopCalm(false)">Stop</button></p>
+      <div class="after" id="calmAfter">
+        <p style="font-family:var(--serif);font-size:23px;color:var(--forest);margin:18px 0 14px">That was thirty seconds. The full hour is downstairs.</p>
+        <a class="btn btn-primary btn-block" href="book/">Book the hour</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="stampcard" id="stampCard"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">The menu</p>
+    <h2 style="margin-bottom:10px">What the spa does</h2>
+    <p class="muted" style="font-size:19px;margin-bottom:24px">Six treatments. Prices and times shown here are examples; the spa confirms both when you book.</p>
+    <div id="menuList"></div>
+  </div>
+</section>
+
+<section class="band-forest">
+  <div class="wrap narrow center">
+    <h2>Not sure which one?</h2>
+    <p style="font-size:19px;margin:14px 0 22px">Take the quiz above, or call the spa and describe the day you have had.</p>
+    <a class="btn btn-soft" href="tel:+919902228669">Call +91 99022 28669</a>
+    <p class="small" style="margin-top:14px;color:#cfdccf">This is the brand's published line. The Nagavara branch does not have its own number yet.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="block-sand">
+      <h2 style="margin-bottom:10px">Before your first visit</h2>
+      <p style="font-size:19px">What happens when you walk in, what to wear, and whether to choose oil or dry. Two minutes of reading, so the first visit is not a guess.</p>
+      <p style="margin-top:18px"><a class="btn btn-soft" href="first-visit/">Read the first-visit page</a></p>
+    </div>
+    <div class="block-sand" style="margin-top:16px">
+      <h2 style="margin-bottom:10px">Gift a session</h2>
+      <p style="font-size:19px">Pick an amount, write a line, and you get a voucher with a code to send on WhatsApp.</p>
+      <p style="margin-top:18px"><a class="btn btn-soft" href="gifts/">Make a gift voucher</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>The Magic Hand Thai Wellness Spa</h4>
+        <p>Nagavara branch<br>Vyalikaval HBCS Layout, Nagavara,<br>Bengaluru 560045</p>
+      </div>
+      <div>
+        <h4>Reach the spa</h4>
+        <p><a href="tel:+919902228669">+91 99022 28669</a></p>
+        <p><a href="tel:+918105229002">+91 81052 29002</a></p>
+        <p><a href="mailto:themagichandstws@gmail.com">themagichandstws@gmail.com</a></p>
+        <p class="tiny">Both numbers and the email are the brand's published lines, not a Nagavara number.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="first-visit/">First visit</a></p>
+        <p><a href="book/">Book a treatment</a></p>
+        <p><a href="gifts/">Gift vouchers</a></p>
+        <p><a href="desk/">Front desk</a></p>
+        <p><a href="settings/">Settings</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Prices, durations, time slots and opening hours on this site are examples. The spa confirms the real price and timing when you book.</p>
+      <p>This site does not give medical advice. If you are pregnant, injured or on medication, call the spa first and speak to the therapist.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/config.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
