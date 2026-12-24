@@ -33,7 +33,7 @@ const LENGTHS = [
 let state = { shade: SHADES[0], length: LENGTHS[1] };
 
 /* ---------- the scene ---------- */
-let renderer, scene, camera, display, mats = {}, tips = [];
+let renderer, scene, camera, display, mats = {}, matsMirror = {}, tips = [];
 let dragging = false, lastX = 0, lastY = 0, idleT = 0, targetY = -0.34;
 function clampY(v) { return Math.max(-1.4, Math.min(1.4, v)); }
 let reduced = false;
@@ -70,20 +70,21 @@ function makeEnvironment(renderer) {
   return env;
 }
 
-/* An almond nail tip: an oval that narrows to a soft point at the free edge,
-   flattened at the back. Unit radius, base at y = -1, tip at y = +1, so a
-   length change grows the free edge and nothing else. */
+/* A nail tip: a shallow dome, widest just below the free edge, flat at the
+   cuticle, with a soft arc across the top instead of a point. Unit radius,
+   base at y = -0.62, free edge near y = +0.74. */
 function tipGeometry() {
-  const g = new THREE.SphereGeometry(1, 30, 24);
+  const g = new THREE.SphereGeometry(1, 32, 26);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), y0 = p.getY(i), z = p.getZ(i);
-    const y = y0 < -0.52 ? -0.52 + (y0 + 0.52) * 0.14 : y0;
-    const t = Math.max(0, y);
-    const k = 1 - 0.44 * Math.pow(t, 1.9);
-    p.setX(i, x * k);
+    const x0 = p.getX(i), y0 = p.getY(i), z0 = p.getZ(i);
+    const t = (y0 + 1) / 2;
+    let y = y0 < -0.62 ? -0.62 + (y0 + 0.62) * 0.10 : y0;
+    if (y > 0.42) y = 0.42 + (y - 0.42) * 0.22;
+    const wf = 0.86 + 0.30 * Math.sin(Math.PI * Math.min(1, t * 1.05));
+    p.setX(i, x0 * wf);
     p.setY(i, y);
-    p.setZ(i, z < 0 ? z * 0.30 : z);
+    p.setZ(i, z0 * 0.50);
   }
   g.computeVertexNormals();
   return g;
@@ -101,31 +102,34 @@ function bottleProfile(scale) {
   ].map(function (q) { return new THREE.Vector2(q[0] * scale, q[1]); });
 }
 
-function buildArrangement(mats) {
+function buildArrangement(m, opts) {
+  opts = opts || {};
   const group = new THREE.Group();
 
   /* Plinth: a dark glossy slab the arrangement stands on. */
-  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.92, 0.13, 64), mats.plinth);
-  plinth.position.y = -0.07;
-  plinth.receiveShadow = true;
-  group.add(plinth);
+  if (opts.plinth !== false) {
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.92, 0.13, 64), m.plinth);
+    plinth.position.y = -0.07;
+    plinth.receiveShadow = true;
+    group.add(plinth);
+  }
 
   const bottle = new THREE.Group();
   bottle.position.set(-0.06, 0, -0.06);
   bottle.scale.set(0.84, 1.16, 0.80);
 
-  const liquid = new THREE.Mesh(new THREE.LatheGeometry(bottleProfile(0.90), 56), mats.liquid);
+  const liquid = new THREE.Mesh(new THREE.LatheGeometry(bottleProfile(0.90), 56), m.liquid);
   liquid.position.y = 0.02;
   liquid.castShadow = true;
   bottle.add(liquid);
 
-  const glass = new THREE.Mesh(new THREE.LatheGeometry(bottleProfile(1.0), 56), mats.glass);
+  const glass = new THREE.Mesh(new THREE.LatheGeometry(bottleProfile(1.0), 56), m.glass);
   glass.castShadow = false;
   glass.renderOrder = 2;
   bottle.add(glass);
 
   /* Neck and cap. */
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.118, 0.132, 0.10, 40), mats.cap);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.118, 0.132, 0.10, 40), m.cap);
   neck.position.y = 0.700;
   neck.castShadow = true;
   bottle.add(neck);
@@ -134,7 +138,7 @@ function buildArrangement(mats) {
     [0.001, 0.000], [0.150, 0.004], [0.156, 0.030], [0.156, 0.300],
     [0.148, 0.360], [0.110, 0.410], [0.001, 0.418]
   ].map(function (q) { return new THREE.Vector2(q[0], q[1]); });
-  const cap = new THREE.Mesh(new THREE.LatheGeometry(capProfile, 48), mats.cap);
+  const cap = new THREE.Mesh(new THREE.LatheGeometry(capProfile, 48), m.cap);
   cap.position.y = 0.742;
   cap.castShadow = true;
   bottle.add(cap);
@@ -144,17 +148,17 @@ function buildArrangement(mats) {
   /* Five almond tips standing in a fan in front of the bottle, the way a
      shade display sits in a salon window. */
   const xs = [-0.52, -0.26, 0.0, 0.26, 0.52];
-  const hs = [0.108, 0.122, 0.130, 0.122, 0.108];
+  const hs = [0.118, 0.132, 0.140, 0.132, 0.118];
   for (let i = 0; i < xs.length; i++) {
-    const holder = new THREE.Mesh(new THREE.CylinderGeometry(0.050, 0.058, 0.022, 28), mats.cap);
+    const holder = new THREE.Mesh(new THREE.CylinderGeometry(0.050, 0.058, 0.022, 28), m.cap);
     holder.position.set(xs[i], 0.011, 0.36 + Math.abs(xs[i]) * 0.10);
     holder.receiveShadow = true;
     holder.castShadow = true;
     group.add(holder);
 
-    const tip = new THREE.Mesh(TIP_GEO.geo, mats.tip);
+    const tip = new THREE.Mesh(TIP_GEO.geo, m.tip);
     const hy = hs[i];
-    tip.scale.set(0.064, hy, 0.015);
+    tip.scale.set(0.056, hy, 0.026);
     tip.position.set(xs[i], 0.022 + hy, 0.36 + Math.abs(xs[i]) * 0.10);
     tip.rotation.y = -xs[i] * 0.45;
     tip.rotation.z = -xs[i] * 0.10;
@@ -162,7 +166,7 @@ function buildArrangement(mats) {
     tip.userData.baseScaleY = hy;
     tip.userData.baseY = tip.position.y;
     group.add(tip);
-    tips.push(tip);
+    if (opts.track !== false) tips.push(tip);
   }
 
   return group;
@@ -260,18 +264,36 @@ function init() {
   });
 
   mats.plinth = new THREE.MeshPhysicalMaterial({
-    color: 0x060404,
-    roughness: 0.52,
-    metalness: 0.06,
-    clearcoat: 0.45,
-    clearcoatRoughness: 0.22,
-    envMapIntensity: 0.8
+    color: 0x060505,
+    roughness: 0.28,
+    metalness: 0.10,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.14,
+    envMapIntensity: 0.28
   });
 
   TIP_GEO.geo = tipGeometry();
 
+  /* A mirrored copy sits just under the lacquer surface: the reflection of
+     the bottle and the tips on the plinth. */
+  const reflMat = new THREE.MeshBasicMaterial({
+    color: state.shade.hex,
+    transparent: true,
+    opacity: 0.20,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    depthTest: false
+  });
+  const matsM = { tip: reflMat, liquid: reflMat, glass: reflMat, cap: reflMat, plinth: reflMat };
+  matsMirror = { tip: reflMat, liquid: reflMat };
+
   display = new THREE.Group();
-  display.add(buildArrangement(mats));
+  display.add(buildArrangement(mats, { plinth: true, track: true }));
+  const mirror = buildArrangement(matsM, { plinth: false, track: false });
+  mirror.scale.y = -0.26;
+  mirror.position.y = 0.001;
+  mirror.traverse(function (o) { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; o.renderOrder = 1; } });
+  display.add(mirror);
   display.rotation.set(0.03, -0.34, 0);
   scene.add(display);
 
