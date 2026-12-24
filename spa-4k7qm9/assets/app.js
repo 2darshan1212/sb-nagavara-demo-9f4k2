@@ -6,6 +6,13 @@ var REQ_STORE = "mh_requests";
 function esc(s) {
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+/* installable: register the offline shell from the spa root */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register(base() + "sw.js", { scope: base() || "./" }).catch(function () {});
+  });
+}
+
 function base() {
   var b = document.body.getAttribute("data-base");
   return b == null ? "" : b;
@@ -246,7 +253,7 @@ function renderFigure() {
   for (var i = 0; i < parts.length; i++) {
     var a = parts[i].getAttribute("data-area");
     var on = area === "whole" || (area && a === area);
-    parts[i].setAttribute("class", on ? "part on" : "part");
+    if (on) { parts[i].classList.add("on"); } else { parts[i].classList.remove("on"); }
   }
   var cap = document.getElementById("figureCap");
   if (cap) {
@@ -383,32 +390,101 @@ function ensureBookingUI() {
 
 /* ---- one set of line drawings, same stroke, same palette ---- */
 function art(kind) {
-  var open = '<svg class="art" viewBox="0 0 100 80" aria-hidden="true">';
-  var close = "</svg>";
-  var g = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
-  var body = "";
-  if (kind === "lying") {
-    body = '<path d="M12 58 H88" ' + g + '/><circle cx="26" cy="42" r="9" ' + g + '/><path d="M36 52 Q56 40 76 50" ' + g + '/>';
-  } else if (kind === "sitting") {
-    body = '<circle cx="40" cy="22" r="8" ' + g + '/><path d="M40 31 V52 M40 52 L30 70 M40 52 L50 70 M40 38 L28 46 M40 38 L54 42" ' + g + '/><path d="M22 52 H46" ' + g + '/>';
-  } else if (kind === "stretch") {
-    body = '<circle cx="50" cy="18" r="8" ' + g + '/><path d="M50 27 V50 M50 34 L34 24 M50 34 L66 24 M50 50 L38 70 M50 50 L62 70" ' + g + '/>';
-  } else if (kind === "hands") {
-    body = '<path d="M30 62 Q26 44 34 40 Q42 36 44 46 L46 34 Q48 26 54 28 Q58 30 56 40 L58 34 Q62 28 66 32 Q68 36 64 48 L66 46 Q72 44 72 50 Q72 62 60 66 Q42 70 30 62 Z" ' + g + '/>';
-  } else if (kind === "thumbs") {
-    body = '<path d="M40 66 Q36 46 44 42 Q52 38 54 48 L54 34 Q54 26 61 28 Q65 30 63 42 L66 54 Q66 64 58 68 Z" ' + g + '/><circle cx="34" cy="52" r="4" ' + g + '/>';
-  } else if (kind === "oil") {
-    body = '<rect x="40" y="30" width="22" height="34" rx="5" ' + g + '/><path d="M48 30 V22 H54 V30" ' + g + '/><path d="M51 64 Q48 70 51 72 Q54 70 51 64" ' + g + '/>';
-  } else if (kind === "clothes") {
-    body = '<path d="M36 22 L44 18 H56 L64 22 L70 34 L62 38 V64 H38 V38 L30 34 Z" ' + g + '/><path d="M44 18 Q50 26 56 18" ' + g + '/>';
-  } else if (kind === "feet") {
-    body = '<path d="M26 20 Q36 22 36 40 Q36 58 30 62 Q22 62 22 48 Q22 30 26 20 Z" ' + g + '/><path d="M62 20 Q72 22 72 40 Q72 58 66 62 Q58 62 58 48 Q58 30 62 20 Z" ' + g + '/>';
-  } else if (kind === "cup") {
-    body = '<path d="M34 34 H62 V52 Q62 64 48 64 Q34 64 34 52 Z" ' + g + '/><path d="M62 40 H70 Q74 46 68 52 H62" ' + g + '/><path d="M40 26 Q44 22 40 18 M50 26 Q54 22 50 18" ' + g + '/>';
-  } else {
-    body = '<circle cx="36" cy="34" r="9" ' + g + '/><circle cx="64" cy="34" r="9" ' + g + '/><path d="M46 30 Q50 24 54 30" ' + g + '/><path d="M30 50 Q36 56 42 50 M58 50 Q64 56 70 50" ' + g + '/>';
-  }
-  return open + body + close;
+  /* One drawn family: 96x96 grid, 3.2 stroke, round caps and joins,
+     content kept inside 14..82 so every icon sits at the same optical size. */
+  var ICONS = {
+    oil:
+      '<rect x="41" y="10" width="14" height="13" rx="4"/>' +
+      '<path d="M44 23v7M52 23v7"/>' +
+      '<rect x="30" y="30" width="36" height="54" rx="13"/>' +
+      '<path d="M39 46h18"/>' +
+      '<path d="M48 58c3.4 3.8 5.2 6.4 5.2 8.7a5.2 5.2 0 0 1-10.4 0c0-2.3 1.8-4.9 5.2-8.7z"/>',
+    towel:
+      '<rect x="22" y="28" width="52" height="19" rx="8"/>' +
+      '<rect x="22" y="51" width="52" height="19" rx="8"/>' +
+      '<path d="M36 28v19M36 51v19"/>' +
+      '<path d="M50 60h16"/>',
+    shirt:
+      '<path d="M36 23 22 31l7 14 7-4v37h24V41l7 4 7-14-14-8"/>' +
+      '<path d="M36 23c3 6 21 6 24 0"/>',
+    mat:
+      '<ellipse cx="48" cy="24" rx="17" ry="7"/>' +
+      '<path d="M31 24v48a17 7 0 0 0 34 0V24"/>' +
+      '<path d="M39 24c0-3 18-3 18 0"/>' +
+      '<path d="M31 50h34"/>',
+    cup:
+      '<path d="M28 40h34v18a15 15 0 0 1-15 15h-4a15 15 0 0 1-15-15z"/>' +
+      '<path d="M62 45h7a8 8 0 0 1 0 16h-7"/>' +
+      '<path d="M38 32c4-4 0-8 4-12M50 32c4-4 0-8 4-12"/>' +
+      '<path d="M22 78h46"/>',
+    shower:
+      '<path d="M20 20h8a16 16 0 0 1 16 16v6"/>' +
+      '<path d="M28 42h32l-5 15H33z"/>' +
+      '<path d="M36 61v8M44 63v10M52 61v8"/>',
+    foot:
+      '<path d="M46 34c9 0 14 7 14 15 0 6-2 9-2 14 0 8-5 13-12 13s-12-5-12-13c0-5-2-8-2-14 0-8 5-15 14-15z"/>' +
+      '<circle cx="36" cy="22" r="4"/><circle cx="45" cy="19" r="4"/>' +
+      '<circle cx="54" cy="21" r="4"/><circle cx="61" cy="27" r="3.4"/>',
+    hand:
+      '<path d="M34 80V54" />' +
+      '<path d="M34 54 34 32a4.5 4.5 0 0 1 9 0v18"/>' +
+      '<path d="M43 50 43 22a4.5 4.5 0 0 1 9 0v28"/>' +
+      '<path d="M52 50 52 26a4.5 4.5 0 0 1 9 0v26"/>' +
+      '<path d="M61 52 61 36a4.5 4.5 0 0 1 9 0v24"/>' +
+      '<path d="M70 60v-4"/>' +
+      '<path d="M34 60c-7-1-11 3-11 8s5 8 11 7"/>' +
+      '<path d="M34 80h34a8 8 0 0 0 8-8V60"/>' +
+      '<path d="M34 80a8 8 0 0 1-8-8V68"/>',
+    forearm:
+      '<path d="M14 34h16a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10H14"/>' +
+      '<path d="M40 44h20a10 10 0 0 1 10 10 10 10 0 0 1-10 10H40"/>' +
+      '<path d="M50 44v20M60 46v16"/>' +
+      '<path d="M70 54h6"/>',
+    elbow:
+      '<path d="M28 16v22a20 20 0 0 0 20 20h18"/>' +
+      '<path d="M44 16v22a4 4 0 0 0 4 4h18"/>' +
+      '<path d="M28 50a10 10 0 0 1 10 10"/>',
+    knee:
+      '<path d="M68 16v22a20 20 0 0 1-20 20H30"/>' +
+      '<path d="M52 16v22a4 4 0 0 1-4 4H30"/>' +
+      '<path d="M44 52a9 9 0 0 1 14 0"/>',
+    lying:
+      '<path d="M10 78h76"/>' +
+      '<circle cx="28" cy="52" r="8"/>' +
+      '<path d="M36 58h28l14 8"/>' +
+      '<path d="M40 60l-8 14"/>' +
+      '<path d="M36 70h40"/>',
+    side:
+      '<path d="M10 78h76"/>' +
+      '<circle cx="26" cy="46" r="8"/>' +
+      '<path d="M34 52c9-3 20-2 27 5l9 5"/>' +
+      '<path d="M70 62l-4 16"/>' +
+      '<path d="M70 62l12-2"/>' +
+      '<path d="M36 54l-6 16"/>',
+    seated:
+      '<path d="M16 78h64"/>' +
+      '<circle cx="46" cy="24" r="8"/>' +
+      '<path d="M46 32v20"/>' +
+      '<path d="M46 52h18v22"/>' +
+      '<path d="M46 40l-10 14"/>' +
+      '<path d="M36 54h22"/>',
+    'legs-up':
+      '<path d="M10 78h76"/>' +
+      '<circle cx="26" cy="56" r="7"/>' +
+      '<path d="M33 62h22"/>' +
+      '<path d="M55 62l10-26 12 8"/>' +
+      '<path d="M33 64l-6 12"/>',
+    talk:
+      '<path d="M14 78h68"/>' +
+      '<circle cx="30" cy="34" r="7"/><path d="M30 41v20h12v15"/>' +
+      '<circle cx="66" cy="34" r="7"/><path d="M66 41v20H54v15"/>' +
+      '<path d="M40 30h16"/>'
+  };
+  var ALIAS = { hands: "hand", clothes: "shirt", thumbs: "forearm", feet: "foot", stretch: "legs-up", sitting: "seated" };
+  var key = ICONS[kind] ? kind : (ALIAS[kind] || "towel");
+  var body = ICONS[key];
+  return '<svg class="art" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor"'
+    + ' stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' + body + '</svg>';
 }
 
 /* ---- the walkthrough sheet ---- */
