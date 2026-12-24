@@ -17,10 +17,13 @@ function webglOK() {
 }
 
 function makeRenderer(host) {
-  const r = new THREE.WebGLRenderer({ antialias: (window.devicePixelRatio || 1) < 1.5, alpha: true, powerPreference: "high-performance" });
+  const r = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
   r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   r.shadowMap.enabled = true;
   r.shadowMap.type = THREE.PCFSoftShadowMap;
+  /* shadows are re-drawn only when the plate changes, not every frame */
+  r.shadowMap.autoUpdate = false;
+  r.shadowMap.needsUpdate = true;
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.toneMappingExposure = 1.05;
   r.outputColorSpace = THREE.SRGBColorSpace;
@@ -249,6 +252,7 @@ function scene3D(host, opts) {
   function setSlot(row, kind) {
     if (!spinner) return;
     if (slots[row]) { spinner.remove(slots[row]); slots[row].traverse(o => { if (o.geometry) o.geometry.dispose(); }); delete slots[row]; }
+    renderer.shadowMap.needsUpdate = true;
     if (!kind) { render(); return; }
     const mesh = buildDish(kind);
     const p = SLOTS[row] || [0, 0.03, 0];
@@ -257,6 +261,7 @@ function scene3D(host, opts) {
     mesh.userData.pop = 0;
     spinner.add(mesh);
     slots[row] = mesh;
+    renderer.shadowMap.needsUpdate = true;
     popIn(mesh);
     render();
   }
@@ -358,11 +363,15 @@ function scene3D(host, opts) {
     if (running) return;
     running = true;
     let last = performance.now();
+    let acc = 0;
     function tick(now) {
       if (!visible) { running = false; return; }
       raf = requestAnimationFrame(tick);
       const dt = now - last;
       last = now;
+      acc += dt;
+      if (acc < 32) return;   /* cap the work at about 30 frames a second */
+      acc = 0;
       frames++;
       if (now - lastFps > 1000) {
         fps = Math.round((frames * 1000) / (now - lastFps));
