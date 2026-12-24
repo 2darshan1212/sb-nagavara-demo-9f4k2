@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Book a treatment | The Magic Hand Thai Wellness Spa, Nagavara</title>
+<meta name="theme-color" content="#1f3b2c">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="mark">MH</span>
+      <span class="brand-text">
+        <span class="brand-name">The Magic Hand</span>
+        <span class="brand-sub">Thai Wellness Spa &middot; Nagavara</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="../first-visit/">First visit</a>
+      <a href="./">Book</a>
+      <a href="../gifts/">Gift vouchers</a>
+      <a href="../desk/">Front desk</a>
+      <a href="../settings/">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="tel:+919902228669">Call the spa</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Three steps</p>
+    <h1 style="margin-bottom:12px">Book a treatment</h1>
+    <p class="muted" style="font-size:19px;margin-bottom:26px">Pick the treatment, then a day and a slot, then your name and phone. WhatsApp opens with the details typed out.</p>
+
+    <div id="bookFlow">
+      <ol class="steps">
+        <li data-step="1" class="on">Treatment</li>
+        <li data-step="2">Day and time</li>
+        <li data-step="3">Your details</li>
+      </ol>
+
+      <section class="step on" data-step="1">
+        <h2 style="margin-bottom:10px">Which treatment?</h2>
+        <p class="small muted">Prices are examples. The spa confirms the price when it confirms the slot.</p>
+        <div class="choices" id="bkTreatments"></div>
+      </section>
+
+      <section class="step" data-step="2">
+        <h2 style="margin-bottom:10px">When would you like to come?</h2>
+        <p class="small muted">Some slots are already taken today. Pick one marked free.</p>
+        <div class="choices" id="bkSlots"></div>
+      </section>
+
+      <section class="step" data-step="3">
+        <h2 style="margin-bottom:10px">Your details</h2>
+        <p class="small muted">The spa replies on WhatsApp to confirm.</p>
+        <label for="bkName">Your name</label>
+        <input id="bkName" type="text" autocomplete="off" placeholder="Full name">
+        <label for="bkPhone">Mobile number</label>
+        <input id="bkPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="10 digit mobile number">
+        <label for="bkDay">A day that suits you (optional)</label>
+        <input id="bkDay" type="text" autocomplete="off" placeholder="For example, Saturday evening">
+      </section>
+
+      <div class="stepnav">
+        <button class="btn btn-soft" id="bkBack" type="button">Back</button>
+        <button class="btn btn-primary" id="bkNext" type="button">Next</button>
+      </div>
+      <p class="formmsg" id="bkMsg" role="status"></p>
+    </div>
+
+    <div class="block" style="margin-top:28px">
+      <h3 style="margin-bottom:8px">Rather call?</h3>
+      <p class="small muted">The spa answers during opening hours.</p>
+      <a class="btn btn-primary btn-block" href="tel:+919902228669">Call +91 99022 28669</a>
+      <p class="tiny" style="margin-top:12px">This is the brand's published line. The Nagavara branch does not have its own number yet.</p>
+    </div>
+
+    <p class="tiny" style="margin-top:18px">A copy of your request stays on this phone so the front-desk page can show it. Nothing else is stored.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>The Magic Hand Thai Wellness Spa</h4>
+        <p>Nagavara branch<br>Vyalikaval HBCS Layout, Nagavara,<br>Bengaluru 560045</p>
+      </div>
+      <div>
+        <h4>Reach the spa</h4>
+        <p><a href="tel:+919902228669">+91 99022 28669</a></p>
+        <p><a href="tel:+918105229002">+91 81052 29002</a></p>
+        <p><a href="mailto:themagichandstws@gmail.com">themagichandstws@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Prices, durations and time slots on this site are examples. The spa confirms the real price and timing when you book.</p>
+      <p>This site does not give medical advice. If you are pregnant, injured or on medication, call the spa first and speak to the therapist.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
