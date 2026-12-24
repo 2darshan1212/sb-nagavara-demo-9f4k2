@@ -4,6 +4,7 @@
 var CONFIG = {
   centre: {
     initials: "SB",
+    slug: "sb",
     name: "S.B Coaching Centre",
     tagline: "Coaching for SSLC, PUC, NEET, JEE and CET",
     address: "Govindapura Main Road, Rashad Nagar, Govindapura",
