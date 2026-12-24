@@ -45,7 +45,7 @@ function writingTexture(text) {
     ctx.fillStyle = INK;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    var font = "italic 600 88px Georgia, 'Times New Roman', serif";
+    var font = "italic 600 150px Georgia, 'Times New Roman', serif";
     ctx.font = font;
     // shrink to fit two lines
     var lines = [msg];
@@ -57,9 +57,9 @@ function writingTexture(text) {
       }
       var w = Math.max(ctx.measureText(lines[0]).width, ctx.measureText(lines[1] || "").width);
       var scale = Math.min(1, (size * 0.76) / w);
-      ctx.font = "italic 600 " + Math.round(88 * scale) + "px Georgia, 'Times New Roman', serif";
+      ctx.font = "italic 600 " + Math.round(150 * scale) + "px Georgia, 'Times New Roman', serif";
     }
-    var lh = 96;
+    var lh = 150;
     var top = size / 2 - ((lines.length - 1) * lh) / 2;
     for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], size / 2, top + i * lh);
   }
@@ -170,9 +170,9 @@ export function mount(host, state) {
   cake.add(ring);
 
   var writingMat = new THREE.MeshBasicMaterial({ map: writingTexture(""), transparent: true, depthWrite: false });
-  var writing = new THREE.Mesh(new THREE.CircleGeometry(0.98, 72), writingMat);
+  var writing = new THREE.Mesh(new THREE.CircleGeometry(0.72, 72), writingMat);
   writing.rotation.x = -Math.PI / 2;
-  writing.position.y = 1.135;
+  writing.position.y = 1.196;
   cake.add(writing);
 
   // one candle, warm flame
@@ -180,17 +180,17 @@ export function mount(host, state) {
     new THREE.CylinderGeometry(0.055, 0.055, 0.42, 20),
     new THREE.MeshStandardMaterial({ color: 0xfdf6ea, roughness: 0.5 })
   );
-  candle.position.set(0, 1.24, -0.52);
+  candle.position.set(0, 1.34, -0.84);
   candle.castShadow = true;
   cake.add(candle);
   var flame = new THREE.Mesh(
     new THREE.ConeGeometry(0.05, 0.16, 16),
     new THREE.MeshStandardMaterial({ color: 0xffd39a, emissive: 0xffb066, emissiveIntensity: 2.2, roughness: 0.4 })
   );
-  flame.position.set(0, 1.53, -0.52);
+  flame.position.set(0, 1.63, -0.84);
   cake.add(flame);
   var glow = new THREE.PointLight(0xffb877, 0.9, 2.2, 2);
-  glow.position.set(0, 1.55, -0.52);
+  glow.position.set(0, 1.65, -0.84);
   cake.add(glow);
 
   // ---- state ----
