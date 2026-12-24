@@ -151,3 +151,48 @@ CONFIG.followUpLoop = [
   { when: "The day before", head: "Reminder on WhatsApp", text: "A gentle reminder of your {treatment} tomorrow at {slot} at The Magic Hand, Nagavara. Reply here if you need to move it." },
   { when: "The evening after", head: "Review ask", text: "Thank you for coming today. If the hour helped, a short review helps the Nagavara branch get found. Reply with one line and we will add it." }
 ];
+
+/* What actually happens in each treatment, step by step.
+   Drawn from what the spa publishes about each treatment; steps the published
+   text does not cover are left out rather than invented. */
+CONFIG.walkthroughs = {
+  swedish: [
+    { art: "lying", line: "You lie face down and tell the therapist where the day has settled." },
+    { art: "hands", line: "Long, flowing strokes with the flat of the hand, at an even pace." },
+    { art: "hands", line: "Kneading on the tight areas, still at the same easy pace." },
+    { art: "cup", line: "A quiet finish, water, and a few minutes before you get up." }
+  ],
+  aroma: [
+    { art: "oil", line: "You choose the aroma. The oil carries it through the whole session." },
+    { art: "lying", line: "You lie down. The room stays quiet and the lights stay low." },
+    { art: "hands", line: "Slow strokes with the warm oil, from the shoulders down." },
+    { art: "cup", line: "It ends slowly, with water and time to come back." }
+  ],
+  "deep-tissue": [
+    { art: "talk", line: "Two minutes first: where it is tight, and how firm you want it." },
+    { art: "lying", line: "You lie face down on the table." },
+    { art: "thumbs", line: "Firm, slow pressure with thumbs and forearms on the tight band." },
+    { art: "hands", line: "The therapist checks in. Say if you want it lighter, any time." },
+    { art: "cup", line: "Water at the end, and a slow sit-up." }
+  ],
+  "thai-dry": [
+    { art: "clothes", line: "You keep your clothes on. Loose clothing is provided." },
+    { art: "lying", line: "No oil at all. The work is done over the clothing." },
+    { art: "stretch", line: "Rhythmic compressions, then stretches of the arms and legs." },
+    { art: "sitting", line: "Part of it is done seated, with slow yoga-like movement." },
+    { art: "cup", line: "It ends with water. You can go straight back out." }
+  ],
+  balinese: [
+    { art: "oil", line: "Warm oil, with an aroma you choose." },
+    { art: "lying", line: "You lie down for a long, even session." },
+    { art: "hands", line: "Slow strokes first, then gentle stretches." },
+    { art: "thumbs", line: "Acupressure on the shoulders and the back." },
+    { art: "cup", line: "A quiet finish, with water." }
+  ],
+  foot: [
+    { art: "sitting", line: "You stay seated. Only the feet and calves are worked." },
+    { art: "feet", line: "The therapist works the soles and the sides of the feet." },
+    { art: "thumbs", line: "Thumbs on the reflex points of the sole." },
+    { art: "cup", line: "It ends with water, and you walk out lighter." }
+  ]
+};
