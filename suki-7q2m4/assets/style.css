@@ -46,7 +46,8 @@ img{max-width:100%}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px}
 .site-header .wrap{max-width:1080px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.mark{width:50px;height:50px;border-radius:50%;background:var(--forest);color:var(--sand);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;flex:0 0 auto}
+.mark{width:44px;height:44px;border-radius:50%;background:var(--white);padding:2px;display:block;flex:0 0 auto;box-shadow:0 0 0 1px rgba(59,31,43,.10)}
+.mark img{width:100%;height:100%;border-radius:50%;display:block}
 .brand-name{display:block;font-family:var(--serif);font-size:20px;line-height:1.2}
 .brand-sub{display:block;font-size:15px;color:var(--ink-2)}
 .header-cta{display:flex;align-items:center;gap:10px}
@@ -331,3 +332,8 @@ html[data-pressure="firm"]{--clay:#a8552b;--sage:#a8734a}
 .opt strong{font-weight:600}
 .menu-group{font-family:var(--serif);font-size:24px;color:var(--forest);margin:26px 0 10px}
 .menu-group:first-child{margin-top:0}
+
+/* the studio's own sign, small and crisp, on an ivory plate */
+.hero-badge{width:104px;height:104px;border-radius:50%;background:var(--cream);padding:5px;margin:0 auto var(--s3);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 10px 24px -14px rgba(0,0,0,.45)}
+.hero-badge img{width:100%;height:100%;border-radius:50%;display:block}
+.hook{text-align:center}
