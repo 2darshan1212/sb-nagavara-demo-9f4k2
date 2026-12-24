@@ -1381,14 +1381,9 @@ function watchPlate() {
   var host = document.getElementById("plate3d");
   if (!host || wg3d.watched) return;
   wg3d.watched = true;
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { mountThali3D(); io.disconnect(); }
-    }, { rootMargin: "200px" });
-    io.observe(host);
-  } else {
-    mountThali3D();
-  }
+  /* This page exists for the plate, so it loads the module straight away.
+     Every other page never fetches it: they have no #plate3d. */
+  mountThali3D();
 }
 var ART3D = { bowl: "curry", pot: "pot", skewer: "kebab", kebab: "kebab", bread: "bread", sweet: "sweet", glass: "glass", cup: "glass", pasta: "curry", pizza: "curry", plate: "curry" };
 function mountDish3D(kind) {
