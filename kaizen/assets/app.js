@@ -567,6 +567,9 @@ document.addEventListener("DOMContentLoaded", function () {
   wireQA();
   wireBooking();
   renderParent();
+  renderAdmin();
+  renderStudent();
+  renderWeeklyReport();
   wireSettings();
   buildChat();
   initReveal();
@@ -760,4 +763,196 @@ function initReveal() {
     targets[j].classList.add("reveal");
     io.observe(targets[j]);
   }
+}
+
+/* ---- owner dashboard ---- */
+function renderAdmin() {
+  var host = document.getElementById("adminApp");
+  if (!host) return;
+  var rows = [];
+  for (var i = 0; i < CONFIG.courses.length; i++) {
+    var c = CONFIG.courses[i];
+    var b = (CONFIG.batches[c.id] || [])[0];
+    if (!b) continue;
+    var total = CONFIG.admin.batchTotal;
+    var filled = total - b.seats;
+    rows.push({ course: c.name, time: b.time, total: total, filled: filled, present: Math.max(0, filled - 2) });
+  }
+  var presentSum = 0, filledSum = 0, totalSum = 0;
+  var bars = "";
+  for (var j = 0; j < rows.length; j++) {
+    var r = rows[j];
+    presentSum += r.present; filledSum += r.filled; totalSum += r.total;
+    var fillPct = Math.round((r.filled / r.total) * 100);
+    var attPct = Math.round((r.present / r.total) * 100);
+    bars += '<div class="batch-row">'
+      + '<div class="batch-name"><strong>' + esc(r.course) + "</strong><span>" + esc(r.time) + "</span></div>"
+      + '<div class="batch-bars">'
+      + '<div class="bar"><i style="width:' + fillPct + '%"></i></div>'
+      + '<span class="small muted">' + r.filled + " / " + r.total + " seats</span>"
+      + "</div>"
+      + '<div class="batch-bars">'
+      + '<div class="bar alt"><i style="width:' + attPct + '%"></i></div>'
+      + '<span class="small muted">' + r.present + " present today</span>"
+      + "</div></div>";
+  }
+  var attToday = totalSum ? Math.round((presentSum / totalSum) * 100) : 0;
+
+  var enq = getEnquiries();
+  var enqHtml = "";
+  if (!enq.length) {
+    enqHtml = '<p class="list-empty">No enquiries yet. Send one from the booking form and it appears here.</p>';
+  } else {
+    for (var k = 0; k < Math.min(enq.length, 6); k++) {
+      var e = enq[k];
+      enqHtml += '<div class="enq"><strong>' + esc(e.name) + "</strong>"
+        + '<span class="small muted">' + esc(e.course) + " \u00b7 " + esc(e.slot) + " \u00b7 " + esc(e.phone) + "</span>"
+        + '<span class="tiny">' + esc(e.when) + "</span></div>";
+    }
+  }
+
+  host.innerHTML = '<div class="admin-head">'
+    + '<div><span class="pill">Sample dashboard</span><h2>This morning at the centre</h2>'
+    + '<p class="small muted mb0">Everything here is built from the centre\'s own config and the enquiries sent from this phone.</p></div>'
+    + '<div class="big-stat"><span>' + attToday + '%</span><small>present today</small></div>'
+    + "</div>"
+    + '<div class="stat-grid">'
+    + '<div class="card"><div class="card-kicker">Attendance today</div><h3>' + presentSum + " of " + totalSum + " students</h3>"
+    + '<div class="bar big"><i style="width:' + attToday + '%"></i></div></div>'
+    + '<div class="card"><div class="card-kicker">Fees collected this month</div><h3>' + esc(CONFIG.admin.feesCollected) + "</h3>"
+    + '<p class="small muted mb0">Pending: ' + esc(CONFIG.admin.feesPending) + "</p></div>"
+    + '<div class="card"><div class="card-kicker">New enquiries</div><h3>' + enq.length + " waiting</h3>"
+    + '<p class="small muted mb0">From the booking form on this phone.</p></div>'
+    + "</div>"
+    + '<section class="card admin-batches"><h3>How full each batch is</h3>'
+    + '<p class="small muted">Seats filled against seats total, and who came in today.</p>' + bars + "</section>"
+    + '<section class="card"><h3>Latest enquiries</h3>' + enqHtml + "</section>";
+}
+
+/* ---- student view ---- */
+var DOUBT_STORE = "sb_doubts";
+
+function getDoubts() {
+  try { return JSON.parse(localStorage.getItem(DOUBT_STORE) || "[]"); } catch (e) { return []; }
+}
+
+function renderDoubts() {
+  var box = document.getElementById("doubtList");
+  if (!box) return;
+  var list = getDoubts();
+  if (!list.length) { box.innerHTML = '<p class="list-empty">No doubts asked yet.</p>'; return; }
+  var h = "";
+  for (var i = 0; i < list.length; i++) {
+    h += '<div class="enq"><span class="small">' + esc(list[i].text) + "</span>"
+      + '<span class="tiny">' + esc(list[i].when) + " \u00b7 waiting for the teacher</span></div>";
+  }
+  box.innerHTML = h;
+}
+
+function renderStudent() {
+  var host = document.getElementById("studentApp");
+  if (!host) return;
+  var s = CONFIG.student;
+  var days = "";
+  for (var i = 0; i < CONFIG.timetable.length; i++) {
+    var d = CONFIG.timetable[i];
+    var slots = "";
+    for (var j = 0; j < d.slots.length; j++) {
+      var sl = d.slots[j];
+      slots += '<div class="slot-row"><span class="slot-time">' + esc(sl.time) + "</span>"
+        + '<span class="slot-sub"><strong>' + esc(sl.subject) + "</strong><em>" + esc(sl.topic) + "</em></span></div>";
+    }
+    days += '<div class="day-block"><h4>' + esc(d.day) + "</h4>" + slots + "</div>";
+  }
+  var hw = "";
+  for (var k = 0; k < CONFIG.homework.length; k++) {
+    var w = CONFIG.homework[k];
+    hw += '<div class="hw-row"><div><strong>' + esc(w.subject) + "</strong><span class=\"small muted\">" + esc(w.task) + "</span></div>"
+      + '<span class="due">' + esc(w.due) + "</span></div>";
+  }
+  var last = s.tests[0];
+
+  host.innerHTML = '<div class="portal-top">'
+    + '<div><span class="pill">' + esc(s.label) + "</span><h2>" + esc(s.name) + "</h2>"
+    + '<p class="small muted mb0">' + esc(s.course) + " \u00b7 " + esc(s.batch) + " batch</p></div>"
+    + '<div class="big-stat"><span>' + esc(last.score) + "</span><small>" + esc(last.subject) + "</small></div>"
+    + "</div>"
+    + '<div class="portal-grid">'
+    + '<section class="card"><h3>This week\'s timetable</h3>' + days + "</section>"
+    + '<section class="card"><h3>Homework due</h3>' + hw + "</section>"
+    + '<section class="card"><h3>Ask a doubt</h3>'
+    + '<p class="small muted">Write the question. It is saved on this phone and shown to the teacher.</p>'
+    + '<form id="doubtForm"><input id="doubtInput" type="text" placeholder="Which step are you stuck on?">'
+    + '<button class="btn btn-primary" type="submit">Send the doubt</button></form>'
+    + '<div id="doubtList"></div></section>'
+    + "</div>";
+
+  var form = document.getElementById("doubtForm");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = document.getElementById("doubtInput");
+      var text = input.value.trim();
+      if (text.length < 3) return;
+      var list = getDoubts();
+      list.unshift({ text: text, when: new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) });
+      try { localStorage.setItem(DOUBT_STORE, JSON.stringify(list.slice(0, 30))); } catch (err) {}
+      input.value = "";
+      renderDoubts();
+    });
+  }
+  renderDoubts();
+}
+
+/* ---- weekly report on the parent portal ---- */
+function exampleReport() {
+  var s = CONFIG.student;
+  return "Example report. " + s.name + " attended " + s.presentDays.length + " of " + s.workingDays
+    + " days this month. The last three tests were " + s.tests.map(function (t) { return t.score + " in " + t.subject; }).join(", ")
+    + ". Two things to work on: the weaker of those subjects, and one revision slot at home on the two evenings that are free.";
+}
+
+function renderWeeklyReport() {
+  var host = document.getElementById("weeklyReport");
+  if (!host) return;
+  var s = CONFIG.student;
+  host.innerHTML = '<div class="card"><div class="card-kicker">This week\'s report</div>'
+    + "<h3>For " + esc(s.name) + "</h3>"
+    + '<p class="report-body" id="reportBody">' + esc(exampleReport()) + "</p>"
+    + '<p class="tiny mb0" id="reportNote">Example report, written from the sample numbers. '
+    + (getKey() ? "" : "Add the Groq key on the Settings page for a live report.") + "</p>"
+    + '<button class="btn btn-line" id="reportBtn" type="button">Write this week\'s report</button></div>';
+
+  var btn = document.getElementById("reportBtn");
+  btn.addEventListener("click", function () {
+    var body = document.getElementById("reportBody");
+    var note = document.getElementById("reportNote");
+    if (!getKey()) {
+      body.textContent = exampleReport();
+      note.textContent = "Example report. Add the Groq key on the Settings page for a live report.";
+      return;
+    }
+    body.textContent = "Writing the report\u2026";
+    var langName = window.SBLang === "hi" ? "Hindi" : (window.SBLang === "kn" ? "Kannada" : "English");
+    var facts = {
+      student: s.name, course: s.course, batch: s.batch, month: s.month,
+      daysAttended: s.presentDays.length, workingDays: s.workingDays,
+      tests: s.tests, feeDue: s.fee.due, feeDueDate: s.fee.dueDate
+    };
+    var messages = [
+      { role: "system", content: "You write a short weekly report for a parent from a coaching centre. "
+          + "Use ONLY the numbers given. Do not invent scores, names or events. "
+          + "Write four sentences in " + langName + ": attendance, what the last three test scores suggest, and two specific things to work on. "
+          + "Plain words, no praise padding." },
+      { role: "user", content: JSON.stringify(facts) }
+    ];
+    callGroq(messages).then(function (reply) {
+      body.textContent = reply;
+      note.textContent = "Written from this student's numbers by the assistant.";
+      speak(reply);
+    }).catch(function () {
+      body.textContent = exampleReport();
+      note.textContent = "Could not reach the assistant, so this is the example report.";
+    });
+  });
 }
