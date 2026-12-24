@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Settings | M M Eye Clinic</title>
+<meta name="theme-color" content="#0d4a45">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="mark">MM</span>
+      <span class="brand-text">
+        <span class="brand-name">M M Eye Clinic</span>
+        <span class="brand-sub">RT Nagar, Bengaluru</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="../visit/">Visit us</a>
+      <a href="../book/">Book a visit</a>
+      <a href="../admin/">Clinic desk</a>
+      <a href="./">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="tel:+919945662111">Call the clinic</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap narrow">
+    <p class="eyebrow">For the clinic</p>
+    <h1 style="margin-bottom:10px">Settings</h1>
+    <p class="lede muted" style="font-size:20px;margin-bottom:26px">The assistant's key and the appointment requests live in this phone's browser only.</p>
+
+    <div class="card">
+      <h3>Assistant key</h3>
+      <p class="small muted">Paste the key once. It is kept in this browser on this phone, and never written into the site's code. <span id="keyState"></span></p>
+      <label for="groqKey">Groq API key</label>
+      <input id="groqKey" type="password" autocomplete="off" placeholder="gsk_...">
+      <div class="stepnav">
+        <button class="btn btn-primary" id="saveKey" type="button">Save key</button>
+        <button class="btn btn-line" id="clearKey" type="button">Remove key</button>
+      </div>
+      <p class="formmsg" id="keyMsg"></p>
+    </div>
+
+    <div class="card">
+      <h3>Appointment requests</h3>
+      <p class="small muted">Requests sent from this phone through the booking page.</p>
+      <div id="ownerList"></div>
+      <div class="stepnav">
+        <button class="btn btn-line" id="clearEnq" type="button">Clear the list</button>
+      </div>
+    </div>
+
+    <p class="tiny" style="margin-top:20px">Nothing on this page is sent anywhere. Clearing the browser's data removes the key and the list.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>M M Eye Clinic</h4>
+        <p>1, 5th B Cross, Bhuvaneshwari Nagar,<br>RT Nagar, Bengaluru 560032</p>
+        <p><a href="tel:+919945662111">+91 99456 62111</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="../">Home</a></p>
+        <p><a href="../visit/">Visit us</a></p>
+        <p><a href="../book/">Book a visit</a></p>
+        <p><a href="../admin/">Clinic desk</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>This site does not give medical advice. For anything about your eyes, the doctor needs to see you.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
