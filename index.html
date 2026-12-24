@@ -4,167 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<title>S.B Coaching Centre, Nagavara</title>
-<link rel="stylesheet" href="styles.css?v=9">
+<title>S.B Coaching Centre, Nagavara | SSLC, PUC, NEET, JEE and CET</title>
+<meta name="description" content="Coaching for SSLC, PUC, NEET, JEE and CET in Nagavara, Bengaluru. Book a free demo class.">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
-<body>
-<div class="wrap">
+<body data-base="">
 
-  <header class="site">
-    <div class="brand">
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="./">
       <span class="mark">SB</span>
-      <div>
-        <h1>S.B Coaching Centre</h1>
-        <p class="sub" data-i18n="sub">Nagavara &middot; Bengaluru 560045</p>
-      </div>
-    </div>
-    <a class="call" href="tel:+919611529511" data-i18n="call">Call</a>
-  </header>
-
-  <p class="preview" data-i18n="preview">Preview page &middot; anything marked &ldquo;to be confirmed&rdquo; is a placeholder</p>
-
-  <section class="hero">
-    <p class="eyebrow" id="heroEyebrow">Admissions open</p>
-    <h2 data-i18n="heroTitle">Free demo class before you join</h2>
-    <p class="lede" data-i18n="heroLede">Coaching for SSLC, PUC, NEET, JEE and CET in Nagavara. Sit in one class free, meet the teacher, then decide.</p>
-    <a class="btn" href="#demo" data-i18n="heroCta">Book a free demo class</a>
-    <p class="tiny" data-i18n="heroNote">30 seconds. Opens WhatsApp with your details already filled in.</p>
-  </section>
-
-  <section class="trust">
-    <div class="rating">
-      <strong id="ratingValue">5.0</strong>
-      <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-      <span class="muted" id="reviewCount">335 Google reviews</span>
-    </div>
-    <p class="small muted" id="addressLine">Govindapura Main Road, Rashad Nagar, Govindapura, Nagavara, Bengaluru 560045</p>
-  </section>
-
-  <section id="courses">
-    <h3 data-i18n="coursesTitle">Courses</h3>
-    <p class="small muted" data-i18n="coursesNote">Fees, batch timings and results are filled in with the centre. Nothing here is estimated.</p>
-    <div id="courseList"></div>
-  </section>
-
-  <section class="strip">
-    <p class="strip-head" id="stripHead">Admissions open</p>
-    <p class="small" id="stripSeats"></p>
-  </section>
-
-  <section id="answers">
-    <h3 data-i18n="answersTitle">Five questions parents ask</h3>
-    <div class="tabs" id="qTabs">
-      <button class="tab on" data-q="fees">Fees</button>
-      <button class="tab" data-q="timings">Timings</button>
-      <button class="tab" data-q="syllabus">Syllabus</button>
-      <button class="tab" data-q="results">Results</button>
-      <button class="tab" data-q="demo">Demo class</button>
-    </div>
-    <div class="langs" id="langTabs">
-      <button class="lang on" data-lang="en">English</button>
-      <button class="lang" data-lang="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
-      <button class="lang" data-lang="kn">&#3221;&#3240;&#3277;&#3240;&#3239;</button>
-    </div>
-    <p class="answer" id="answerBox"></p>
-  </section>
-
-  <section id="assistant">
-    <h3 data-i18n="chatTitle">Ask the centre</h3>
-    <p class="small muted" data-i18n="chatNote">Answers come from the centre&rsquo;s own fees and batch timings. If it does not know, it says so and asks the office.</p>
-    <div class="chatbox">
-      <div class="chatlog" id="chatLog"></div>
-      <form class="chatrow" id="chatForm">
-        <input id="chatInput" type="text" autocomplete="off" data-i18n-ph="chatPlaceholder" placeholder="Type your question">
-        <button type="submit" data-i18n="chatSend">Send</button>
-      </form>
-      <p class="chatnote" id="chatNote"></p>
-    </div>
-  </section>
-
-  <section id="whatsapp">
-    <h3 data-i18n="waTitle">Later: what the centre would send on WhatsApp</h3>
-    <p class="small muted" data-i18n="waNote">Not built yet. This is a preview of the paid add-on. Numbers in brackets are examples.</p>
-
-    <div class="phone">
-      <div class="phone-top">
-        <span class="phone-name">S.B Coaching Centre</span>
-        <span class="phone-sub" data-i18n="waParentSub">to the parent &middot; every evening</span>
-      </div>
-      <div class="langs" id="waLangs">
-        <button class="lang on" data-wa="en">English</button>
-        <button class="lang" data-wa="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
-        <button class="lang" data-wa="kn">&#3221;&#3240;&#3277;&#3240;&#3239;</button>
-      </div>
-      <div class="bubble" id="waParent"></div>
-    </div>
-
-    <div class="phone">
-      <div class="phone-top">
-        <span class="phone-name" data-i18n="waOwnerName">Weekly summary</span>
-        <span class="phone-sub" data-i18n="waOwnerSub">to the owner &middot; every Monday</span>
-      </div>
-      <div class="bubble" id="waOwner"></div>
-    </div>
-  </section>
-
-  <section id="demo">
-    <h3 data-i18n="formTitle">Book a free demo class</h3>
-    <p class="small muted" data-i18n="formNote">Fill this in and press the button. It opens WhatsApp to the centre with your details typed out.</p>
-    <form id="demoForm" novalidate>
-      <label for="sname" data-i18n="lblName">Student name</label>
-      <input id="sname" name="sname" type="text" autocomplete="off" data-i18n-ph="phName" placeholder="Full name">
-
-      <label for="course" data-i18n="lblCourse">Class or course</label>
-      <select id="course" name="course"></select>
-
-      <label for="phone" data-i18n="lblPhone">Parent&rsquo;s phone number</label>
-      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" data-i18n-ph="phPhone" placeholder="10 digit mobile number">
-
-      <label for="slot" data-i18n="lblSlot">Preferred batch time</label>
-      <select id="slot" name="slot"></select>
-
-      <button class="btn" type="submit" data-i18n="formCta">Send on WhatsApp</button>
-      <p class="formmsg" id="formMsg" role="status"></p>
-    </form>
-  </section>
-
-  <section class="contact">
-    <h3 data-i18n="contactTitle">Visit the centre</h3>
-    <p class="small" id="contactAddress"></p>
-    <p class="small"><span data-i18n="contactPhone">Phone and WhatsApp:</span> <a href="tel:+919611529511">+91 96115 29511</a></p>
-    <p class="small"><span data-i18n="contactHours">Office hours:</span> <span id="hoursValue"></span></p>
-    <p class="links">
-      <a class="btn2" id="mapsLink" href="#" target="_blank" rel="noopener" data-i18n="maps">Open in Maps</a>
-      <a class="btn2" href="https://wa.me/919611529511" target="_blank" rel="noopener">WhatsApp</a>
-    </p>
-  </section>
-
-  <footer>
-    <p class="tiny" id="footNote" data-i18n="footNote">Rating, review count and address are as shown on the centre&rsquo;s Google listing. Every fee, batch timing, result, seat count and office hour here is a sample, replaced with the centre&rsquo;s real numbers.</p>
-    <p class="tiny"><button class="linkbtn" id="openSettings" type="button" data-i18n="settings">Settings</button></p>
-  </footer>
-
-  <div class="panel" id="settingsPanel" hidden>
-    <h3 data-i18n="setTitle">Settings</h3>
-    <p class="small muted" data-i18n="setNote">Paste your Groq API key once. It is kept only in this browser on this phone and is never put in the page code.</p>
-    <label for="groqKey">Groq API key</label>
-    <input id="groqKey" type="password" autocomplete="off" placeholder="gsk_...">
-    <div class="panelrow">
-      <button class="btn2" id="saveKey" type="button" data-i18n="setSave">Save key</button>
-      <button class="btn2" id="clearKey" type="button" data-i18n="setClear">Remove key</button>
-    </div>
-    <p class="formmsg" id="keyMsg"></p>
-
-    <h3 data-i18n="ownerTitle">Enquiries received</h3>
-    <p class="small muted" data-i18n="ownerNote">Demo requests sent from this phone. Stored in this browser only.</p>
-    <div id="ownerList"></div>
-    <div class="panelrow">
-      <button class="btn2" id="clearEnq" type="button" data-i18n="ownerClear">Clear list</button>
-      <button class="btn2" id="closeSettings" type="button" data-i18n="setClose">Close</button>
+      <span class="brand-text">
+        <span class="brand-name">S.B Coaching Centre</span>
+        <span class="brand-sub">Nagavara, Bengaluru</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="./">Home</a>
+      <a href="courses/">Courses</a>
+      <a href="about/">About</a>
+      <a href="contact/">Contact</a>
+      <a href="settings/">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="phone-link" href="tel:+919611529511">+91 96115 29511</a>
+      <a class="btn btn-navy" href="book/">Book a demo</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
     </div>
   </div>
+</header>
 
+<div class="trustbar">
+  <div class="wrap trustbar-in">
+    <div class="trust-item"><strong>5.0</strong> <span class="stars">★★★★★</span> <span>335 Google reviews</span></div>
+    <div class="trust-item">Govindapura Main Road, Nagavara</div>
+    <div class="trust-item">Mon to Sat, 6:00 am to 9:00 pm</div>
+  </div>
 </div>
-<script src="script.js?v=9"></script>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Admissions open &middot; 2027&ndash;28</p>
+      <h1>The year that decides the next five. Start it in the right class.</h1>
+      <p class="lede">SSLC, PUC, NEET, JEE and CET coaching in Nagavara, six days a week. See the fee, the batch timing and the chapters covered before you visit, then sit one class free.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="book/">Book a free demo class</a>
+        <a class="btn btn-ghost" href="courses/">See the courses</a>
+      </div>
+      <p class="hero-note">One class free before you pay anything. Booking opens WhatsApp with your details filled in.</p>
+    </div>
+    <aside class="hero-card">
+      <h3>At a glance</h3>
+      <div class="stat-row"><span class="stat-num">5.0</span><span class="stat-label">Rating from 335 Google reviews</span></div>
+      <div class="stat-row"><span class="stat-num">5</span><span class="stat-label">Courses, SSLC to NEET, JEE and CET</span></div>
+      <div class="stat-row"><span class="stat-num">6 days</span><span class="stat-label">Batches run Monday to Saturday</span></div>
+      <div class="stat-row"><span class="stat-num">6</span><span class="stat-label">Seats left in each batch for 2027&ndash;28</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Courses at the Nagavara centre</h2>
+      <p>Each course page carries the fee, the batch timing, the chapters covered and what last year's batch scored.</p>
+    </div>
+    <div class="grid grid-3" id="homeCourses"></div>
+    <p class="tiny" style="margin-top:16px">Fees, batch timings, results and seat counts shown here are example figures. They are replaced with the centre's real numbers.</p>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How it works for a parent</h2>
+      <p>Three things we make sure of before you pay a rupee.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-kicker">Step one</div>
+        <h3>Sit one class free</h3>
+        <p>Your child attends a real class with the real batch. You see the teaching before you decide anything.</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">Step two</div>
+        <h3>Know the fee in writing</h3>
+        <p>The fee for your course and batch is told to you at the centre, and what it covers, before you join.</p>
+      </div>
+      <div class="card">
+        <div class="card-kicker">Step three</div>
+        <h3>Ask any time</h3>
+        <p>Fee, batch timing, syllabus, results: ask on WhatsApp and the office answers, or the assistant does.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <h2>Five questions parents ask</h2>
+      <p>Short answers, in English, Hindi or Kannada.</p>
+    </div>
+    <div class="langs" id="qaLangs">
+      <button class="lang on" data-lang="en">English</button>
+      <button class="lang" data-lang="hi">हिंदी</button>
+      <button class="lang" data-lang="kn">ಕನ್ನಡ</button>
+    </div>
+    <div class="tabs" id="qaTabs"></div>
+    <p class="answer" id="qaAnswer"></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap band-in">
+    <div>
+      <h2>Admissions for 2027&ndash;28 are open</h2>
+      <p>Six seats left in each batch. Come for the free class first.</p>
+    </div>
+    <a class="btn btn-primary" href="book/">Book a free demo class</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>S.B Coaching Centre</h4>
+        <p>Govindapura Main Road, Rashad Nagar,<br>Govindapura, Nagavara, Bengaluru 560045</p>
+        <p><a href="tel:+919611529511">+91 96115 29511</a></p>
+      </div>
+      <div>
+        <h4>Courses</h4>
+        <p><a href="courses/sslc/">SSLC</a></p>
+        <p><a href="courses/puc/">PUC</a></p>
+        <p><a href="courses/neet/">NEET</a></p>
+        <p><a href="courses/jee/">JEE</a></p>
+        <p><a href="courses/cet/">CET</a></p>
+      </div>
+      <div>
+        <h4>Centre</h4>
+        <p><a href="about/">About</a></p>
+        <p><a href="contact/">Contact</a></p>
+        <p><a href="book/">Book a demo</a></p>
+        <p><a href="settings/">Settings</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="tiny">Rating, review count and address are as shown on the centre's Google listing. Fees, batch timings, results, seat counts and office hours on this site are example figures, replaced with the centre's real numbers.</p>
+      <p class="tiny">Nagavara, Bengaluru 560045</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/config.js?v=10"></script>
+<script src="assets/app.js?v=10"></script>
 </body>
 </html>
