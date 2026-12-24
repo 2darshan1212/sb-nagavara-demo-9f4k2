@@ -1,0 +1,752 @@
+/* The Magic Hand Thai Wellness Spa - shared page behaviour. Reads CONFIG. */
+
+var KEY_STORE = "mh_groq_key";
+var REQ_STORE = "mh_requests";
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function base() {
+  var b = document.body.getAttribute("data-base");
+  return b == null ? "" : b;
+}
+function treatmentById(id) {
+  for (var i = 0; i < CONFIG.treatments.length; i++) if (CONFIG.treatments[i].id === id) return CONFIG.treatments[i];
+  return null;
+}
+function lang() { return window.SBLang || "en"; }
+function facts() { return CONFIG.facts[lang()] || CONFIG.facts.en; }
+
+/* ---- navigation ---- */
+function markNav() {
+  var path = location.pathname.replace(/index\.html$/, "");
+  var rootEl = document.querySelector("a.brand");
+  var rootPath = rootEl ? new URL(rootEl.getAttribute("href"), location.href).pathname.replace(/index\.html$/, "") : "/";
+  var links = document.querySelectorAll(".nav a");
+  var best = null, bestLen = -1;
+  for (var i = 0; i < links.length; i++) {
+    var href = links[i].getAttribute("href");
+    if (!href) continue;
+    var target = new URL(href, location.href).pathname.replace(/index\.html$/, "");
+    var hit = (target === path) || (target !== rootPath && path.indexOf(target) === 0);
+    if (hit && target.length > bestLen) { best = links[i]; bestLen = target.length; }
+  }
+  if (best) best.className = "on";
+  var btn = document.querySelector(".menu-btn");
+  var nav = document.querySelector(".nav");
+  if (btn && nav) {
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Close" : "Menu";
+    });
+    var navLinks = nav.querySelectorAll("a");
+    for (var k = 0; k < navLinks.length; k++) {
+      navLinks[k].addEventListener("click", function () {
+        nav.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Menu";
+      });
+    }
+  }
+}
+
+/* ---- treatment menu ---- */
+function renderMenu() {
+  var host = document.getElementById("menuList");
+  if (!host) return;
+  var h = "";
+  for (var i = 0; i < CONFIG.treatments.length; i++) {
+    var t = CONFIG.treatments[i];
+    h += '<div class="treat"><div class="top"><h3>' + esc(t.name) + '</h3><span class="meta">' + esc(t.time) + " &middot; " + esc(t.price) + "</span></div>"
+      + "<p>" + esc(t.oil) + "</p>"
+      + '<p class="best"><strong>Best for.</strong> ' + esc(t.best) + "</p>"
+      + '<p style="margin-top:14px"><a class="btn btn-soft" href="' + base() + 'book/?t=' + esc(t.id) + '">Book ' + esc(t.name) + "</a></p></div>";
+  }
+  host.innerHTML = h;
+}
+
+/* ---- the quiz: three taps, no typing ---- */
+var quiz = { area: null, feeling: null, last: null, step: 1 };
+
+function renderQuizOptions() {
+  var areas = document.getElementById("qAreas");
+  var feelings = document.getElementById("qFeelings");
+  var last = document.getElementById("qLast");
+  var h = "";
+  for (var i = 0; i < CONFIG.quiz.areas.length; i++) {
+    var a = CONFIG.quiz.areas[i];
+    h += '<button class="opt" type="button" data-area="' + a.id + '">' + esc(a.label) + "</button>";
+  }
+  if (areas) areas.innerHTML = h;
+  h = "";
+  for (var j = 0; j < CONFIG.quiz.feelings.length; j++) {
+    var f = CONFIG.quiz.feelings[j];
+    h += '<button class="opt" type="button" data-feel="' + f.id + '">' + esc(f.label) + "</button>";
+  }
+  if (feelings) feelings.innerHTML = h;
+  h = "";
+  for (var k = 0; k < CONFIG.quiz.lastVisit.length; k++) {
+    var l = CONFIG.quiz.lastVisit[k];
+    h += '<button class="opt" type="button" data-last="' + l.id + '">' + esc(l.label) + "</button>";
+  }
+  if (last) last.innerHTML = h;
+}
+
+function showQuizStep(n) {
+  quiz.step = n;
+  var steps = document.querySelectorAll(".qstep");
+  for (var i = 0; i < steps.length; i++) {
+    steps[i].className = steps[i].getAttribute("data-q") == n ? "qstep on" : "qstep";
+  }
+  var dots = document.querySelectorAll(".qdots span");
+  for (var j = 0; j < dots.length; j++) dots[j].className = j < n ? "on" : "";
+}
+
+/* The recommendation: one treatment, in plain words. */
+function recommend(area, feeling, last) {
+  var map = {
+    neck: { stiff: "deep-tissue", tired: "aroma", stressed: "aroma", sore: "deep-tissue" },
+    back: { stiff: "deep-tissue", tired: "swedish", stressed: "swedish", sore: "deep-tissue" },
+    legs: { stiff: "foot", tired: "foot", stressed: "foot", sore: "foot" },
+    whole: { stiff: "thai-dry", tired: "swedish", stressed: "balinese", sore: "swedish" },
+    head: { stiff: "aroma", tired: "aroma", stressed: "aroma", sore: "swedish" }
+  };
+  var id = (map[area] && map[area][feeling]) || "swedish";
+  var firstTimer = (last === "never" || last === "long");
+  if (firstTimer && id === "deep-tissue") id = "swedish";
+  var t = treatmentById(id);
+  var why = "";
+  if (id === "foot") why = "Your legs and feet are carrying the day. The foot massage works the feet and calves and takes 45 minutes.";
+  else if (id === "deep-tissue") why = "A firm, slow massage on the tight area. Tell the therapist if you want it lighter; they will follow you, not the other way round.";
+  else if (id === "aroma") why = "Warm oil and a slow pace, with the head and shoulders given the most time. Good when the week is in your shoulders.";
+  else if (id === "thai-dry") why = "No oil, more stretching and movement. You keep loose clothing on, and you can go back out afterwards.";
+  else if (id === "balinese") why = "A long, even session over the whole body. It is the one to pick when you want an hour and a quarter to yourself.";
+  else why = "Long, warm strokes at an easy pace. It settles a tired body rather than working hard on one spot.";
+  if (firstTimer && id === "swedish") why += " Since it has been a while, this is a good one to start with.";
+  return { treatment: t, why: why };
+}
+
+function wireQuiz() {
+  var host = document.getElementById("quiz");
+  if (!host) return;
+  renderQuizOptions();
+  showQuizStep(1);
+  host.addEventListener("click", function (e) {
+    var b = e.target.closest(".opt");
+    if (!b) return;
+    if (b.hasAttribute("data-area")) {
+      quiz.area = b.getAttribute("data-area");
+      showQuizStep(2);
+      return;
+    }
+    if (b.hasAttribute("data-feel")) {
+      quiz.feeling = b.getAttribute("data-feel");
+      showQuizStep(3);
+      return;
+    }
+    if (b.hasAttribute("data-last")) {
+      quiz.last = b.getAttribute("data-last");
+      var r = recommend(quiz.area, quiz.feeling, quiz.last);
+      var res = document.getElementById("quizResult");
+      res.innerHTML = '<p class="eyebrow" style="margin-bottom:8px">Your one treatment</p>'
+        + '<p class="rec">' + esc(r.treatment.name) + "</p>"
+        + '<p class="why">' + esc(r.why) + "</p>"
+        + '<p class="small muted" style="margin-top:10px">' + esc(r.treatment.time) + " &middot; " + esc(r.treatment.price) + " (example price). " + esc(r.treatment.oil) + ".</p>"
+        + '<p style="margin-top:18px"><a class="btn btn-primary btn-block" href="' + base() + "book/?t=" + esc(r.treatment.id) + '">Book ' + esc(r.treatment.name) + "</a></p>"
+        + '<p style="margin-top:10px"><button class="btn btn-ghost btn-block" type="button" id="quizAgain">Start again</button></p>';
+      document.getElementById("quizSteps").style.display = "none";
+      document.getElementById("quizDots").style.display = "none";
+      res.className = "result on";
+      var again = document.getElementById("quizAgain");
+      if (again) again.addEventListener("click", resetQuiz);
+    }
+  });
+}
+function resetQuiz() {
+  quiz = { area: null, feeling: null, last: null, step: 1 };
+  var res = document.getElementById("quizResult");
+  res.className = "result";
+  res.innerHTML = "";
+  document.getElementById("quizSteps").style.display = "";
+  document.getElementById("quizDots").style.display = "";
+  showQuizStep(1);
+}
+
+/* ---- requests ---- */
+function getRequests() {
+  try { return JSON.parse(localStorage.getItem(REQ_STORE) || "[]"); } catch (e) { return []; }
+}
+function saveRequest(row) {
+  var list = getRequests();
+  list.unshift(row);
+  if (list.length > 60) list = list.slice(0, 60);
+  try { localStorage.setItem(REQ_STORE, JSON.stringify(list)); } catch (e) {}
+}
+function cleanPhone(v) {
+  var d = (v || "").replace(/[^0-9]/g, "");
+  if (d.length === 12 && d.slice(0, 2) === "91") d = d.slice(2);
+  if (d.length === 11 && d.charAt(0) === "0") d = d.slice(1);
+  return d;
+}
+
+/* ---- booking ---- */
+var booking = { step: 1, treatmentId: null, slot: null, name: "", phone: "", day: "" };
+
+function bookingEls() {
+  return {
+    flow: document.getElementById("bookFlow"),
+    steps: document.querySelectorAll("#bookFlow .steps li"),
+    panes: document.querySelectorAll("#bookFlow .step"),
+    back: document.getElementById("bkBack"),
+    next: document.getElementById("bkNext"),
+    msg: document.getElementById("bkMsg")
+  };
+}
+function showStep(n) {
+  var e = bookingEls();
+  if (!e.flow) return;
+  booking.step = n;
+  for (var i = 0; i < e.panes.length; i++) {
+    e.panes[i].className = e.panes[i].getAttribute("data-step") == n ? "step on" : "step";
+  }
+  for (var j = 0; j < e.steps.length; j++) {
+    var num = parseInt(e.steps[j].getAttribute("data-step"), 10);
+    e.steps[j].className = num === n ? "on" : (num < n ? "done" : "");
+  }
+  e.back.style.visibility = n === 1 ? "hidden" : "visible";
+  e.next.textContent = n === 3 ? "Send on WhatsApp" : "Next";
+  e.msg.textContent = "";
+  e.msg.className = "formmsg";
+  window.scrollTo({ top: Math.max(0, e.flow.getBoundingClientRect().top + window.scrollY - 70), behavior: "smooth" });
+}
+function renderTreatmentChoices() {
+  var box = document.getElementById("bkTreatments");
+  if (!box) return;
+  var h = "";
+  for (var i = 0; i < CONFIG.treatments.length; i++) {
+    var t = CONFIG.treatments[i];
+    h += '<button type="button" class="choice' + (booking.treatmentId === t.id ? " on" : "") + '" data-t="' + t.id + '">'
+      + "<strong>" + esc(t.name) + "</strong><span>" + esc(t.time) + " &middot; " + esc(t.price) + "</span></button>";
+  }
+  box.innerHTML = h;
+  box.onclick = function (ev) {
+    var b = ev.target.closest(".choice");
+    if (!b) return;
+    booking.treatmentId = b.getAttribute("data-t");
+    renderTreatmentChoices();
+  };
+}
+function renderSlotChoices() {
+  var box = document.getElementById("bkSlots");
+  if (!box) return;
+  var h = "";
+  for (var i = 0; i < CONFIG.slots.length; i++) {
+    var s = CONFIG.slots[i];
+    h += '<button type="button" class="choice' + (booking.slot === s.time ? " on" : "") + '" data-slot="' + esc(s.time) + '"' + (s.taken ? " disabled" : "") + ">"
+      + "<strong>" + esc(s.time) + "</strong>"
+      + '<span class="' + (s.taken ? "taken" : "") + '">' + (s.taken ? "Taken" : "Free") + "</span></button>";
+  }
+  box.innerHTML = h;
+  box.onclick = function (ev) {
+    var b = ev.target.closest(".choice");
+    if (!b || b.disabled) return;
+    booking.slot = b.getAttribute("data-slot");
+    renderSlotChoices();
+  };
+}
+function wireBooking() {
+  var e = bookingEls();
+  if (!e.flow) return;
+  var q = new URLSearchParams(location.search).get("t");
+  if (q && treatmentById(q)) booking.treatmentId = q;
+  renderTreatmentChoices();
+  renderSlotChoices();
+  showStep(1);
+  e.back.addEventListener("click", function () { if (booking.step > 1) showStep(booking.step - 1); });
+  e.next.addEventListener("click", function () {
+    if (booking.step === 1) {
+      if (!booking.treatmentId) { e.msg.textContent = "Pick a treatment first."; return; }
+      showStep(2); return;
+    }
+    if (booking.step === 2) {
+      if (!booking.slot) { e.msg.textContent = "Pick a time that is free."; return; }
+      showStep(3); return;
+    }
+    var name = document.getElementById("bkName");
+    var phone = document.getElementById("bkPhone");
+    var day = document.getElementById("bkDay");
+    var bad = false;
+    e.msg.className = "formmsg";
+    if (name.value.trim().length < 2) { name.className = "bad"; bad = true; } else { name.className = ""; }
+    var p = cleanPhone(phone.value);
+    if (!/^[6-9][0-9]{9}$/.test(p)) { phone.className = "bad"; bad = true; } else { phone.className = ""; }
+    if (bad) { e.msg.textContent = "Please add your name and a 10 digit mobile number."; return; }
+
+    var t = treatmentById(booking.treatmentId);
+    var when = new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+    saveRequest({ name: name.value.trim(), treatment: t.name, slot: booking.slot, day: day.value.trim(), phone: p, when: when });
+
+    var text = "Booking request - " + CONFIG.spa.name + ", " + CONFIG.spa.branch + "\n"
+      + "Name: " + name.value.trim() + "\n"
+      + "Treatment: " + t.name + " (" + t.time + ")\n"
+      + "Preferred time: " + booking.slot + "\n"
+      + "Preferred day: " + (day.value.trim() || "Any day") + "\n"
+      + "Phone: " + p;
+    window.open("https://wa.me/" + CONFIG.spa.phone1raw + "?text=" + encodeURIComponent(text), "_blank");
+    e.msg.className = "formmsg ok";
+    e.msg.textContent = "Opening WhatsApp to the spa. If nothing opens, call " + CONFIG.spa.phone1 + ".";
+  });
+}
+
+/* ---- gift vouchers ---- */
+function wireGifts() {
+  var host = document.getElementById("giftApp");
+  if (!host) return;
+  var picked = null;
+  var amounts = document.getElementById("amounts");
+  var h = "";
+  for (var i = 0; i < CONFIG.voucherAmounts.length; i++) {
+    h += '<button class="amount" type="button" data-amt="' + esc(CONFIG.voucherAmounts[i]) + '">' + esc(CONFIG.voucherAmounts[i]) + "</button>";
+  }
+  amounts.innerHTML = h;
+  amounts.addEventListener("click", function (e) {
+    var b = e.target.closest(".amount");
+    if (!b) return;
+    picked = b.getAttribute("data-amt");
+    var all = amounts.querySelectorAll(".amount");
+    for (var k = 0; k < all.length; k++) all[k].className = all[k] === b ? "amount on" : "amount";
+  });
+
+  document.getElementById("giftForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = document.getElementById("giftMsg");
+    var to = document.getElementById("giftTo").value.trim();
+    var note = document.getElementById("giftNote").value.trim();
+    if (!picked) { msg.textContent = "Pick an amount first."; msg.className = "formmsg"; return; }
+    var code = "MH-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + new Date().getDate();
+    var card = document.getElementById("voucher");
+    card.innerHTML = '<div class="voucher-card">'
+      + "<h3>Gift voucher</h3>"
+      + '<p class="small" style="color:#cfdccf;margin:0">' + esc(CONFIG.spa.name) + ", " + esc(CONFIG.spa.branch) + "</p>"
+      + '<p class="amt">' + esc(picked) + "</p>"
+      + (to ? '<p class="small" style="color:#cfdccf;margin:0">For ' + esc(to) + "</p>" : "")
+      + (note ? '<p class="msg">&ldquo;' + esc(note) + "&rdquo;</p>" : "")
+      + '<p class="code">' + esc(code) + "</p>"
+      + '<p class="tiny" style="color:#cfdccf;margin-top:14px">Example voucher. The amount and the code are examples; the spa issues the real one at the desk.</p>'
+      + "</div>"
+      + '<p style="margin-top:16px"><a class="btn btn-primary btn-block" id="giftSend" href="#">Send it on WhatsApp</a></p>';
+    card.className = "voucher on";
+    var text = "Gift voucher request - " + CONFIG.spa.name + ", " + CONFIG.spa.branch + "\n"
+      + "Amount: " + picked + "\n"
+      + (to ? "For: " + to + "\n" : "")
+      + (note ? "Message: " + note + "\n" : "")
+      + "Code: " + code;
+    document.getElementById("giftSend").href = "https://wa.me/" + CONFIG.spa.phone1raw + "?text=" + encodeURIComponent(text);
+    msg.className = "formmsg ok";
+    msg.textContent = "Voucher ready. Send it, or take a screenshot.";
+  });
+}
+
+/* ---- front desk ---- */
+function renderDesk() {
+  var host = document.getElementById("deskApp");
+  if (!host) return;
+  var list = getRequests();
+  var todayKey = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+  var today = 0;
+  for (var i = 0; i < list.length; i++) if ((list[i].when || "").indexOf(todayKey) > -1) today++;
+
+  var reqs = "";
+  if (!list.length) reqs = '<p class="empty">No requests yet. A booking sent from this phone appears here.</p>';
+  else {
+    reqs = '<ul class="list">';
+    for (var k = 0; k < list.length; k++) {
+      var r = list[k];
+      reqs += "<li><strong>" + esc(r.name) + " &middot; " + esc(r.phone) + '</strong><span class="when">' + esc(r.treatment) + " &middot; " + esc(r.slot) + (r.day ? " &middot; " + esc(r.day) : "") + '</span><span class="note">asked ' + esc(r.when) + "</span></li>";
+    }
+    reqs += "</ul>";
+  }
+
+  var taken = '<ul class="list">';
+  for (var a = 0; a < CONFIG.slots.length; a++) {
+    var s = CONFIG.slots[a];
+    taken += "<li><strong>" + esc(s.time) + '</strong><span class="note">' + (s.taken ? "Taken (sample booking)" : "Free") + "</span></li>";
+  }
+  taken += "</ul>";
+
+  host.innerHTML = '<p class="eyebrow">Front desk</p>'
+    + "<h1 style=\"margin-bottom:10px\">Today at the spa</h1>"
+    + '<p class="muted" style="font-size:19px">Requests sent from this phone are real. The sample bookings and slots below are examples.</p>'
+    + '<div class="stat-row">'
+    + '<div class="stat"><span class="num">' + today + '</span><span class="label">Requests today</span></div>'
+    + '<div class="stat"><span class="num">' + list.length + '</span><span class="label">Requests waiting</span></div>'
+    + '<div class="stat"><span class="num">' + CONFIG.slots.filter(function (x) { return x.taken; }).length + '</span><span class="label">Slots taken today</span></div>'
+    + "</div>"
+    + '<div class="block"><h3 style="margin-bottom:8px">Requests</h3>' + reqs + "</div>"
+    + '<div class="block"><h3 style="margin-bottom:8px">Slots today</h3>' + taken + "</div>";
+}
+
+/* ---- settings ---- */
+function getKey() {
+  try { return localStorage.getItem(KEY_STORE) || ""; } catch (e) { return ""; }
+}
+function renderOwnerList() {
+  var box = document.getElementById("ownerList");
+  if (!box) return;
+  var list = getRequests();
+  if (!list.length) { box.innerHTML = '<p class="empty">No requests yet.</p>'; return; }
+  var h = '<ul class="list">';
+  for (var i = 0; i < list.length; i++) {
+    var r = list[i];
+    h += "<li><strong>" + esc(r.name) + " &middot; " + esc(r.phone) + '</strong><span class="when">' + esc(r.treatment) + " &middot; " + esc(r.slot) + '</span><span class="note">' + esc(r.when) + "</span></li>";
+  }
+  box.innerHTML = h + "</ul>";
+}
+function wireSettings() {
+  var save = document.getElementById("saveKey");
+  if (!save) return;
+  var field = document.getElementById("groqKey");
+  var msg = document.getElementById("keyMsg");
+  field.value = getKey();
+  document.getElementById("keyState").textContent = getKey() ? "A key is saved on this phone." : "No key saved yet.";
+  save.addEventListener("click", function () {
+    var v = field.value.trim();
+    msg.className = "formmsg";
+    if (v.length < 20) { msg.textContent = "That does not look like a Groq key. Keys start with gsk_."; return; }
+    try { localStorage.setItem(KEY_STORE, v); } catch (e) {}
+    document.getElementById("keyState").textContent = "A key is saved on this phone.";
+    msg.className = "formmsg ok";
+    msg.textContent = "Key saved. The assistant now answers in its own words.";
+  });
+  document.getElementById("clearKey").addEventListener("click", function () {
+    try { localStorage.removeItem(KEY_STORE); } catch (e) {}
+    field.value = "";
+    document.getElementById("keyState").textContent = "No key saved yet.";
+    msg.className = "formmsg ok";
+    msg.textContent = "Key removed from this phone.";
+  });
+  document.getElementById("clearReq").addEventListener("click", function () {
+    try { localStorage.removeItem(REQ_STORE); } catch (e) {}
+    renderOwnerList();
+  });
+  renderOwnerList();
+}
+
+/* ---- speech ---- */
+var currentUtterance = null;
+function currentSpeechLang() {
+  var l = lang();
+  if (l === "kn") return "kn-IN";
+  if (l === "hi") return "hi-IN";
+  return "en-IN";
+}
+function isMuted() {
+  try { return localStorage.getItem("mh_mute") === "1"; } catch (e) { return false; }
+}
+function voiceList() {
+  try { return window.speechSynthesis.getVoices() || []; } catch (e) { return []; }
+}
+function pickVoice(l, voices) {
+  voices = voices || voiceList();
+  if (!voices.length) return null;
+  var want = String(l || "en-IN").toLowerCase();
+  var base = want.split("-")[0];
+  var i, v, x;
+  for (i = 0; i < voices.length; i++) { v = voices[i]; x = (v.lang || "").toLowerCase(); if (x === want) return v; }
+  for (i = 0; i < voices.length; i++) { v = voices[i]; x = (v.lang || "").toLowerCase(); if (x.indexOf(base) === 0) return v; }
+  for (i = 0; i < voices.length; i++) { v = voices[i]; x = (v.lang || "").toLowerCase(); if (x.indexOf("en") === 0) return v; }
+  return voices[0];
+}
+function speechAvailable() {
+  return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== "undefined");
+}
+function setVoiceState() {
+  var el = document.getElementById("chatVoice");
+  if (!el) return;
+  if (!speechAvailable()) { el.textContent = "Voice: not available in this browser. Answers show as text."; el.className = "chat-note warn"; return; }
+  if (isMuted()) { el.textContent = "Voice: off. Tap the speaker to turn it back on."; el.className = "chat-note"; return; }
+  var v = pickVoice(currentSpeechLang(), voiceList());
+  el.textContent = v ? ("Voice: on, " + (v.name || v.lang) + ".") : "Voice: on. Loading the phone's voices\u2026";
+  el.className = "chat-note";
+}
+function primeSpeech() {
+  if (!speechAvailable()) return;
+  try {
+    window.speechSynthesis.getVoices();
+    if (!primeSpeech.done) {
+      primeSpeech.done = true;
+      var warm = new window.SpeechSynthesisUtterance(" ");
+      warm.volume = 0;
+      warm.lang = currentSpeechLang();
+      var wv = pickVoice(warm.lang);
+      if (wv) { warm.voice = wv; warm.lang = wv.lang || warm.lang; }
+      currentUtterance = warm;
+      window.speechSynthesis.speak(warm);
+    }
+  } catch (e) {}
+}
+function speakNote(msg) {
+  var note = document.getElementById("chatNote");
+  if (!note) return;
+  note.textContent = msg;
+  note.className = "chat-note warn";
+}
+function speakAttempt(text, l, tries) {
+  var synth = window.speechSynthesis;
+  var voices = voiceList();
+  if (!voices.length && tries < 4) { window.setTimeout(function () { speakAttempt(text, l, tries + 1); }, 350); return; }
+  try {
+    var u = new window.SpeechSynthesisUtterance(String(text));
+    var v = pickVoice(l, voices);
+    if (v) { u.voice = v; u.lang = v.lang || l; } else { u.lang = l; }
+    u.rate = 0.95; u.pitch = 1; u.volume = 1;
+    var started = false;
+    u.onstart = function () { started = true; };
+    u.onerror = function (ev) {
+      var err = (ev && ev.error) ? ev.error : "";
+      if (err && err !== "interrupted" && err !== "canceled") speakNote("The phone blocked the spoken reply (" + err + "). The answer is above as text.");
+    };
+    u.onend = function () { currentUtterance = null; if (!started) speakNote("The phone did not play the spoken reply. The answer is above as text."); };
+    currentUtterance = u;
+    if (synth.speaking || synth.pending) synth.cancel();
+    window.setTimeout(function () {
+      try { synth.resume(); synth.speak(u); } catch (e) { speakNote("The phone could not speak the reply. The answer is above as text."); }
+    }, 80);
+  } catch (e) { speakNote("The phone could not speak the reply. The answer is above as text."); }
+}
+function speak(text) {
+  if (!text) return;
+  if (isMuted()) return;
+  if (!speechAvailable()) { speakNote("This browser cannot speak out loud. The answer is above as text."); return; }
+  speakAttempt(text, currentSpeechLang(), 0);
+}
+
+/* ---- assistant ---- */
+var chatHistory = [];
+
+function localAnswer(q) {
+  var t = String(q || "").toLowerCase();
+  var f = facts();
+  var s = CONFIG.spa;
+  function has() { for (var i = 0; i < arguments.length; i++) if (t.indexOf(arguments[i]) > -1) return true; return false; }
+  if (has("pregnan", "injur", "surgery", "medic", "गर्भ", "चोट", "ಗರ್ಭ", "ಗಾಯ")) return f.care;
+  if (has("price", "cost", "charge", "rate", "कितन", "कीमत", "खर्च", "ಎಷ್ಟು", "ದರ")) {
+    return f.treatments + " " + "Prices are examples on this site; the spa confirms the price when you book.";
+  }
+  if (has("time", "open", "close", "hour", "when", "समय", "ಸಮಯ")) return f.timings;
+  if (has("where", "address", "location", "direction", "reach", "कहाँ", "पता", "ಎಲ್ಲಿ", "ವಿಳಾಸ")) return f.where;
+  if (has("phone", "call", "number", "contact", "whatsapp", "email", "फोन", "ನಂಬರ್")) return f.phone;
+  if (has("book", "appointment", "slot", "reserve", "बुक", "अपॉइंट", "ಬುಕ್")) return f.book;
+  if (has("first", "wear", "bring", "oil", "early", "पहली", "ಮೊದಲ")) return f.first;
+  if (has("gift", "voucher", "coupon", "उपहार", "गिफ्ट", "ಉಡುಗೊರೆ")) return f.gift;
+  if (has("swedish", "aroma", "thai", "deep", "balinese", "foot", "massage", "मसाज", "ಮಸಾಜ್")) return f.treatments;
+  return f.fallback;
+}
+
+function buildChat() {
+  var fab = document.createElement("button");
+  fab.className = "chat-fab";
+  fab.type = "button";
+  fab.textContent = "Ask the spa";
+
+  var panel = document.createElement("div");
+  panel.className = "chat-panel";
+  panel.innerHTML = '<div class="chat-head"><div><strong>' + esc(CONFIG.spa.name) + "</strong>"
+    + '<span id="chatSub">' + esc(CONFIG.spa.branch) + " &middot; English, हिंदी, ಕನ್ನಡ</span></div>"
+    + '<div class="chat-tools"><button id="chatMute" type="button" aria-label="Turn spoken replies on or off">&#128266;</button>'
+    + '<button class="chat-close" type="button" aria-label="Close">&times;</button></div></div>'
+    + '<p class="chat-note" id="chatVoice"></p>'
+    + '<div class="chat-body" id="chatBody"></div>'
+    + '<p class="chat-note" id="chatNote"></p>'
+    + '<button class="chat-book" type="button" id="chatBook">Book a treatment</button>'
+    + '<form class="chat-foot" id="chatForm">'
+    + '<button class="chat-mic" type="button" id="chatMic" aria-label="Speak your question">&#127908;</button>'
+    + '<input id="chatInput" type="text" autocomplete="off" placeholder="Ask about treatments or booking">'
+    + '<button class="chat-send" type="submit">Send</button></form>';
+
+  document.body.appendChild(fab);
+  document.body.appendChild(panel);
+
+  var mic = document.getElementById("chatMic");
+  var mute = document.getElementById("chatMute");
+  var note = document.getElementById("chatNote");
+  var input = document.getElementById("chatInput");
+  if (isMuted()) mute.textContent = "\uD83D\uDD08";
+  setVoiceState();
+  if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
+    window.speechSynthesis.addEventListener("voiceschanged", setVoiceState);
+  }
+
+  fab.addEventListener("click", function () {
+    primeSpeech();
+    panel.classList.add("open");
+    fab.style.display = "none";
+    note.textContent = getKey() ? "" : "Answering from the spa's own details.";
+    note.className = "chat-note";
+    if (!chatHistory.length) pushBubble(facts().greeting, "out");
+    setVoiceState();
+    input.focus();
+  });
+  panel.querySelector(".chat-close").addEventListener("click", function () {
+    panel.classList.remove("open");
+    fab.style.display = "flex";
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopListening();
+  });
+  mute.addEventListener("click", function () {
+    var m = !isMuted();
+    try { localStorage.setItem("mh_mute", m ? "1" : "0"); } catch (e) {}
+    mute.textContent = m ? "\uD83D\uDD08" : "\uD83D\uDD06";
+    if (m && window.speechSynthesis) window.speechSynthesis.cancel();
+    setVoiceState();
+  });
+  document.getElementById("chatBook").addEventListener("click", function () { location.href = base() + "book/"; });
+  document.getElementById("chatForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    primeSpeech();
+    askAssistant(input.value.trim());
+  });
+  setupVoice(mic, input, note);
+}
+
+function askAssistant(text) {
+  if (!text) return;
+  var input = document.getElementById("chatInput");
+  var note = document.getElementById("chatNote");
+  if (!getKey()) {
+    var local = localAnswer(text);
+    input.value = "";
+    pushBubble(text, "in");
+    pushBubble(local, "out");
+    note.textContent = "Answered from the spa's own details.";
+    note.className = "chat-note";
+    speak(local);
+    return;
+  }
+  input.value = "";
+  pushBubble(text, "in");
+  var thinking = pushBubble("One moment\u2026", "out");
+  chatHistory.push({ role: "user", content: text });
+  var messages = [{ role: "system", content: systemPrompt() }].concat(chatHistory.slice(-8));
+  callGroq(messages).then(function (reply) {
+    thinking.textContent = reply;
+    chatHistory.push({ role: "assistant", content: reply });
+    speak(reply);
+  }).catch(function (err) {
+    thinking.textContent = (err && err.code === "badkey")
+      ? "That key was not accepted. Please check it on the Settings page."
+      : "I could not reach the assistant just now. Please call " + CONFIG.spa.phone1 + ".";
+  });
+}
+function pushBubble(text, side) {
+  var body = document.getElementById("chatBody");
+  var p = document.createElement("p");
+  p.className = "bub " + side;
+  p.textContent = text;
+  body.appendChild(p);
+  body.scrollTop = body.scrollHeight;
+  return p;
+}
+function systemPrompt() {
+  var data = {
+    spa: CONFIG.spa,
+    treatments: CONFIG.treatments,
+    slots: CONFIG.slots.map(function (s) { return { time: s.time, taken: s.taken }; }),
+    firstVisit: CONFIG.firstVisit,
+    voucherAmounts: CONFIG.voucherAmounts
+  };
+  return "You are the front desk assistant for " + CONFIG.spa.name + ", " + CONFIG.spa.branch + " branch, a Thai wellness spa in Bengaluru. "
+    + "Answer in the language the person writes in: English, Hindi or Kannada. Warm, short sentences, no hard sell. "
+    + "Use ONLY these facts: " + JSON.stringify(data) + " "
+    + "Every price and duration is an example: say so when you give one. Never invent a Nagavara phone number; the only numbers are the two in the facts, which are the brand's lines. "
+    + "Never make a medical claim, never promise a cure or a specific therapist, and never advise on pregnancy, injury, surgery or medication beyond telling them to call the spa first and speak to the therapist. "
+    + "Keep answers under 55 words.";
+}
+function callGroq(messages) {
+  var key = getKey();
+  var models = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "openai/gpt-oss-20b"];
+  function attempt(i) {
+    return fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+      body: JSON.stringify({ model: models[i], messages: messages, temperature: 0.35, max_tokens: 220 })
+    }).then(function (r) {
+      if (r.status === 401 || r.status === 403) { var e = new Error("bad key"); e.code = "badkey"; throw e; }
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (j) {
+      var t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+      if (!t) throw new Error("empty");
+      return String(t).trim();
+    }).catch(function (err) {
+      if (err && err.code === "badkey") throw err;
+      if (i + 1 < models.length) return attempt(i + 1);
+      throw err;
+    });
+  }
+  return attempt(0);
+}
+
+/* ---- voice input ---- */
+var recogniser = null;
+var listening = false;
+function stopListening() {
+  listening = false;
+  if (recogniser) { try { recogniser.stop(); } catch (e) {} }
+  var mic = document.getElementById("chatMic");
+  if (mic) mic.classList.remove("listening");
+}
+function setupVoice(mic, input, note) {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!mic) return;
+  if (!SR) { mic.style.display = "none"; return; }
+  mic.addEventListener("click", function () {
+    if (listening) { stopListening(); return; }
+    primeSpeech();
+    try {
+      recogniser = new SR();
+      recogniser.lang = currentSpeechLang();
+      recogniser.interimResults = true;
+      recogniser.maxAlternatives = 1;
+      recogniser.continuous = false;
+    } catch (e) { mic.style.display = "none"; return; }
+    var heard = "";
+    listening = true;
+    mic.classList.add("listening");
+    note.textContent = "Listening\u2026 speak now (" + currentSpeechLang() + ")";
+    note.className = "chat-note";
+    recogniser.onresult = function (ev) {
+      heard = "";
+      for (var i = 0; i < ev.results.length; i++) heard += ev.results[i][0].transcript;
+      input.value = heard;
+      if (ev.results[ev.results.length - 1].isFinal) {
+        note.textContent = "Heard: \u201c" + heard.trim() + "\u201d";
+        stopListening();
+        if (heard.trim().length > 1) askAssistant(heard.trim());
+      }
+    };
+    recogniser.onerror = function (ev) {
+      stopListening();
+      note.textContent = ev.error === "not-allowed"
+        ? "Microphone permission was blocked. Allow it in the browser, or type instead."
+        : "Did not catch that. Tap the mic and try again, or type.";
+      note.className = "chat-note warn";
+    };
+    recogniser.onend = function () { stopListening(); };
+    try { recogniser.start(); } catch (e) { stopListening(); }
+  });
+}
+
+/* ---- boot ---- */
+document.addEventListener("DOMContentLoaded", function () {
+  markNav();
+  renderMenu();
+  wireQuiz();
+  wireBooking();
+  wireGifts();
+  renderDesk();
+  wireSettings();
+  buildChat();
+});
