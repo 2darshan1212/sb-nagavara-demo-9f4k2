@@ -446,6 +446,8 @@ function renderThali() {
     }
   };
   renderPlate();
+  if (typeof syncThali3D === "function") syncThali3D();
+  if (typeof watchPlate === "function") watchPlate();
   var price = document.getElementById("thaliPrice");
   if (price) price.textContent = money(thaliTotal());
   var full = document.getElementById("thaliFull");
@@ -1282,6 +1284,7 @@ function renderDishSheet() {
     + '<div class="sheet-head"><div><p class="eyebrow" style="margin-bottom:4px">Make it yours</p><h3 style="font-size:24px">' + esc(d.name) + "</h3></div>"
     + '<button class="sheet-x" type="button" id="dishClose" aria-label="Close">&times;</button></div>'
     + '<p class="small muted">' + esc(d.note) + "</p>"
+    + '<div class="dish3d" id="dish3d"></div>'
     + '<div class="dish-preview">' + art(d.art) + '<span class="dp-price">' + money(unit) + "</span></div>"
     + '<h4 style="margin:16px 0 6px">Add something</h4><div class="optrow">';
   for (var j = 0; j < CONFIG.addons.length; j++) {
@@ -1295,7 +1298,15 @@ function renderDishSheet() {
     + '<p class="tiny" style="margin-top:8px">The changes travel to the kitchen with the order, printed next to the dish.</p>'
     + "</div>";
   sheet.innerHTML = h;
-  document.getElementById("dishClose").onclick = function () { sheet.className = "sheet"; };
+  if (dishEdit.mountedFor !== d.id) {
+    dishEdit.mountedFor = d.id;
+    if (typeof mountDish3D === "function") mountDish3D(ART3D[d.art] || "curry");
+  }
+  document.getElementById("dishClose").onclick = function () {
+    sheet.className = "sheet";
+    if (typeof wg3d !== "undefined" && wg3d.dish) { try { wg3d.dish.dispose(); } catch (e) {} wg3d.dish = null; }
+    dishEdit.mountedFor = null;
+  };
   sheet.onclick = function (ev) {
     if (ev.target === sheet) { sheet.className = "sheet"; return; }
     var a = ev.target.closest("[data-addon]");
@@ -1324,3 +1335,75 @@ function renderDishSheet() {
     }
   };
 }
+
+/* ---- the 3D plate and dish views, loaded only when needed ---- */
+var wg3d = { loading: false, failed: false, thali: null, dish: null, watched: false };
+function load3D(cb) {
+  if (window.WG3D) { cb(); return; }
+  if (wg3d.failed) return;
+  if (wg3d.loading) { window.addEventListener("wg3d-ready", function () { cb(); }, { once: true }); return; }
+  wg3d.loading = true;
+  var s = document.createElement("script");
+  s.type = "module";
+  s.src = base() + "assets/three-scene.js";
+  s.onload = function () { cb(); };
+  s.onerror = function () { wg3d.failed = true; };
+  document.head.appendChild(s);
+}
+function drop3D() {
+  if (wg3d.thali) { try { wg3d.thali.dispose(); } catch (e) {} wg3d.thali = null; }
+  if (wg3d.dish) { try { wg3d.dish.dispose(); } catch (e) {} wg3d.dish = null; }
+  wg3d.failed = true;
+  document.body.classList.remove("has3d");
+}
+function syncThali3D() {
+  if (!wg3d.thali) return;
+  var s = thaliState();
+  wg3d.thali.setSlot("dal", s.dal ? "dal" : null);
+  wg3d.thali.setSlot("sabzi", s.sabzi ? "sabzi" : null);
+  wg3d.thali.setSlot("bread", s.bread ? "bread" : null);
+  wg3d.thali.setSlot("rice", s.rice ? "rice" : null);
+  wg3d.thali.setSlot("sweet", s.sweet ? "sweet" : null);
+}
+function mountThali3D() {
+  var host = document.getElementById("plate3d");
+  if (!host || wg3d.thali || wg3d.failed) return;
+  load3D(function () {
+    if (!window.WG3D || !window.WG3D.supported) { wg3d.failed = true; return; }
+    var inst = window.WG3D.thali(host, { onSlow: function () { drop3D(); } });
+    if (!inst) { wg3d.failed = true; return; }
+    wg3d.thali = inst;
+    document.body.classList.add("has3d");
+    syncThali3D();
+  });
+}
+function watchPlate() {
+  var host = document.getElementById("plate3d");
+  if (!host || wg3d.watched) return;
+  wg3d.watched = true;
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { mountThali3D(); io.disconnect(); }
+    }, { rootMargin: "200px" });
+    io.observe(host);
+  } else {
+    mountThali3D();
+  }
+}
+var ART3D = { bowl: "curry", pot: "pot", skewer: "kebab", kebab: "kebab", bread: "bread", sweet: "sweet", glass: "glass", cup: "glass", pasta: "curry", pizza: "curry", plate: "curry" };
+function mountDish3D(kind) {
+  var host = document.getElementById("dish3d");
+  if (!host) return;
+  if (wg3d.dish) { try { wg3d.dish.dispose(); } catch (e) {} wg3d.dish = null; }
+  host.innerHTML = "";
+  host.className = "dish3d";
+  load3D(function () {
+    if (!window.WG3D || !window.WG3D.supported) { host.className = "dish3d off"; return; }
+    var inst = window.WG3D.dish(host, kind, { onSlow: function () { host.className = "dish3d off"; } });
+    if (!inst) { host.className = "dish3d off"; return; }
+    wg3d.dish = inst;
+  });
+}
+document.addEventListener("DOMContentLoaded", function () {
+  if (document.getElementById("plate3d")) { watchPlate(); }
+});
