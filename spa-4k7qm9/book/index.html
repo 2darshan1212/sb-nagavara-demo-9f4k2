@@ -40,6 +40,20 @@
     <h1 style="margin-bottom:12px">Book a treatment</h1>
     <p class="muted" style="font-size:19px;margin-bottom:26px">Pick the treatment, then a day and a slot, then your name and phone. WhatsApp opens with the details typed out.</p>
 
+    <div class="slip" id="apptCard">
+      <div class="slip-top"><p class="eyebrow" style="margin:0">Your appointment</p><span class="swatch" id="cardSwatch"></span></div>
+      <h2 id="cardTreatment" style="margin:10px 0 14px">Not chosen yet</h2>
+      <ul class="slip-rows">
+        <li><span>Duration</span><span id="cardDuration">&mdash;</span></li>
+        <li><span>Aroma</span><span id="cardAroma">Not chosen yet</span></li>
+        <li><span>Pressure</span><span id="cardPressure">Medium, steady pressure</span></li>
+        <li><span>Time</span><span id="cardSlot">Not chosen yet</span></li>
+        <li><span>Day</span><span id="cardDay">Any day</span></li>
+        <li><span>Price</span><span id="cardPrice">&mdash;</span></li>
+      </ul>
+      <p class="tiny" id="cardHint">Fill in a treatment and a time and this card completes.</p>
+    </div>
+
     <div id="bookFlow">
       <ol class="steps">
         <li data-step="1" class="on">Treatment</li>
@@ -51,12 +65,31 @@
         <h2 style="margin-bottom:10px">Which treatment?</h2>
         <p class="small muted">Prices are examples. The spa confirms the price when it confirms the slot.</p>
         <div class="choices" id="bkTreatments"></div>
+        <div class="figure-wrap">
+          <svg id="figure" viewBox="0 0 120 270" role="img" aria-label="Simple outline of a person, showing the area a treatment works on">
+            <circle cx="60" cy="26" r="15" data-area="neck"/>
+            <path d="M52 44 L52 58 L68 58 L68 44" data-area="neck"/>
+            <path d="M40 62 Q60 54 80 62 L84 118 Q60 128 36 118 Z" data-area="back"/>
+            <path d="M40 64 L26 116 L22 158" class="limb"/>
+            <path d="M80 64 L94 116 L98 158" class="limb"/>
+            <path d="M46 126 L42 196 L40 246" data-area="legs"/>
+            <path d="M74 126 L78 196 L80 246" data-area="legs"/>
+          </svg>
+          <p class="tiny" id="figureCap">Pick a treatment and the figure shows where it works.</p>
+        </div>
       </section>
 
       <section class="step" data-step="2">
         <h2 style="margin-bottom:10px">When would you like to come?</h2>
         <p class="small muted">Some slots are already taken today. Pick one marked free.</p>
         <div class="choices" id="bkSlots"></div>
+        <h3 style="margin:26px 0 8px">How firm do you like it?</h3>
+        <p class="small muted">The therapist starts where you set this and follows you from there.</p>
+        <div class="dial" id="pressureDial">
+          <button class="press" type="button" data-p="soft">Soft</button>
+          <button class="press on" type="button" data-p="medium">Medium</button>
+          <button class="press" type="button" data-p="firm">Firm</button>
+        </div>
       </section>
 
       <section class="step" data-step="3">
@@ -77,11 +110,17 @@
       <p class="formmsg" id="bkMsg" role="status"></p>
     </div>
 
-    <div class="block" style="margin-top:28px">
+    <div class="block" style="margin-top:28px" id="hourBlock">
+      <h3 style="margin-bottom:8px">Your hour</h3>
+      <div id="hourStrip"></div>
+      <p class="tiny mb0">A normal session, not a promise. The therapist follows what your body wants on the day.</p>
+    </div>
+
+    <div class="block" style="margin-top:16px">
       <h3 style="margin-bottom:8px">Rather call?</h3>
       <p class="small muted">The spa answers during opening hours.</p>
       <a class="btn btn-primary btn-block" href="tel:+919902228669">Call +91 99022 28669</a>
-      <p class="tiny" style="margin-top:12px">This is the brand's published line. The Nagavara branch does not have its own number yet.</p>
+      <p class="tiny" style="margin-top:12px">The number published for The Magic Hand. Ask the spa to confirm it for the Nagavara branch.</p>
     </div>
 
     <p class="tiny" style="margin-top:18px">A copy of your request stays on this phone so the front-desk page can show it. Nothing else is stored.</p>
