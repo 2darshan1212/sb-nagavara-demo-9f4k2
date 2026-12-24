@@ -282,14 +282,14 @@ function scene3D(host, opts) {
   }
 
   /* ---- drag to turn, pinch or wheel to zoom ---- */
-  let yaw = opts.plate ? -0.35 : 0.5, pitch = 0.0, dist = opts.plate ? 3.0 : 2.0;
+  let yaw = opts.plate ? -0.35 : 0.5, pitch = 0.0, dist = opts.plate ? 3.0 : 1.15;
   let dragging = false, lastX = 0, lastY = 0, pointers = new Map(), pinchStart = 0, distStart = 0;
   let auto = true, touched = false;
 
   function apply() {
     root.rotation.y = yaw;
     root.rotation.x = pitch * 0.35;
-    const h = opts.plate ? 1.75 : 0.85;
+    const h = opts.plate ? 1.75 : 0.42;
     camera.position.set(0, h, dist);
     camera.lookAt(0, opts.plate ? 0.08 : 0.1, 0);
     render();
@@ -310,7 +310,7 @@ function scene3D(host, opts) {
       const [a, b] = [...pointers.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       if (pinchStart > 0) {
-        const lo = opts.plate ? 2.1 : 1.3, hi = opts.plate ? 4.6 : 3.2;
+        const lo = opts.plate ? 2.1 : 0.7, hi = opts.plate ? 4.6 : 2.2;
         dist = Math.max(lo, Math.min(hi, distStart * (pinchStart / Math.max(1, d))));
         apply();
       }
@@ -330,7 +330,7 @@ function scene3D(host, opts) {
   el.addEventListener("pointercancel", up);
   el.addEventListener("wheel", e => {
     e.preventDefault();
-    const lo = opts.plate ? 2.1 : 1.3, hi = opts.plate ? 4.6 : 3.2;
+    const lo = opts.plate ? 2.1 : 0.7, hi = opts.plate ? 4.6 : 2.2;
     dist = Math.max(lo, Math.min(hi, dist + e.deltaY * 0.0016));
     auto = false; touched = true;
     apply();
