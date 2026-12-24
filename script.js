@@ -261,6 +261,14 @@ I18N.kn = {
   wa_owner: "ಸೋಮವಾರದ ಸಾರಾಂಶ — 22 ಡಿಸೆಂಬರ್ ವಾರ\nಸತತ 3 ದಿನ ಗೈರು: [2 ವಿದ್ಯಾರ್ಥಿಗಳು]\nಈ ತಿಂಗಳು ಬಾಕಿ ಶುಲ್ಕ: ₹[ಮೊತ್ತ]\nಇನ್ನೂ ಕಟ್ಟಿಲ್ಲ: [3 ಹೆಸರು]\nಸಂಜೆ ಬ್ಯಾಚ್‌ನಲ್ಲಿ ಉಳಿದ ಸೀಟು: [ಸಂಖ್ಯೆ]"
 };
 
+I18N.en.ans_fees = "Fee is different for each course and batch. Ask at the centre for the exact amount for your class, and ask whether it can be paid in instalments.";
+I18N.en.ans_timings = "Every class has its own batch timing. Ask at the centre which batch is running for your class right now, and whether a morning or evening batch is free.";
+I18N.en.ans_syllabus = "Ask at the centre which chapters the batch has finished so far, and what will be covered before the exam.";
+I18N.en.ans_results = "Ask at the centre for last year's results for your class. They are not printed here because they have not been confirmed.";
+I18N.en.ans_demo = "One demo class is free. Fill the form below, it opens WhatsApp to the centre, and they confirm the day and time with you.";
+I18N.en.wa_parent = "Good evening.\nYour child attended today's class (Wed, 24 Dec).\nCovered in class: quadratic equations, exercise 4.2.\nNext fee instalment: \u20b9[amount], due [date].\nAny doubt, reply here.\n\u2014 S.B Coaching Centre";
+I18N.en.wa_owner = "Monday summary \u2014 week of 22 Dec\nAbsent 3 days in a row: [2 students]\nFees outstanding this month: \u20b9[amount]\nNot paid yet: [3 names]\nSeats left in the evening batch: [number]";
+
 var lang = "en";
 var currentQ = "fees";
 var KEY_STORE = "sb_groq_key";
