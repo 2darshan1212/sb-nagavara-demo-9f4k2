@@ -80,6 +80,7 @@
   if (!wrap) return;
 
   var picked = null;
+  var drawing = false;
   var caption = document.getElementById("tableMapPicked");
   var note = document.getElementById("tableMapNote");
 
@@ -106,6 +107,8 @@
   }
 
   function draw() {
+    if (drawing) return;
+    drawing = true;
     var s = state();
     var tooBig = s.party > 0 ? s.party : 0;
     var html = "";
@@ -167,9 +170,11 @@
         : "Tap the table you would like.";
     }
     var row = document.getElementById("tcTable");
-    if (row) row.textContent = chosen ? "Table " + chosen.id : "\u2014";
+    var rowText = chosen ? "Table " + chosen.id : "\u2014";
+    if (row && row.textContent !== rowText) row.textContent = rowText;
     if (chosen) window.__tablePicked = chosen;
     else window.__tablePicked = null;
+    drawing = false;
   }
 
   // The slip at the top of the page is the source of truth for day, time and party.
