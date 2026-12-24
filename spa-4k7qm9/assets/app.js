@@ -304,6 +304,70 @@ function fillStrip() {
   if (r.top < window.innerHeight - 40) bars.classList.add("in");
 }
 
+
+/* ---- build the booking extras in place (kept in one file so the page stays simple) ---- */
+function ensureBookingUI() {
+  var flow = document.getElementById("bookFlow");
+  if (!flow) return;
+
+  if (!document.getElementById("apptCard")) {
+    var slip = document.createElement("div");
+    slip.className = "slip";
+    slip.id = "apptCard";
+    slip.innerHTML = '<div class="slip-top"><p class="eyebrow" style="margin:0">Your appointment</p><span class="swatch" id="cardSwatch"></span></div>'
+      + '<h2 id="cardTreatment" style="margin:10px 0 14px">Not chosen yet</h2>'
+      + '<ul class="slip-rows">'
+      + "<li><span>Duration</span><span id=\"cardDuration\">&mdash;</span></li>"
+      + '<li><span>Aroma</span><span id="cardAroma">Not chosen yet</span></li>'
+      + '<li><span>Pressure</span><span id="cardPressure">Medium, steady pressure</span></li>'
+      + '<li><span>Time</span><span id="cardSlot">Not chosen yet</span></li>'
+      + '<li><span>Day</span><span id="cardDay">Any day</span></li>'
+      + '<li><span>Price</span><span id="cardPrice">&mdash;</span></li>'
+      + "</ul>"
+      + '<p class="tiny" id="cardHint">Fill in a treatment and a time and this card completes.</p>';
+    flow.parentNode.insertBefore(slip, flow);
+  }
+
+  var step1 = flow.querySelector('.step[data-step="1"]');
+  if (step1 && !document.getElementById("figure")) {
+    var wrap = document.createElement("div");
+    wrap.className = "figure-wrap";
+    wrap.innerHTML = '<svg id="figure" viewBox="0 0 120 270" role="img" aria-label="Simple outline of a person, showing the area a treatment works on">'
+      + '<circle cx="60" cy="26" r="15" data-area="neck"/>'
+      + '<path d="M52 44 L52 58 L68 58 L68 44" data-area="neck"/>'
+      + '<path d="M40 62 Q60 54 80 62 L84 118 Q60 128 36 118 Z" data-area="back"/>'
+      + '<path d="M40 64 L26 116 L22 158" class="limb"/>'
+      + '<path d="M80 64 L94 116 L98 158" class="limb"/>'
+      + '<path d="M46 126 L42 196 L40 246" data-area="legs"/>'
+      + '<path d="M74 126 L78 196 L80 246" data-area="legs"/>'
+      + "</svg>"
+      + '<p class="tiny" id="figureCap">Pick a treatment and the figure shows where it works.</p>';
+    step1.appendChild(wrap);
+  }
+
+  var step2 = flow.querySelector('.step[data-step="2"]');
+  if (step2 && !document.getElementById("pressureDial")) {
+    var dial = document.createElement("div");
+    dial.innerHTML = '<h3 style="margin:26px 0 8px">How firm do you like it?</h3>'
+      + '<p class="small muted">The therapist starts where you set this and follows you from there.</p>'
+      + '<div class="dial" id="pressureDial">'
+      + '<button class="press" type="button" data-p="soft">Soft</button>'
+      + '<button class="press on" type="button" data-p="medium">Medium</button>'
+      + '<button class="press" type="button" data-p="firm">Firm</button>'
+      + "</div>";
+    step2.appendChild(dial);
+  }
+
+  if (!document.getElementById("hourStrip")) {
+    var block = document.createElement("div");
+    block.className = "block";
+    block.style.marginTop = "28px";
+    block.innerHTML = '<h3 style="margin-bottom:8px">Your hour</h3><div id="hourStrip"></div>'
+      + '<p class="tiny mb0">A normal session, not a promise. The therapist follows what your body wants on the day.</p>';
+    flow.parentNode.insertBefore(block, flow.nextSibling);
+  }
+}
+
 /* ---- booking ---- */
 var booking = { step: 1, treatmentId: null, slot: null, name: "", phone: "", day: "" };
 
@@ -375,6 +439,7 @@ function renderSlotChoices() {
   };
 }
 function wireBooking() {
+  ensureBookingUI();
   var e = bookingEls();
   if (!e.flow) return;
   var q = new URLSearchParams(location.search).get("t");
