@@ -562,7 +562,7 @@ function localAnswer(q) {
   if (has("book", "appointment", "slot", "reserve", "बुक", "अपॉइंट", "ಬುಕ್")) return f.book;
   if (has("first", "wear", "bring", "oil", "early", "पहली", "ಮೊದಲ")) return f.first;
   if (has("gift", "voucher", "coupon", "उपहार", "गिफ्ट", "ಉಡುಗೊರೆ")) return f.gift;
-  if (has("swedish", "aroma", "thai", "deep", "balinese", "foot", "massage", "मसाज", "ಮಸಾಜ್")) return f.treatments;
+  if (has("swedish", "aroma", "thai", "deep", "balinese", "foot", "massage", "treatment", "मसाज", "उपचार", "ಮಸಾಜ್", "ಚಿಕಿತ್ಸೆ")) return f.treatments;
   return f.fallback;
 }
 
@@ -578,6 +578,11 @@ function buildChat() {
     + '<span id="chatSub">' + esc(CONFIG.spa.branch) + " &middot; English, हिंदी, ಕನ್ನಡ</span></div>"
     + '<div class="chat-tools"><button id="chatMute" type="button" aria-label="Turn spoken replies on or off">&#128266;</button>'
     + '<button class="chat-close" type="button" aria-label="Close">&times;</button></div></div>'
+    + '<div id="chatLangs" style="display:flex;gap:8px;padding:12px 20px 0">'
+    + '<button type="button" data-lang="en" style="font-family:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:0;background:#e6e2d6;color:#1d2a22;cursor:pointer">English</button>'
+    + '<button type="button" data-lang="hi" style="font-family:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:0;background:#e6e2d6;color:#1d2a22;cursor:pointer">हिंदी</button>'
+    + '<button type="button" data-lang="kn" style="font-family:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:0;background:#e6e2d6;color:#1d2a22;cursor:pointer">ಕನ್ನಡ</button>'
+    + '</div>'
     + '<p class="chat-note" id="chatVoice"></p>'
     + '<div class="chat-body" id="chatBody"></div>'
     + '<p class="chat-note" id="chatNote"></p>'
@@ -629,6 +634,26 @@ function buildChat() {
     primeSpeech();
     askAssistant(input.value.trim());
   });
+  var langRow = document.getElementById("chatLangs");
+  if (langRow) {
+    langRow.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-lang]");
+      if (!b) return;
+      window.SBLang = b.getAttribute("data-lang");
+      var all = langRow.querySelectorAll("button[data-lang]");
+      for (var i = 0; i < all.length; i++) {
+        var on = all[i] === b;
+        all[i].style.background = on ? "#1f3b2c" : "#e6e2d6";
+        all[i].style.color = on ? "#eadfc9" : "#1d2a22";
+      }
+      var body = document.getElementById("chatBody");
+      if (body && body.children.length <= 1) {
+        body.innerHTML = "";
+        pushBubble(facts().greeting, "out");
+      }
+      setVoiceState();
+    });
+  }
   setupVoice(mic, input, note);
 }
 
