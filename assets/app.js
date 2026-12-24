@@ -425,11 +425,6 @@ function setupVoice(mic, input, note) {
 
   mic.addEventListener("click", function () {
     if (listening) { stopListening(); return; }
-    if (!getKey()) {
-      note.textContent = "Add the Groq key on the Settings page first, then the mic can answer.";
-      note.className = "chat-note warn";
-      return;
-    }
     try {
       recogniser = new SR();
       recogniser.lang = currentSpeechLang();
