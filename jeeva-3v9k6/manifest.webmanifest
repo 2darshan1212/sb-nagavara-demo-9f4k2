@@ -1,0 +1,38 @@
+{
+  "name": "The Jeeva International Luxury Spa",
+  "short_name": "Jeeva",
+  "description": "Luxury spa on Kammanahalli Main Road, Bengaluru. Book a treatment or a package day or night.",
+  "id": "/sb-nagavara-demo-9f4k2/jeeva-3v9k6/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15181c",
+  "theme_color": "#15181c",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "health",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
