@@ -1087,7 +1087,7 @@ function buildChat() {
         all[i].style.color = on ? "#eadfc9" : "#1d2a22";
       }
       var body = document.getElementById("chatBody");
-      if (body && body.children.length <= 1) {
+      if (body && !window.SBUserAsked) {
         body.innerHTML = "";
         pushBubble(facts().greeting, "out");
       }
@@ -1104,6 +1104,7 @@ function askAssistant(text) {
   if (!getKey()) {
     var local = localAnswer(text);
     input.value = "";
+    window.SBUserAsked = true;
     pushBubble(text, "in");
     pushBubble(local, "out");
     note.textContent = "Answered from the spa's own details.";
