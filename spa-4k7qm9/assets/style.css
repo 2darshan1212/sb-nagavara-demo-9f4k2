@@ -324,3 +324,10 @@ html[data-pressure="firm"]{--clay:#a8552b;--sage:#a8734a}
   .nav{gap:2px;flex-wrap:nowrap}
   .nav a{font-size:16px;padding:9px 12px;white-space:nowrap}
 }
+
+/* keep the floating Ask-the-spa pill clear of text at phone widths */
+.site-footer{padding-bottom:112px}
+@media (max-width:820px){
+  .hero .hook{padding-bottom:64px}
+  .site-footer{padding-bottom:104px}
+}
