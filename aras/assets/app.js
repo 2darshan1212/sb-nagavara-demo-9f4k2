@@ -1,7 +1,9 @@
 /* S.B Coaching Centre - shared page behaviour. Reads CONFIG from config.js */
 
 var KEY_STORE = "sb_groq_key";
-var ENQ_STORE = "sb_enquiries";
+/* each centre keeps its own enquiries and doubts on this phone */
+var SITE = (CONFIG.centre && CONFIG.centre.slug) ? CONFIG.centre.slug : "centre";
+var ENQ_STORE = "sb_enquiries_" + SITE;
 
 function esc(s) {
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -31,7 +33,22 @@ function markNav() {
   if (best) best.className = "on";
   var btn = document.querySelector(".menu-btn");
   var nav = document.querySelector(".nav");
-  if (btn && nav) btn.addEventListener("click", function () { nav.classList.toggle("open"); });
+  if (btn && nav) {
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Close" : "Menu";
+    });
+    var navLinks = nav.querySelectorAll("a");
+    for (var k = 0; k < navLinks.length; k++) {
+      navLinks[k].addEventListener("click", function () {
+        nav.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Menu";
+      });
+    }
+  }
 }
 
 /* ---- home page: course cards ---- */
@@ -830,7 +847,7 @@ function renderAdmin() {
 }
 
 /* ---- student view ---- */
-var DOUBT_STORE = "sb_doubts";
+var DOUBT_STORE = "sb_doubts_" + SITE;
 
 function getDoubts() {
   try { return JSON.parse(localStorage.getItem(DOUBT_STORE) || "[]"); } catch (e) { return []; }
