@@ -194,7 +194,7 @@ export function mount(host, state) {
   cake.add(glow);
 
   // ---- state ----
-  var spin = 0.4, tilt = 0.0, vel = 0, dragging = false, lastX = 0, lastY = 0, idleAt = 0;
+  var spin = 0, tilt = 0.0, vel = 0, dragging = false, lastX = 0, lastY = 0, idleAt = 0;
   var running = false, raf = 0, last = performance.now();
   var current = { id: null, flavour: null, size: null, message: "" };
 
@@ -249,7 +249,6 @@ export function mount(host, state) {
     if (!dragging) {
       spin += vel;
       vel *= 0.94;
-      if (now - idleAt > 2200) spin += dt * 0.22;
     }
     cake.rotation.y = spin;
     cake.rotation.x = tilt * 0.35;
