@@ -33,36 +33,36 @@ var CONFIG = {
 
   /* The menu. Example dishes and example prices - see the note at the top. */
   menu: [
-    { id: "paneer-tikka", cat: "small", name: "Paneer tikka", price: 380, note: "Charred cottage cheese, capsicum, onion, mint chutney", veg: true, art: "skewer", tags: ["tandoor"] },
-    { id: "dahi-kebab", cat: "small", name: "Dahi ke kebab", price: 350, note: "Hung curd, cashew, a crisp edge", veg: true, art: "kebab", tags: [] },
-    { id: "corn-kebab", cat: "small", name: "Corn and cheese kebab", price: 360, note: "Sweetcorn, cheese, green chilli", veg: true, art: "kebab", tags: [] },
-    { id: "tandoori-broccoli", cat: "small", name: "Tandoori broccoli", price: 390, note: "Yoghurt and ajwain marinade, charred", veg: true, art: "skewer", tags: ["tandoor"] },
+    { id: "paneer-tikka", spicy: true, light: true, filling: false, cat: "small", name: "Paneer tikka", price: 380, note: "Charred cottage cheese, capsicum, onion, mint chutney", veg: true, art: "skewer", tags: ["tandoor"] },
+    { id: "dahi-kebab", spicy: false, light: true, filling: false, cat: "small", name: "Dahi ke kebab", price: 350, note: "Hung curd, cashew, a crisp edge", veg: true, art: "kebab", tags: [] },
+    { id: "corn-kebab", spicy: true, light: false, filling: false, cat: "small", name: "Corn and cheese kebab", price: 360, note: "Sweetcorn, cheese, green chilli", veg: true, art: "kebab", tags: [] },
+    { id: "tandoori-broccoli", spicy: false, light: true, filling: false, cat: "small", name: "Tandoori broccoli", price: 390, note: "Yoghurt and ajwain marinade, charred", veg: true, art: "skewer", tags: ["tandoor"] },
 
-    { id: "dal-makhani", cat: "curry", name: "Dal makhani", price: 340, note: "Black lentils, slow cooked, finished with butter", veg: true, art: "bowl", tags: ["signature"] },
-    { id: "paneer-butter", cat: "curry", name: "Paneer butter masala", price: 390, note: "Tomato, cashew, a little sweetness", veg: true, art: "bowl", tags: [] },
-    { id: "kadhai-paneer", cat: "curry", name: "Kadhai paneer", price: 380, note: "Bell pepper, onion, crushed coriander seed", veg: true, art: "bowl", tags: [] },
-    { id: "malai-kofta", cat: "curry", name: "Malai kofta", price: 400, note: "Paneer and potato dumplings in a pale gravy", veg: true, art: "bowl", tags: [] },
-    { id: "palak-paneer", cat: "curry", name: "Palak paneer", price: 370, note: "Spinach ground fresh, garlic tempered", veg: true, art: "bowl", tags: [] },
+    { id: "dal-makhani", spicy: false, light: false, filling: true, cat: "curry", name: "Dal makhani", price: 340, note: "Black lentils, slow cooked, finished with butter", veg: true, art: "bowl", tags: ["signature"] },
+    { id: "paneer-butter", spicy: false, light: false, filling: true, cat: "curry", name: "Paneer butter masala", price: 390, note: "Tomato, cashew, a little sweetness", veg: true, art: "bowl", tags: [] },
+    { id: "kadhai-paneer", spicy: true, light: false, filling: true, cat: "curry", name: "Kadhai paneer", price: 380, note: "Bell pepper, onion, crushed coriander seed", veg: true, art: "bowl", tags: [] },
+    { id: "malai-kofta", spicy: false, light: false, filling: true, cat: "curry", name: "Malai kofta", price: 400, note: "Paneer and potato dumplings in a pale gravy", veg: true, art: "bowl", tags: [] },
+    { id: "palak-paneer", spicy: false, light: false, filling: true, cat: "curry", name: "Palak paneer", price: 370, note: "Spinach ground fresh, garlic tempered", veg: true, art: "bowl", tags: [] },
 
-    { id: "veg-biryani", cat: "rice", name: "Vegetable dum biryani", price: 380, note: "Sealed and slow cooked, with raita", veg: true, art: "pot", tags: ["signature"] },
-    { id: "jeera-rice", cat: "rice", name: "Jeera rice", price: 220, note: "Basmati, cumin, ghee", veg: true, art: "bowl", tags: [] },
-    { id: "curd-rice", cat: "rice", name: "Curd rice", price: 240, note: "Cool, tempered with mustard and curry leaf", veg: true, art: "bowl", tags: [] },
+    { id: "veg-biryani", spicy: true, light: false, filling: true, cat: "rice", name: "Vegetable dum biryani", price: 380, note: "Sealed and slow cooked, with raita", veg: true, art: "pot", tags: ["signature"] },
+    { id: "jeera-rice", spicy: false, light: true, filling: true, cat: "rice", name: "Jeera rice", price: 220, note: "Basmati, cumin, ghee", veg: true, art: "bowl", tags: [] },
+    { id: "curd-rice", spicy: false, light: true, filling: true, cat: "rice", name: "Curd rice", price: 240, note: "Cool, tempered with mustard and curry leaf", veg: true, art: "bowl", tags: [] },
 
-    { id: "butter-naan", cat: "bread", name: "Butter naan", price: 80, note: "Tandoor, brushed with butter", veg: true, art: "bread", tags: ["tandoor"] },
-    { id: "laccha", cat: "bread", name: "Laccha paratha", price: 90, note: "Layered, flaky, whole wheat", veg: true, art: "bread", tags: ["tandoor"] },
-    { id: "missi-roti", cat: "bread", name: "Missi roti", price: 90, note: "Gram flour, ajwain, onion", veg: true, art: "bread", tags: ["tandoor"] },
+    { id: "butter-naan", spicy: false, light: true, filling: true, cat: "bread", name: "Butter naan", price: 80, note: "Tandoor, brushed with butter", veg: true, art: "bread", tags: ["tandoor"] },
+    { id: "laccha", spicy: false, light: false, filling: true, cat: "bread", name: "Laccha paratha", price: 90, note: "Layered, flaky, whole wheat", veg: true, art: "bread", tags: ["tandoor"] },
+    { id: "missi-roti", spicy: false, light: true, filling: true, cat: "bread", name: "Missi roti", price: 90, note: "Gram flour, ajwain, onion", veg: true, art: "bread", tags: ["tandoor"] },
 
-    { id: "alfredo", cat: "italian", name: "Alfredo pasta", price: 420, note: "Cream, parmesan, cracked pepper", veg: true, art: "pasta", tags: [] },
-    { id: "arrabbiata", cat: "italian", name: "Arrabbiata pasta", price: 400, note: "Tomato, garlic, chilli", veg: true, art: "pasta", tags: [] },
-    { id: "margherita", cat: "italian", name: "Margherita pizza", price: 380, note: "Thin base, tomato, basil, mozzarella", veg: true, art: "pizza", tags: [] },
+    { id: "alfredo", spicy: false, light: false, filling: true, cat: "italian", name: "Alfredo pasta", price: 420, note: "Cream, parmesan, cracked pepper", veg: true, art: "pasta", tags: [] },
+    { id: "arrabbiata", spicy: true, light: true, filling: true, cat: "italian", name: "Arrabbiata pasta", price: 400, note: "Tomato, garlic, chilli", veg: true, art: "pasta", tags: [] },
+    { id: "margherita", spicy: false, light: false, filling: true, cat: "italian", name: "Margherita pizza", price: 380, note: "Thin base, tomato, basil, mozzarella", veg: true, art: "pizza", tags: [] },
 
-    { id: "gulab-jamun", cat: "sweet", name: "Gulab jamun", price: 180, note: "Two, warm, with rose syrup", veg: true, art: "sweet", tags: [] },
-    { id: "rasmalai", cat: "sweet", name: "Rasmalai", price: 200, note: "Chilled, saffron milk", veg: true, art: "sweet", tags: [] },
-    { id: "tiramisu", cat: "sweet", name: "Tiramisu", price: 280, note: "Coffee, mascarpone, cocoa", veg: true, art: "sweet", tags: [] },
+    { id: "gulab-jamun", spicy: false, light: false, filling: false, cat: "sweet", name: "Gulab jamun", price: 180, note: "Two, warm, with rose syrup", veg: true, art: "sweet", tags: [] },
+    { id: "rasmalai", spicy: false, light: true, filling: false, cat: "sweet", name: "Rasmalai", price: 200, note: "Chilled, saffron milk", veg: true, art: "sweet", tags: [] },
+    { id: "tiramisu", spicy: false, light: false, filling: false, cat: "sweet", name: "Tiramisu", price: 280, note: "Coffee, mascarpone, cocoa", veg: true, art: "sweet", tags: [] },
 
-    { id: "chaas", cat: "drink", name: "Masala chaas", price: 120, note: "Buttermilk, cumin, curry leaf", veg: true, art: "glass", tags: [] },
-    { id: "lime", cat: "drink", name: "Fresh lime soda", price: 110, note: "Sweet or salted", veg: true, art: "glass", tags: [] },
-    { id: "filter-coffee", cat: "drink", name: "Filter coffee", price: 120, note: "Chicory blend, hot", veg: true, art: "cup", tags: [] }
+    { id: "chaas", spicy: false, light: true, filling: false, cat: "drink", name: "Masala chaas", price: 120, note: "Buttermilk, cumin, curry leaf", veg: true, art: "glass", tags: [] },
+    { id: "lime", spicy: false, light: true, filling: false, cat: "drink", name: "Fresh lime soda", price: 110, note: "Sweet or salted", veg: true, art: "glass", tags: [] },
+    { id: "filter-coffee", spicy: false, light: true, filling: false, cat: "drink", name: "Filter coffee", price: 120, note: "Chicory blend, hot", veg: true, art: "cup", tags: [] }
   ],
 
   categories: [
@@ -123,6 +123,17 @@ var CONFIG = {
       { id: "salad", name: "Kachumber salad", price: 50 }
     ]
   },
+
+
+  /* What a guest can change on a dish. Free ones travel to the kitchen as a note. */
+  addons: [
+    { id: "extra-paneer", label: "Extra paneer", price: 80 },
+    { id: "extra-gravy", label: "Extra gravy", price: 40 },
+    { id: "extra-chutney", label: "Extra chutney", price: 20 },
+    { id: "less-oil", label: "Less oil", price: 0, note: "cooked lighter" },
+    { id: "jain-dish", label: "Make it Jain", price: 0, note: "no root, no onion, no garlic" },
+    { id: "extra-spicy", label: "Extra spicy", price: 0, note: "more chilli" }
+  ],
 
   /* What travels to the kitchen with every order. */
   options: {
