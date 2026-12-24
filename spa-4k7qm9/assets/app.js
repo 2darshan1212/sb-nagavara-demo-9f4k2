@@ -62,9 +62,14 @@ function renderMenu() {
     h += '<div class="treat"><div class="top"><h3>' + esc(t.name) + '</h3><span class="meta">' + esc(t.time) + " &middot; " + esc(t.price) + "</span></div>"
       + "<p>" + esc(t.oil) + "</p>"
       + '<p class="best"><strong>Best for.</strong> ' + esc(t.best) + "</p>"
-      + '<p style="margin-top:14px"><a class="btn btn-soft" href="' + base() + 'book/?t=' + esc(t.id) + '">Book ' + esc(t.name) + "</a></p></div>";
+      + '<p style="margin-top:14px"><a class="btn btn-soft" href="' + base() + 'book/?t=' + esc(t.id) + '">Book ' + esc(t.name) + "</a>"
+      + ' <button class="btn btn-ghost" type="button" data-walk="' + esc(t.id) + '">What happens</button></p></div>';
   }
   host.innerHTML = h;
+  host.onclick = function (ev) {
+    var b = ev.target.closest("[data-walk]");
+    if (b) { openWalkthrough(b.getAttribute("data-walk")); return; }
+  };
 }
 
 /* ---- the quiz: three taps, no typing ---- */
@@ -269,6 +274,11 @@ function renderCard() {
   if (sw) sw.style.background = ar ? ar.accent : "#cfcabb";
   var ready = !!(t && booking.slot);
   card.setAttribute("data-ready", ready ? "yes" : "no");
+  var walkBtn = document.getElementById("cardWalk");
+  if (walkBtn) {
+    walkBtn.textContent = t ? ("See what happens in " + t.name) : "See what happens";
+    walkBtn.onclick = function () { if (booking.treatmentId) openWalkthrough(booking.treatmentId); };
+  }
   var hint = document.getElementById("cardHint");
   if (hint) hint.textContent = ready
     ? "This is what the spa will receive. Check it before you send."
@@ -324,7 +334,8 @@ function ensureBookingUI() {
       + '<li><span>Day</span><span id="cardDay">Any day</span></li>'
       + '<li><span>Price</span><span id="cardPrice">&mdash;</span></li>'
       + "</ul>"
-      + '<p class="tiny" id="cardHint">Fill in a treatment and a time and this card completes.</p>';
+      + '<p class="tiny" id="cardHint">Fill in a treatment and a time and this card completes.</p>'
+      + '<p style="margin:10px 0 0"><button class="btn btn-ghost" type="button" id="cardWalk">See what happens</button></p>';
     flow.parentNode.insertBefore(slip, flow);
   }
 
@@ -366,6 +377,70 @@ function ensureBookingUI() {
       + '<p class="tiny mb0">A normal session, not a promise. The therapist follows what your body wants on the day.</p>';
     flow.parentNode.insertBefore(block, flow.nextSibling);
   }
+}
+
+
+/* ---- one set of line drawings, same stroke, same palette ---- */
+function art(kind) {
+  var open = '<svg class="art" viewBox="0 0 100 80" aria-hidden="true">';
+  var close = "</svg>";
+  var g = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  var body = "";
+  if (kind === "lying") {
+    body = '<path d="M12 58 H88" ' + g + '/><circle cx="26" cy="42" r="9" ' + g + '/><path d="M36 52 Q56 40 76 50" ' + g + '/>';
+  } else if (kind === "sitting") {
+    body = '<circle cx="40" cy="22" r="8" ' + g + '/><path d="M40 31 V52 M40 52 L30 70 M40 52 L50 70 M40 38 L28 46 M40 38 L54 42" ' + g + '/><path d="M22 52 H46" ' + g + '/>';
+  } else if (kind === "stretch") {
+    body = '<circle cx="50" cy="18" r="8" ' + g + '/><path d="M50 27 V50 M50 34 L34 24 M50 34 L66 24 M50 50 L38 70 M50 50 L62 70" ' + g + '/>';
+  } else if (kind === "hands") {
+    body = '<path d="M30 62 Q26 44 34 40 Q42 36 44 46 L46 34 Q48 26 54 28 Q58 30 56 40 L58 34 Q62 28 66 32 Q68 36 64 48 L66 46 Q72 44 72 50 Q72 62 60 66 Q42 70 30 62 Z" ' + g + '/>';
+  } else if (kind === "thumbs") {
+    body = '<path d="M40 66 Q36 46 44 42 Q52 38 54 48 L54 34 Q54 26 61 28 Q65 30 63 42 L66 54 Q66 64 58 68 Z" ' + g + '/><circle cx="34" cy="52" r="4" ' + g + '/>';
+  } else if (kind === "oil") {
+    body = '<rect x="40" y="30" width="22" height="34" rx="5" ' + g + '/><path d="M48 30 V22 H54 V30" ' + g + '/><path d="M51 64 Q48 70 51 72 Q54 70 51 64" ' + g + '/>';
+  } else if (kind === "clothes") {
+    body = '<path d="M36 22 L44 18 H56 L64 22 L70 34 L62 38 V64 H38 V38 L30 34 Z" ' + g + '/><path d="M44 18 Q50 26 56 18" ' + g + '/>';
+  } else if (kind === "feet") {
+    body = '<path d="M26 20 Q36 22 36 40 Q36 58 30 62 Q22 62 22 48 Q22 30 26 20 Z" ' + g + '/><path d="M62 20 Q72 22 72 40 Q72 58 66 62 Q58 62 58 48 Q58 30 62 20 Z" ' + g + '/>';
+  } else if (kind === "cup") {
+    body = '<path d="M34 34 H62 V52 Q62 64 48 64 Q34 64 34 52 Z" ' + g + '/><path d="M62 40 H70 Q74 46 68 52 H62" ' + g + '/><path d="M40 26 Q44 22 40 18 M50 26 Q54 22 50 18" ' + g + '/>';
+  } else {
+    body = '<circle cx="36" cy="34" r="9" ' + g + '/><circle cx="64" cy="34" r="9" ' + g + '/><path d="M46 30 Q50 24 54 30" ' + g + '/><path d="M30 50 Q36 56 42 50 M58 50 Q64 56 70 50" ' + g + '/>';
+  }
+  return open + body + close;
+}
+
+/* ---- the walkthrough sheet ---- */
+function openWalkthrough(tid) {
+  var t = treatmentById(tid);
+  var steps = (CONFIG.walkthroughs && CONFIG.walkthroughs[tid]) || [];
+  if (!t || !steps.length) return;
+  var old = document.getElementById("walkSheet");
+  if (old) old.parentNode.removeChild(old);
+  var sheet = document.createElement("div");
+  sheet.className = "sheet";
+  sheet.id = "walkSheet";
+  var h = '<div class="sheet-in">'
+    + '<div class="sheet-head"><div><p class="eyebrow" style="margin:0">What happens</p><h2 style="margin:6px 0 0">' + esc(t.name) + "</h2>"
+    + '<p class="small muted" style="margin:6px 0 0">' + esc(t.time) + " &middot; " + esc(t.price) + " (example)</p></div>"
+    + '<button class="sheet-x" type="button" id="walkClose" aria-label="Close">&times;</button></div>'
+    + '<ol class="walk">';
+  for (var i = 0; i < steps.length; i++) {
+    h += '<li><span class="art-wrap">' + art(steps[i].art) + "</span><p>" + esc(steps[i].line) + "</p></li>";
+  }
+  h += "</ol>"
+    + '<p class="tiny">A normal session for this treatment. The therapist follows what you want on the day.</p>'
+    + '<p style="margin-top:14px"><a class="btn btn-primary btn-block" href="' + base() + "book/?t=" + esc(t.id) + '">Book ' + esc(t.name) + "</a></p>"
+    + "</div>";
+  sheet.innerHTML = h;
+  document.body.appendChild(sheet);
+  document.body.style.overflow = "hidden";
+  var close = function () {
+    if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet);
+    document.body.style.overflow = "";
+  };
+  document.getElementById("walkClose").addEventListener("click", close);
+  sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); });
 }
 
 /* ---- booking ---- */
