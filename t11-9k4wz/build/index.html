@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Build a cake | The Eleven Cakes &amp; More</title>
+<meta name="description" content="Pick the cake, the size, eggless, the name on it, a reference photo and the day. The order becomes one WhatsApp message to The Eleven Cakes & More.">
+<meta name="theme-color" content="#6d2145">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-page="build">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" role="presentation"><rect width="44" height="44" rx="12" fill="#6d2145"/><path d="M11 30h22M13 30v-6h18v6" fill="none" stroke="#fdf5ec" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 24v-5h10v5" fill="none" stroke="#fdf5ec" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 19v-4" stroke="#fdf5ec" stroke-width="1.8" stroke-linecap="round"/><path d="M22 15c-1.7-1.3-1.7-3.4 0-4.7 1.7 1.3 1.7 3.4 0 4.7z" fill="#e8a15c"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">The Eleven Cakes &amp; More</span>
+        <span class="brand-sub">HRBR Layout 1st Block</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="../cakes/">The 28 cakes</a>
+      <a href="./">Build a cake</a>
+      <a href="../desk/">Front desk</a>
+      <a href="../settings/">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary btn-sm" href="../desk/">Front desk</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section style="padding:22px 0 6px">
+  <div class="wrap">
+    <p class="eyebrow">The cake card</p>
+    <h1 style="font-size:clamp(27px,7vw,42px)">Build the cake. Watch the card fill up.</h1>
+    <p class="lede">Six choices and the card on the right is the whole order: the cake, the size, eggless, the name on it, the photo and the day. At the end it becomes one WhatsApp message to 89517 13322.</p>
+    <p class="small muted">Every price other than the 500 g ones, the eggless charge, the delivery charge, the notice period and the advance are examples. The shop confirms the amount on the phone.</p>
+  </div>
+</section>
+
+<section style="padding:8px 0 34px">
+  <div class="wrap">
+    <div class="builder">
+
+      <div style="display:grid;gap:16px">
+
+        <div class="block">
+          <div class="b-head"><span class="n">1</span><h3>Pick the cake</h3></div>
+          <p class="small muted" style="margin:0 0 6px">The shop's 28, in its four bands. The 500 g price is the shop's own, from its Zomato menu.</p>
+          <div id="builderCakes"></div>
+        </div>
+
+        <div class="block">
+          <div class="b-head"><span class="n">2</span><h3>Size</h3></div>
+          <div class="choices">
+            <button class="choice" type="button" data-size="500" aria-pressed="true">
+              <span class="t">500 g</span><span class="s">The size the shop lists</span><span class="p" id="p500">the listed price</span>
+            </button>
+            <button class="choice" type="button" data-size="1000" aria-pressed="false">
+              <span class="t">1 kg</span><span class="s">Example price</span><span class="p">about 1.9&times;</span>
+            </button>
+            <button class="choice" type="button" data-size="1500" aria-pressed="false">
+              <span class="t">1.5 kg</span><span class="s">Example price</span><span class="p">about 2.7&times;</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="b-head"><span class="n">3</span><h3>Egg or eggless</h3></div>
+          <div class="choices">
+            <button class="choice" type="button" data-egg="egg" aria-pressed="true">
+              <span class="t">With egg</span><span class="s">No extra charge</span>
+            </button>
+            <button class="choice" type="button" data-egg="eggless" aria-pressed="false">
+              <span class="t">Eggless</span><span class="s">+₹50, an example charge</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="b-head"><span class="n">4</span><h3>The name on the cake</h3></div>
+          <label class="sr" for="cakeMessage">Message on the cake</label>
+          <input type="text" id="cakeMessage" placeholder="Happy Birthday Asha" autocomplete="off">
+          <div class="counter"><span class="small">Written on the cake, in the shop's own hand</span><span id="msgCount">0 / 25</span></div>
+          <p class="hint">25 characters is an example limit; the shop confirms what fits on the size you picked.</p>
+        </div>
+
+        <div class="block">
+          <div class="b-head"><span class="n">5</span><h3>A reference photo</h3></div>
+          <label class="photo-drop" for="photoInput">
+            <span class="ph-art">
+              <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="42" height="30" rx="4"/><circle cx="24" cy="22" r="7"/><path d="M16 7l3-4h10l3 4"/></svg>
+            </span>
+            <strong>Add a photo of the cake you want</strong>
+            <span>From your phone. It is not uploaded anywhere.</span>
+          </label>
+          <input type="file" id="photoInput" accept="image/*" class="sr">
+          <div id="photoPreview"></div>
+          <p class="hint">A website cannot post a photo into WhatsApp by itself. The order message says the photo follows in the chat, and the share button on a phone sends both together.</p>
+        </div>
+
+        <div class="block">
+          <div class="b-head"><span class="n">6</span><h3>The day and the time</h3></div>
+          <div class="row2">
+            <div>
+              <label for="pickDate">Date</label>
+              <input type="date" id="pickDate">
+            </div>
+            <div>
+              <label for="pickSlot">Time</label>
+              <select id="pickSlot"></select>
+            </div>
+          </div>
+          <p class="hint">Two days' notice is an example. The shop is open 10 am to 10 pm, so the slots run inside that day.</p>
+          <div class="choices" style="margin-top:10px">
+            <button class="choice" type="button" data-mode="pickup" aria-pressed="true">
+              <span class="t">Pickup</span><span class="s">From the counter, 9th Main Road</span>
+            </button>
+            <button class="choice" type="button" data-mode="delivery" aria-pressed="false">
+              <span class="t">Delivery</span><span class="s">+₹60, an example charge</span>
+            </button>
+          </div>
+          <p class="hint" id="deliveryNote" style="display:none">The ₹60 delivery charge and a 5 km radius are examples. The shop confirms what it delivers and for how much.</p>
+          <div class="row2" style="margin-top:10px">
+            <div>
+              <label for="custName">Your name</label>
+              <input type="text" id="custName" placeholder="Name" autocomplete="name">
+            </div>
+            <div>
+              <label for="custPhone">Your number</label>
+              <input type="tel" id="custPhone" placeholder="Phone" autocomplete="tel">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="review-sticky">
+        <div class="review" id="review"></div>
+        <div class="block" style="margin-top:14px">
+          <h3 style="margin-top:0">Send the order</h3>
+          <button class="btn btn-primary btn-block" type="button" id="waSend">Send on WhatsApp to 89517 13322</button>
+          <button class="btn btn-ghost btn-block" type="button" id="waShare" style="margin-top:8px">Share with the photo</button>
+          <button class="btn btn-soft btn-block" type="button" id="saveOrder" style="margin-top:8px">Add to this phone's front desk</button>
+          <p class="small muted" style="margin:10px 0 0">Nothing is sent anywhere until you tap. The WhatsApp message opens in your own WhatsApp, from your own number, and you can read it before you send it.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-grid">
+    <div>
+      <div class="f-h">The Eleven Cakes &amp; More</div>
+      <p class="small" style="margin:0">9M-311, 9th Main Road,<br>HRBR Layout 1st Block, Kalyan Nagar,<br>Bengaluru 560043</p>
+    </div>
+    <div>
+      <div class="f-h">The shop</div>
+      <p class="small" style="margin:0">Open 10 am to 10 pm, all seven days<br><a href="tel:+918951713322">89517 13322</a><br>Cake orders on the phone, in those hours</p>
+    </div>
+    <div>
+      <div class="f-h">This page</div>
+      <p class="small" style="margin:0"><a href="../build/">Build a cake</a><br><a href="../cakes/">The 28 cakes</a><br><a href="../desk/">Front desk</a><br><a href="../settings/">Settings</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="f-note">A demo page, not the shop's own site. The address, the phone number, the hours, the 28 cakes and the ratings are the shop's, as published on Zomato, Google and Swiggy on 24 December 2026. Every price for sizes other than 500 g, the eggless charge, the delivery charge, the notice period, the advance and every order on the front desk are examples.</p>
+  </div>
+</footer>
+
+<button class="assistant-fab" id="aFab" type="button">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>
+  Ask about a cake
+</button>
+
+<div class="assistant" id="assistant" role="dialog" aria-label="Cake assistant">
+  <div class="a-head">
+    <div>
+      <div class="t">The Eleven</div>
+      <div class="s">Answers from the shop's cake list</div>
+    </div>
+    <div class="a-langs" id="aLangs">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिं</button>
+      <button type="button" data-lang="kn" aria-pressed="false">ಕ</button>
+    </div>
+    <button class="a-close" id="aClose" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="a-log" id="aLog"></div>
+  <div class="a-chips" id="aChips"></div>
+  <form class="a-form" id="aForm">
+    <input type="text" id="aInput" placeholder="Ask about a cake, price, date..." aria-label="Your question">
+    <button class="btn btn-primary btn-sm" type="submit">Send</button>
+  </form>
+</div>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
