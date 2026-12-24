@@ -1,0 +1,20 @@
+{
+  "name": "The Magic Hand Thai Wellness Spa - Nagavara",
+  "short_name": "Magic Hand",
+  "description": "Nagavara branch. Treatments, a three-tap quiz, and booking on WhatsApp.",
+  "id": "/sb-nagavara-demo-9f4k2/spa-4k7qm9/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf7ef",
+  "theme_color": "#1f3b2c",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
