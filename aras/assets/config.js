@@ -13,6 +13,8 @@ var CONFIG = {
     hours: "Mon to Sat, 6:30 am to 9:00 pm",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ara%27s+Coaching+Centre+31+10th+A+Cross+Road+Kanaka+Nagar+Hebbal+Bengaluru+560045"
   },
+  heroTitle: "A small centre that answers, even at ten at night.",
+  heroLede: "SSLC, PUC, NEET and CET coaching in Hebbal. Fees, batch timings and chapters on every page, and a message sent after hours still reaches the office.",
   admissions: { year: "2027-28", seatsLeft: 5 },
   disclaimer: "Fees, batch timings, results, seat counts and office hours on this site are example figures. They are replaced with the centre's real numbers.",
   courses: [

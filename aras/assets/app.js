@@ -525,6 +525,20 @@ function fillConfig() {
   if (!document.getElementById("coursePage")) {
     document.title = CONFIG.centre.name + " | " + CONFIG.centre.tagline;
   }
+  var h1 = document.querySelector(".hero h1");
+  if (h1 && CONFIG.heroTitle) h1.textContent = CONFIG.heroTitle;
+  var lede = document.querySelector(".hero .lede");
+  if (lede && CONFIG.heroLede) lede.textContent = CONFIG.heroLede;
+  var eb = document.querySelector(".hero .eyebrow");
+  if (eb) eb.textContent = "Admissions open \u00b7 " + CONFIG.admissions.year;
+  var hc = document.querySelector(".hero-card");
+  if (hc) {
+    hc.innerHTML = "<h3>At a glance</h3>"
+      + '<div class="stat-row"><span class="stat-num">' + esc(CONFIG.centre.rating) + '</span><span class="stat-label">Rating from ' + esc(CONFIG.centre.reviews) + ' Google reviews</span></div>'
+      + '<div class="stat-row"><span class="stat-num">' + CONFIG.courses.length + '</span><span class="stat-label">Courses, from school boards to entrance exams</span></div>'
+      + '<div class="stat-row"><span class="stat-num">6 days</span><span class="stat-label">Batches run Monday to Saturday</span></div>'
+      + '<div class="stat-row"><span class="stat-num">' + esc(CONFIG.admissions.seatsLeft) + '</span><span class="stat-label">Seats left in each batch for ' + esc(CONFIG.admissions.year) + '</span></div>';
+  }
   var tb = document.querySelector(".trustbar-in");
   if (tb) {
     tb.innerHTML = '<div class="trust-item"><strong>' + esc(CONFIG.centre.rating) + '</strong> <span class="stars">\u2605\u2605\u2605\u2605\u2605</span> <span>' + esc(CONFIG.centre.reviews) + ' Google reviews</span></div>'
