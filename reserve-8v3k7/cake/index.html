@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Order a cake | 11:11 Reserve, HRBR Layout</title>
+<meta name="description" content="Pre-order a cake from 11:11 Reserve: pick the cake, the size, the message on it, and a collection day.">
+<meta name="theme-color" content="#fff9f0">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="11:11 Reserve">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="../assets/icon-192.png" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#3a2318"/><circle cx="22" cy="22" r="12.5" fill="none" stroke="#fff9f0" stroke-width="1.4"/><path d="M22 22l-6.2-8.4" stroke="#fff9f0" stroke-width="1.8" stroke-linecap="round"/><path d="M22 22l4.4-9.4" stroke="#f9e0df" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="22" r="1.5" fill="#f9e0df"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">11:11 Reserve</span>
+        <span class="brand-sub">HRBR Layout, Kalyan Nagar</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="./">Cakes</a>
+      <a href="../table/">Table</a>
+      <a href="../today/">Fresh today</a>
+      <a href="../desk/">Front desk</a>
+      <a href="../settings/">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-soft btn-sm" href="tel:+918660127415">Call</a>
+      <a class="btn btn-primary btn-sm" href="../table/">Book a table</a>
+    </div>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Four steps</p>
+    <h1 style="margin-bottom:12px">Order a cake</h1>
+    <p class="lede" style="margin-bottom:22px">Pick the cake, the size, the line you want on top, and the day you will collect it. Then either send the order on WhatsApp with the advance noted, or ask the cafe to call you. Sizes, prices and the advance here are examples; the cake names are from the cafe's own dessert menu.</p>
+
+    <div class="slip" id="cakeCard">
+      <div class="slip-top"><p class="eyebrow" style="margin:0">Your order</p><span class="chip">Example prices</span></div>
+      <h2 id="ccCake">Not chosen yet</h2>
+      <ul class="slip-rows">
+        <li><span>Flavour</span><span id="ccFlavour">&mdash;</span></li>
+        <li><span>Size</span><span id="ccSize">&mdash;</span></li>
+        <li><span>On the cake</span><span id="ccMessage">&mdash;</span></li>
+        <li><span>Collection</span><span id="ccWhen">&mdash;</span></li>
+        <li><span>Price</span><span id="ccPrice">&mdash;</span></li>
+        <li><span>Advance</span><span id="ccAdvance">&mdash;</span></li>
+      </ul>
+      <p class="slip-foot">Every figure on this card is an example. The cafe confirms the real price and the advance when it replies.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">1</span><h3>Pick the cake</h3></div>
+      <div class="cake-grid" id="cakeGrid"></div>
+      <p class="step-note">Four cakes, all from the dessert list on their Zomato menu. Whole-cake sizes are an example: the cafe may take orders differently.</p>
+    </div>
+
+    <div class="step" id="cakeStep2">
+      <div class="step-head"><span class="step-num">2</span><h3>Flavour, size and the line on top</h3></div>
+      <p class="label" style="margin-bottom:8px">Flavour</p>
+      <div class="pick-row" id="cakeFlavours"><p class="small">Pick a cake first.</p></div>
+      <p class="label" style="margin:18px 0 8px">Size</p>
+      <div class="pick-row" id="cakeSizes"><p class="small">Pick a cake first.</p></div>
+      <div class="field" style="margin-top:18px">
+        <label class="label" for="cakeMessage">What should it say? <span class="chip">Up to 30 characters</span></label>
+        <input class="input" id="cakeMessage" type="text" maxlength="30" placeholder="Happy birthday, Amma" autocomplete="off">
+        <p class="tiny" style="margin:6px 0 0"><span id="msgCount">0 / 30</span> &middot; Names, dates, one short line. Nothing rude on a cake.</p>
+      </div>
+      <div class="cake-preview" id="cakePreview" aria-live="polite"></div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">3</span><h3>When will you collect it?</h3></div>
+      <label class="label" for="cakeDate">Collection day</label>
+      <input class="input" id="cakeDate" type="date" style="margin-bottom:16px">
+      <p class="label" style="margin-bottom:8px">Collection time</p>
+      <div class="slots" id="cakeSlots"></div>
+      <p class="step-note">Two days' notice is the example here. A cake with a name on it is rarely a same-day thing, and the kitchen closes at 10:45pm.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">4</span><h3>Who is it for?</h3></div>
+      <div class="row2">
+        <div class="field">
+          <label class="label" for="cakeName">Name</label>
+          <input class="input" id="cakeName" type="text" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label class="label" for="cakePhone">Phone</label>
+          <input class="input" id="cakePhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number">
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+        <button class="btn btn-primary btn-block" id="cakeSend" type="button">Send the order on WhatsApp</button>
+        <button class="btn btn-soft btn-block" id="cakeCall" type="button">Ask them to call me</button>
+      </div>
+      <p class="formmsg" id="cakeMsg"></p>
+      <div class="confirm" id="cakeDone" style="display:none">
+        <h3>Order ready to send</h3>
+        <p id="cakeDoneText" style="font-size:15px"></p>
+        <p class="tiny">If WhatsApp did not open, the cafe's number is 86601 27415. The order is also on the <a href="../desk/">front desk page</a>.</p>
+      </div>
+      <p class="step-note">No money is taken on this page. The WhatsApp message asks the cafe to confirm the price and tell you how to pay the advance.</p>
+    </div>
+
+    <p class="tiny">Cake sizes, prices, the advance and the collection times on this page are examples. The cake names are from the cafe's Zomato menu, read on 24 December 2026.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>11:11 Reserve</h4>
+        <p>10M-231, 10th Main, 100 Feet Road,<br>HRBR Layout 1st Block, Kalyan Nagar,<br>Bengaluru 560043</p>
+      </div>
+      <div>
+        <h4>Reach the cafe</h4>
+        <p><a href="tel:+918660127415">86601 27415</a></p>
+        <p class="tiny">Listed number, from Google and Zomato.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="../">Home</a></p>
+        <p><a href="../table/">Book a table</a></p>
+        <p><a href="../today/">Fresh today</a></p>
+        <p><a href="../desk/">Front desk</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>A demo built for 11:11 Reserve. Cake sizes, prices and times are examples; the menu names are real.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
+
