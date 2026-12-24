@@ -388,7 +388,14 @@ function scene3D(host, opts) {
       if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
     },
     get fps() { return fps; },
-    get touched() { return touched; }
+    get touched() { return touched; },
+    /* how long one frame of this scene takes on this machine, in ms */
+    bench(n) {
+      n = n || 30;
+      const t0 = performance.now();
+      for (let i = 0; i < n; i++) { root.rotation.y += 0.01; renderer.render(scene, camera); }
+      return (performance.now() - t0) / n;
+    }
   };
 }
 
