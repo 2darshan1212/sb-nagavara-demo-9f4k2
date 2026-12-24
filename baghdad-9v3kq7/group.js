@@ -233,7 +233,7 @@ function wireSend() {
     var order = {
       id: nextOrderNo(), items: items, subtotal: subtotal, gst: gst, total: subtotal + gst,
       name: name.value.trim(), phone: p, area: a ? a.name : "",
-      note: (note.value.trim() ? note.value.trim() + " · " : "") + "Group order, " + t.heads + " people",
+      note: (note.value.trim() ? note.value.trim() + " · " : "") + "Group order, " + t.heads + (t.heads === 1 ? " person" : " people"),
       at: nowLabel(), status: "new", group: true, heads: t.heads
     };
     saveOrder(order);
@@ -242,7 +242,7 @@ function wireSend() {
     var done = document.getElementById("groupDone");
     done.classList.remove("hide");
     done.innerHTML = '<p class="eyebrow">Group order placed</p><h2 style="margin-bottom:6px">' + esc(order.id) + '</h2>'
-      + '<p class="small muted">' + esc(order.at) + " &middot; " + t.heads + " people &middot; " + fmt(order.total) + ' with GST</p>'
+      + '<p class="small muted">' + esc(order.at) + " &middot; " + t.heads + (t.heads === 1 ? " person" : " people") + " &middot; " + fmt(order.total) + ' with GST</p>'
       + '<p class="small">The whole table is written into one WhatsApp message, each person against their own plates.</p>'
       + '<a class="btn btn-primary btn-block" href="' + esc(url) + '" target="_blank" rel="noopener">Open WhatsApp with ' + esc(order.id) + '</a>'
       + '<a class="btn btn-ghost btn-block" style="margin-top:10px" href="kitchen.html">See it on the kitchen screen</a>';
