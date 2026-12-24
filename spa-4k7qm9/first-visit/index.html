@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>First visit | The Magic Hand Thai Wellness Spa, Nagavara</title>
+<meta name="theme-color" content="#1f3b2c">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="mark">MH</span>
+      <span class="brand-text">
+        <span class="brand-name">The Magic Hand</span>
+        <span class="brand-sub">Thai Wellness Spa &middot; Nagavara</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="./">First visit</a>
+      <a href="../book/">Book</a>
+      <a href="../gifts/">Gift vouchers</a>
+      <a href="../desk/">Front desk</a>
+      <a href="../settings/">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="../book/">Book a treatment</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">First visit</p>
+    <h1 style="margin-bottom:14px">What happens when you walk in</h1>
+    <p class="muted" style="font-size:19px;margin-bottom:26px">Five steps, about fifteen minutes more than the massage itself. No surprises, no forms in a hurry.</p>
+
+    <ol class="steps-list" id="visitSteps"></ol>
+
+    <div class="block" style="margin-top:10px">
+      <h3 style="margin-bottom:8px">What to wear</h3>
+      <p class="mb0" id="wearText"></p>
+    </div>
+    <div class="block">
+      <h3 style="margin-bottom:8px">Oil or dry?</h3>
+      <p class="mb0" id="oilText"></p>
+    </div>
+    <div class="block">
+      <h3 style="margin-bottom:8px">How early to arrive</h3>
+      <p class="mb0" id="earlyText"></p>
+    </div>
+
+    <div class="block-sand" style="margin-top:16px">
+      <h3 style="margin-bottom:8px">If you are pregnant, injured or on medication</h3>
+      <p class="mb0" id="careText"></p>
+      <p style="margin-top:16px"><a class="btn btn-primary btn-block" href="tel:+919902228669">Call the spa first</a></p>
+    </div>
+
+    <p style="margin-top:22px"><a class="btn btn-soft btn-block" href="../book/">Book a treatment</a></p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>The Magic Hand Thai Wellness Spa</h4>
+        <p>Nagavara branch<br>Vyalikaval HBCS Layout, Nagavara,<br>Bengaluru 560045</p>
+      </div>
+      <div>
+        <h4>Reach the spa</h4>
+        <p><a href="tel:+919902228669">+91 99022 28669</a></p>
+        <p><a href="tel:+918105229002">+91 81052 29002</a></p>
+        <p><a href="mailto:themagichandstws@gmail.com">themagichandstws@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Prices, durations and opening hours on this site are examples. The spa confirms the real price and timing when you book.</p>
+      <p>This site does not give medical advice. If you are pregnant, injured or on medication, call the spa first and speak to the therapist.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+<script>
+  (function () {
+    var host = document.getElementById("visitSteps");
+    if (host && window.CONFIG) {
+      var h = "";
+      for (var i = 0; i < CONFIG.firstVisit.steps.length; i++) {
+        var s = CONFIG.firstVisit.steps[i];
+        h += "<li><h3>" + s.head + "</h3><p class=\"mb0\">" + s.text + "</p></li>";
+      }
+      host.innerHTML = h;
+      document.getElementById("wearText").textContent = CONFIG.firstVisit.wear;
+      document.getElementById("oilText").textContent = CONFIG.firstVisit.oil;
+      document.getElementById("earlyText").textContent = CONFIG.firstVisit.early;
+      document.getElementById("careText").textContent = CONFIG.firstVisit.care;
+    }
+  })();
+</script>
+</body>
+</html>
