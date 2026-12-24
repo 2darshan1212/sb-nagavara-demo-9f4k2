@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Bridal and event enquiries &middot; Adorn &amp; Admire, Kalyan Nagar</title>
+<meta name="description" content="Bridal, engagement and party bookings at Adorn &amp; Admire, Kalyan Nagar. Send the date, the number of people and the services.">
+<meta name="theme-color" content="#17120f">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Adorn &amp; Admire">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-page="bridal" data-base="../">
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="mark">A&amp;A</span>
+      <span>
+        <span class="brand-name">Adorn &amp; Admire</span>
+        <span class="brand-sub">Salon &amp; Wellness &middot; Kalyan Nagar</span>
+      </span>
+    </a>
+    <nav class="nav"><a href="../services/" data-nav="services">Services</a><a href="../book/" data-nav="book">Book</a><a href="../bridal/" data-nav="bridal">Bridal</a><a href="../first-visit/" data-nav="first">First visit</a><a href="../desk/" data-nav="desk">Front desk</a><a href="../settings/" data-nav="settings">Settings</a></nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="../book/">Book</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap band-grid">
+    <div>
+      <p class="eyebrow">Bridal and events</p>
+      <h1>One date. How many people, and what each of them needs.</h1>
+      <p class="lede">A bridal booking is a morning, not a slot. Send the date, the number of people and the services, and the salon replies with a plan, a timing and a quote.</p>
+    </div>
+    <div class="band-art"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="42" r="15"/><path d="M32 12l9 10-9 8-9-8 9-10z"/></svg><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6v14M32 44v14M6 32h14M44 32h14M14 14l9 9M41 41l9 9M50 14l-9 9M23 41l-9 9"/></svg></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap book-grid">
+    <form id="bridalForm">
+      <h2 class="sub" style="margin-top:0">The event</h2>
+      <div class="radio-row" id="brKinds">
+        <button type="button" class="pick on" data-k="Bridal">Bridal</button>
+        <button type="button" class="pick" data-k="Engagement">Engagement</button>
+        <button type="button" class="pick" data-k="Reception">Reception</button>
+        <button type="button" class="pick" data-k="Family or party">Family or party</button>
+      </div>
+
+      <div class="form-grid two" style="margin-top:18px">
+        <div class="field">
+          <label for="brDate">Date</label>
+          <input id="brDate" type="date" required>
+        </div>
+        <div class="field">
+          <label>How many people</label>
+          <div class="counter" id="brPeople">
+            <button type="button" data-n="-1" aria-label="One fewer">&minus;</button>
+            <span id="brCount">2 people</span>
+            <button type="button" data-n="1" aria-label="One more">+</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sub">What is needed</h2>
+      <p class="small muted">Pick as many as apply. Prices are examples.</p>
+      <div class="pick-grid" id="brServices"></div>
+
+      <h2 class="sub">Where</h2>
+      <div class="field">
+        <label for="brPlace">At the salon, or somewhere else</label>
+        <input id="brPlace" type="text" placeholder="At the salon in Kalyan Nagar, or the venue address">
+      </div>
+
+      <h2 class="sub">You</h2>
+      <div class="form-grid two">
+        <div class="field">
+          <label for="brName">Name</label>
+          <input id="brName" type="text" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="brPhone">Mobile</label>
+          <input id="brPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
+        </div>
+      </div>
+      <div class="field">
+        <label for="brNote">Anything else (optional)</label>
+        <textarea id="brNote" placeholder="Number of days, a trial, the colour of the outfit"></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit">Send the enquiry on WhatsApp</button>
+      <p class="formmsg" id="brMsg"></p>
+      <div class="done" id="brDone"></div>
+    </form>
+
+    <div class="summary-wrap">
+      <div class="summary">
+        <p class="eyebrow">How it goes</p>
+        <div class="gap-item" style="border-top:0;padding-top:0"><span class="num">1</span><div><h3>You send the date</h3><p>The enquiry reaches the salon with a reference, even after closing.</p></div></div>
+        <div class="gap-item"><span class="num">2</span><div><h3>The salon replies with a plan</h3><p>Who is needed, what time the morning starts, and the price for the number of people.</p></div></div>
+        <div class="gap-item"><span class="num">3</span><div><h3>A trial, if you want one</h3><p>Bridal makeup is usually tried before the day. The salon books that sitting too.</p></div></div>
+        <div class="gap-item" style="border-bottom:0"><span class="num">4</span><div><h3>Patch test</h3><p>Anything with colour needs a patch test 48 hours before, at the salon.</p></div></div>
+        <p class="tiny" style="margin-top:10px">Prices on this site are examples. The quote for a bridal booking comes from the salon, not from this page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Adorn &amp; Admire Salon &amp; Wellness</h4>
+        <p>1st Floor, No. 420, V P Plaza<br>CMR Main Road, HRBR Layout 2nd Block<br>Kalyan Nagar, Bengaluru 560043</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Adorn+%26+Admire+Salon+%26+Wellness+V+P+Plaza+CMR+Main+Road+HRBR+Layout+Kalyan+Nagar+Bengaluru+560043" target="_blank" rel="noopener">Directions</a></p>
+      </div>
+      <div>
+        <h4>Reach the salon</h4>
+        <p><a href="tel:+919663788314">+91 96637 88314</a><br><a href="tel:+919110423554">+91 91104 23554</a></p>
+        <p><a href="mailto:adornadmire.kalyannagar@gmail.com">adornadmire.kalyannagar@gmail.com</a></p>
+        <p>Open every day, 10:30 am to 9 pm</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="../services/">Service menu</a></p>
+        <p><a href="../book/">Book an appointment</a></p>
+        <p><a href="../bridal/">Bridal and events</a></p>
+        <p><a href="../first-visit/">First visit</a></p>
+        <p><a href="../desk/">Front desk</a></p>
+        <p><a href="../settings/">Settings</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Demo build. This is not the salon's official site: it was made to show what a booking page for Adorn &amp; Admire would do. Prices, durations, stylist rotas and time slots are examples; the salon confirms the real price and slot on WhatsApp. Address, phone, hours and rating are from the salon's own sites and its Google listing.</p>
+      <p>Colour, keratin, smoothening and hair botox need a patch test at the salon 48 hours before the appointment. This page does not give medical advice: for an allergy, a skin condition or a pregnancy, speak to the salon and to your doctor.</p>
+      <p>&copy; <span id="year">2026</span> Demo for Adorn &amp; Admire Salon &amp; Wellness, Kalyan Nagar.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/core.js?v=1"></script>
+<script src="../assets/booking.js?v=1"></script>
+<script src="../assets/assistant.js?v=1"></script>
+</body>
+</html>
