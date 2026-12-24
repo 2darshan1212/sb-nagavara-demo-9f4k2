@@ -142,8 +142,8 @@ CONFIG.aromas = [
 /* Stamp card and referral. */
 CONFIG.loyalty = {
   needed: 5,
-  reward: "The sixth massage is free.",
-  line: "Five massages, the sixth on the house. The card stays on this phone."
+  reward: "The sixth visit is free in this example.",
+  line: "An example loyalty card: five visits, the sixth free. A sample of what the spa could run, not a current offer."
 };
 
 /* The two messages the front desk schedules after a booking. */
