@@ -15,6 +15,8 @@ var CONFIG = {
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=S.B+Coaching+Centre+Govindapura+Main+Road+Nagavara+Bengaluru+560045"
   },
 
+  heroTitle: "The year that decides the next five. Start it in the right class.",
+  heroLede: "SSLC, PUC, NEET, JEE and CET coaching in Nagavara, six days a week. See the fee, the batch timing and the chapters covered before you visit, then sit one class free.",
   admissions: {
     year: "2027-28",
     seatsLeft: 6
