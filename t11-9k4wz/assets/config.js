@@ -110,6 +110,41 @@ var CONFIG = {
   slotFrom: 10,
   slotTo: 21.5,
 
+  /* The 3D cake's colours, one pair per cake: the icing and the sponge.
+     These are a reading of each cake's name, not colours the shop publishes. */
+  cake3d: {
+    palette: {
+      "blackcurrant":     { icing: "#8d4b6d", sponge: "#6d3550" },
+      "butterscotch":     { icing: "#e8c08a", sponge: "#d9a05b" },
+      "black-forest":     { icing: "#fdf3ea", sponge: "#4a2b1c" },
+      "choco-vanilla":    { icing: "#fdf3ea", sponge: "#5a3524" },
+      "pink-guava":       { icing: "#f5a9a2", sponge: "#f7cfc0" },
+      "pineapple":        { icing: "#f8dd8a", sponge: "#f6d79a" },
+      "white-forest":     { icing: "#fffdf8", sponge: "#f2e2c8" },
+      "blueberry":        { icing: "#7c5a86", sponge: "#e6d7ea" },
+      "choco-fantasy":    { icing: "#5a3524", sponge: "#4a2b1c" },
+      "chocolate-globe":  { icing: "#4a2b1c", sponge: "#4a2b1c" },
+      "chocolate-truffle":{ icing: "#3f241a", sponge: "#4a2b1c" },
+      "strawberry":       { icing: "#f2b8bd", sponge: "#f7d9c9" },
+      "swiss-chocolate":  { icing: "#6b4331", sponge: "#5a3524" },
+      "coffee":           { icing: "#c9a883", sponge: "#b98b5e" },
+      "belgian":          { icing: "#4a2b1c", sponge: "#3f241a" },
+      "berry-verry":      { icing: "#8d4b6d", sponge: "#e6d7ea" },
+      "choco-strawberry": { icing: "#f2b8bd", sponge: "#5a3524" },
+      "choco-chips":      { icing: "#6b4331", sponge: "#f0d9b5" },
+      "coffee-walnut":    { icing: "#c9a883", sponge: "#b98b5e" },
+      "mango":            { icing: "#f8dd8a", sponge: "#f6d79a" },
+      "mango-blueberry":  { icing: "#f8dd8a", sponge: "#e6d7ea" },
+      "tiramisu":         { icing: "#e8d3b0", sponge: "#c9a883" },
+      "death-by-chocolate":{ icing: "#3a2117", sponge: "#3f241a" },
+      "kitkat":           { icing: "#5a3524", sponge: "#4a2b1c" },
+      "oreo":             { icing: "#4a2b1c", sponge: "#e8ded2" },
+      "red-chocolate":    { icing: "#a8353f", sponge: "#8e2b34" },
+      "roasted-almond":   { icing: "#e5cfa8", sponge: "#d9bf93" },
+      "red-velvet":       { icing: "#f6ece2", sponge: "#8e2b34" }
+    }
+  },
+
   deskSample: [
     { id: "sample-1", sample: true, name: "Rekha (example)", phone: "", cake: "Black Forest Cake", size: "1 kg", egg: "With egg", message: "Happy Birthday Asha", when: "today", time: "6:00 pm", mode: "Pickup", total: 1094, advance: 547, status: "Confirmed" },
     { id: "sample-2", sample: true, name: "Imran (example)", phone: "", cake: "Belgian Chocolate Cake", size: "500 g", egg: "Eggless", message: "For Ammi", when: "today", time: "8:30 pm", mode: "Delivery", total: 878, advance: 439, status: "New" },

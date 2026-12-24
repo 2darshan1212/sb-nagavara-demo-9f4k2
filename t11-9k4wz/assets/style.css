@@ -281,6 +281,50 @@ input:focus, select:focus, textarea:focus, .choice:focus-visible, .cake:focus-vi
 .advance .btn-soft { margin-top: 10px; }
 .advance .btn-soft:disabled { opacity: .6; }
 
+/* ---------- the 3D cake ---------- */
+.cake3d {
+  display: block;
+  background: linear-gradient(180deg, #fdf1e6 0%, #fbe6da 100%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 6px 6px 4px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cake3d.failed { display: none; }
+.cake3d-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rose2);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.cake3d.ready .cake3d-placeholder { display: none; }
+.cake3d-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.82;
+  min-height: 200px;
+  touch-action: pan-y;
+}
+.cake3d-stage canvas { display: block; width: 100%; height: 100%; }
+.cake3d-hint {
+  margin: 2px 4px 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+
 /* ---------- desk ---------- */
 .desk-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
 .sum-card { background: var(--white); border: 1px solid var(--line); border-radius: 15px; padding: 12px 13px; }

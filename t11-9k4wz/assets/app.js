@@ -265,6 +265,9 @@
     var p500 = $("#p500");
     if (p500) p500.textContent = money(p.cake.price) + " for 500 g";
 
+    window.__cakeState = { cakeId: B.cakeId, sizeId: B.sizeId, egg: B.egg, message: B.message };
+    if (window.Cake3D) window.Cake3D.update(window.__cakeState);
+
     var upi = $("#upiBtn");
     if (upi) upi.addEventListener("click", function () {
       var st = readSettings();
@@ -424,6 +427,28 @@
       }
     }
     renderReview();
+  }
+
+  /* The 3D cake is a separate module and 670 KB of Three.js. It is fetched only
+     on the builder page, only after the page is up, and if it never arrives the
+     drawn cake card is what the customer sees. */
+  function loadCake3D() {
+    if (page !== "build" || !$("#cake3dStage")) return;
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      var sc = document.createElement("script");
+      sc.type = "module";
+      sc.src = "../assets/cake3d.js";
+      sc.onerror = function () {
+        var sh = $("#cake3d");
+        if (sh) sh.classList.add("failed");
+      };
+      document.head.appendChild(sc);
+    }
+    if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 1600 });
+    else setTimeout(go, 1200);
   }
 
   function fillSlots() {
@@ -704,6 +729,7 @@
   initHome();
   initCakesPage();
   renderBuilder();
+  loadCake3D();
   renderDesk();
   renderSettings();
   initAssistant();
