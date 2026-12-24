@@ -17,8 +17,8 @@ function webglOK() {
 }
 
 function makeRenderer(host) {
-  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const r = new THREE.WebGLRenderer({ antialias: (window.devicePixelRatio || 1) < 1.5, alpha: true, powerPreference: "high-performance" });
+  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   r.shadowMap.enabled = true;
   r.shadowMap.type = THREE.PCFSoftShadowMap;
   r.toneMapping = THREE.ACESFilmicToneMapping;
@@ -34,12 +34,12 @@ function lights(scene) {
   const key = new THREE.DirectionalLight(0xfff1d0, 2.4);
   key.position.set(1.6, 2.6, 1.8);
   key.castShadow = true;
-  key.shadow.mapSize.set(512, 512);
+  key.shadow.mapSize.set(256, 256);
   key.shadow.camera.near = 0.5;
   key.shadow.camera.far = 8;
   key.shadow.camera.left = -2; key.shadow.camera.right = 2;
   key.shadow.camera.top = 2; key.shadow.camera.bottom = -2;
-  key.shadow.radius = 3;
+  key.shadow.radius = 2;
   key.shadow.bias = -0.0015;
   scene.add(key);
   const fill = new THREE.DirectionalLight(0xd6e4ff, 0.5);
@@ -64,19 +64,19 @@ function bowlShape(radius, height, inner) {
   } else {
     pts.push(new THREE.Vector2(0, 0));
   }
-  return new THREE.LatheGeometry(pts.reverse(), 40);
+  return new THREE.LatheGeometry(pts.reverse(), 24);
 }
 function curryBowl(color) {
   const g = new THREE.Group();
   const bowl = new THREE.Mesh(bowlShape(0.26, 0.13, true), mat(COL.clay, 0.75));
   bowl.castShadow = true; bowl.receiveShadow = true;
   g.add(bowl);
-  const fill = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.035, 28), mat(color, 0.42));
+  const fill = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.035, 20), mat(color, 0.42));
   fill.position.y = 0.105;
   fill.castShadow = true;
   g.add(fill);
   for (let i = 0; i < 5; i++) {
-    const bit = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), mat(i % 2 ? 0x8f4a24 : 0xf0e2c2, 0.5));
+    const bit = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 5), mat(i % 2 ? 0x8f4a24 : 0xf0e2c2, 0.5));
     const a = (i / 5) * Math.PI * 2;
     bit.position.set(Math.cos(a) * 0.09, 0.135, Math.sin(a) * 0.09);
     bit.castShadow = true;
@@ -86,13 +86,13 @@ function curryBowl(color) {
 }
 function riceMound() {
   const g = new THREE.Group();
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat(COL.rice, 0.8));
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(COL.rice, 0.8));
   dome.scale.y = 0.55;
   dome.castShadow = true; dome.receiveShadow = true;
   g.add(dome);
-  const grains = new THREE.InstancedMesh(new THREE.SphereGeometry(0.014, 6, 5), mat(0xffffff, 0.7), 70);
+  const grains = new THREE.InstancedMesh(new THREE.SphereGeometry(0.014, 5, 4), mat(0xffffff, 0.7), 36);
   const m = new THREE.Matrix4();
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < 36; i++) {
     const a = Math.random() * Math.PI * 2, r = Math.random() * 0.19, y = 0.02 + Math.random() * 0.1;
     m.makeTranslation(Math.cos(a) * r, y, Math.sin(a) * r);
     grains.setMatrixAt(i, m);
@@ -104,26 +104,26 @@ function riceMound() {
 function breadStack() {
   const g = new THREE.Group();
   for (let i = 0; i < 3; i++) {
-    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.24 - i * 0.01, 0.25 - i * 0.01, 0.022, 28), mat(COL.bread, 0.75));
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.24 - i * 0.01, 0.25 - i * 0.01, 0.022, 20), mat(COL.bread, 0.75));
     b.position.y = 0.014 + i * 0.024;
     b.rotation.z = (i - 1) * 0.05;
     b.rotation.x = (i % 2 ? 0.03 : -0.03);
     b.castShadow = true; b.receiveShadow = true;
     g.add(b);
   }
-  const ghee = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.006, 20), mat(0xf6cf7a, 0.35));
+  const ghee = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.006, 16), mat(0xf6cf7a, 0.35));
   ghee.position.y = 0.075;
   g.add(ghee);
   return g;
 }
 function sweetDish() {
   const g = new THREE.Group();
-  const syrup = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.18, 0.03, 24), mat(0x9a5a22, 0.3));
+  const syrup = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.18, 0.03, 18), mat(0x9a5a22, 0.3));
   syrup.position.y = 0.015;
   syrup.receiveShadow = true;
   g.add(syrup);
   for (let i = 0; i < 3; i++) {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 16), mat(COL.sweet, 0.45));
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), mat(COL.sweet, 0.45));
     s.position.set(Math.cos(i * 2.1) * 0.08, 0.08, Math.sin(i * 2.1) * 0.08);
     s.castShadow = true;
     g.add(s);
@@ -132,10 +132,10 @@ function sweetDish() {
 }
 function kebabPlate() {
   const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.24, 0.03, 24), mat(COL.plate, 0.6));
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.24, 0.03, 18), mat(COL.plate, 0.6));
   base.receiveShadow = true;
   g.add(base);
-  const skewer = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.5, 8), mat(COL.steel, 0.35, 0.7));
+  const skewer = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.5, 6), mat(COL.steel, 0.35, 0.7));
   skewer.rotation.z = Math.PI / 2;
   skewer.position.y = 0.08;
   g.add(skewer);
@@ -153,12 +153,12 @@ function biryaniPot() {
   const pot = new THREE.Mesh(bowlShape(0.28, 0.2, true), mat(0x8f4a2a, 0.7));
   pot.castShadow = true;
   g.add(pot);
-  const rice = new THREE.Mesh(new THREE.SphereGeometry(0.23, 22, 14, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xf2e4c4, 0.75));
+  const rice = new THREE.Mesh(new THREE.SphereGeometry(0.23, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xf2e4c4, 0.75));
   rice.scale.y = 0.5;
   rice.position.y = 0.15;
   g.add(rice);
   for (let i = 0; i < 8; i++) {
-    const bit = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), mat(i % 3 ? 0xb4512e : 0x5c7a3a, 0.6));
+    const bit = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 5), mat(i % 3 ? 0xb4512e : 0x5c7a3a, 0.6));
     const a = (i / 8) * Math.PI * 2;
     bit.position.set(Math.cos(a) * 0.12, 0.2, Math.sin(a) * 0.12);
     g.add(bit);
@@ -167,11 +167,11 @@ function biryaniPot() {
 }
 function glassCup() {
   const g = new THREE.Group();
-  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.34, 24, 1, true),
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.34, 16, 1, true),
     new THREE.MeshStandardMaterial({ color: 0xdfeee6, roughness: 0.15, metalness: 0, transparent: true, opacity: 0.45 }));
   glass.position.y = 0.17;
   g.add(glass);
-  const drink = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.1, 0.26, 22), mat(0xf3f0d8, 0.4));
+  const drink = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.1, 0.26, 16), mat(0xf3f0d8, 0.4));
   drink.position.y = 0.15;
   g.add(drink);
   return g;
@@ -194,15 +194,15 @@ function buildDish(kind) {
 /* ---- the plate ---- */
 function makePlate() {
   const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.06, 0.06, 64), mat(COL.plate, 0.5));
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.06, 0.06, 48), mat(COL.plate, 0.5));
   base.receiveShadow = true;
   base.castShadow = true;
   g.add(base);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.035, 12, 64), mat(COL.rim, 0.55));
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.035, 8, 44), mat(COL.rim, 0.55));
   rim.rotation.x = Math.PI / 2;
   rim.position.y = 0.032;
   g.add(rim);
-  const inner = new THREE.Mesh(new THREE.CircleGeometry(0.98, 64), mat(0xfbf7ee, 0.6));
+  const inner = new THREE.Mesh(new THREE.CircleGeometry(0.98, 44), mat(0xfbf7ee, 0.6));
   inner.rotation.x = -Math.PI / 2;
   inner.position.y = 0.031;
   inner.receiveShadow = true;
