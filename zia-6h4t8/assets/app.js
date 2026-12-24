@@ -1303,10 +1303,20 @@ function aromaById(id) {
   for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
   return null;
 }
+function setAromaNote(id) {
+  var note = document.getElementById("aromaNote");
+  if (!note) return;
+  var a = aromaById(id);
+  if (!a) { note.textContent = ""; return; }
+  var lean = treatmentById(a.leans);
+  note.textContent = "The room will be " + a.name.toLowerCase() + ". Your booking carries the same note to the desk"
+    + (lean ? ", and the suggestion leans towards " + lean.name.toLowerCase() : "") + ".";
+}
 function applyAroma(id) {
   var a = aromaById(id);
   if (!a) { document.documentElement.removeAttribute("data-aroma"); return; }
   document.documentElement.setAttribute("data-aroma", a.id);
+  setAromaNote(a.id);
 }
 function renderAromas() {
   var host = document.getElementById("aromaList");
@@ -1327,11 +1337,7 @@ function renderAromas() {
     try { localStorage.setItem(AROMA_STORE, id); } catch (e) {}
     applyAroma(id);
     renderAromas();
-    var note = document.getElementById("aromaNote");
-    if (note) {
-      var a = aromaById(id);
-      note.textContent = "The room will be " + a.name.toLowerCase() + ". Your booking carries the same note to the desk, and the suggestion leans towards " + (treatmentById(a.leans) ? treatmentById(a.leans).name.toLowerCase() : "a calm hour") + ".";
-    }
+    setAromaNote(id);
   };
 }
 
