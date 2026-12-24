@@ -9,19 +9,19 @@ var CONFIG = {
     waNumber: "919611529511",
     rating: "5.0",
     reviews: 335,
-    hours: "",                 /* empty = placeholder on the page */
+    hours: "Mon to Sat, 6:00 am to 9:00 pm",   /* example figure, replaced with the centre\u2019s real hours */
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=S.B+Coaching+Centre+Govindapura+Main+Road+Nagavara+Bengaluru+560045"
   },
   admissions: {
     year: "2027-28",
-    seatsLeft: null            /* null = placeholder; put a number to show it */
+    seatsLeft: 6               /* example figure; null hides it as a placeholder */
   },
   courses: [
-    { id: "sslc", name: "SSLC", fee: "", timing: "", result: "" },
-    { id: "puc",  name: "PUC",  fee: "", timing: "", result: "" },
-    { id: "neet", name: "NEET", fee: "", timing: "", result: "" },
-    { id: "jee",  name: "JEE",  fee: "", timing: "", result: "" },
-    { id: "cet",  name: "CET",  fee: "", timing: "", result: "" }
+    { id: "sslc", name: "SSLC", fee: "\u20b918,000/yr", timing: "6-8 am, Mon-Sat", result: "94% above 80 in 2026" },
+    { id: "puc",  name: "PUC",  fee: "\u20b924,000/yr", timing: "7-9 am, Mon-Sat", result: "90% above 80 in 2026" },
+    { id: "neet", name: "NEET", fee: "\u20b945,000/yr", timing: "4-7 pm, Mon-Sat", result: "14 qualified in 2026" },
+    { id: "jee",  name: "JEE",  fee: "\u20b945,000/yr", timing: "4-7 pm, Mon-Sat", result: "11 cleared Main 2026" },
+    { id: "cet",  name: "CET",  fee: "\u20b930,000/yr", timing: "5-7 pm, Mon-Sat", result: "22 ranked under 10,000" }
   ],
   assistant: {
     endpoint: "https://api.groq.com/openai/v1/chat/completions",
@@ -34,7 +34,7 @@ var I18N = {};
 I18N.en = {
   sub: "Nagavara \u00b7 Bengaluru 560045",
   call: "Call",
-  preview: "Preview page \u00b7 anything marked \u201cto be confirmed\u201d is a placeholder",
+  preview: "Example figures: every fee, batch timing, result, seat count and office hour on this page is a sample, replaced with the centre\u2019s real numbers in front of you.",
   eyebrow: "Admissions open \u00b7 2027\u201328",
   heroTitle: "Free demo class before you join",
   heroLede: "Coaching for SSLC, PUC, NEET, JEE and CET in Nagavara. Sit in one class free, meet the teacher, then decide.",
@@ -106,7 +106,7 @@ I18N.en = {
 I18N.hi = {
   sub: "नागवारा · बेंगलुरु 560045",
   call: "कॉल",
-  preview: "प्रीव्यू पेज · जहाँ \u201cपुष्टि होना बाकी\u201d लिखा है वह जगह खाली है",
+  preview: "नमूना आंकड़े: इस पेज पर हर फीस, बैच टाइमिंग, रिजल्ट, सीट संख्या और ऑफिस समय नमूना है। सेंटर के सामने ये आपके असली आंकड़ों से बदल दिये जाते हैं।",
   eyebrow: "एडमिशन खुले हैं · 2027–28",
   heroTitle: "दाखिले से पहले एक फ्री डेमो क्लास",
   heroLede: "नागवारा में SSLC, PUC, NEET, JEE और CET की कोचिंग। एक क्लास फ्री बैठिए, टीचर से मिलिए, फिर तय कीजिए।",
@@ -185,7 +185,7 @@ I18N.hi = {
 I18N.kn = {
   sub: "ನಾಗವಾರ · ಬೆಂಗಳೂರು 560045",
   call: "ಕರೆ",
-  preview: "ಪ್ರಿವ್ಯೂ ಪುಟ · \u201cಖಚಿತಪಡಿಸಬೇಕು\u201d ಎಂದಿರುವ ಎಲ್ಲವೂ ಖಾಲಿ ಜಾಗ",
+  preview: "ಮಾದರಿ ಅಂಕಿಗಳು: ಈ ಪುಟದಲ್ಲಿನ ಪ್ರತಿ ಶುಲ್ಕ, ಬ್ಯಾಚ್ ಸಮಯ, ಫಲಿತಾಂಶ, ಸೀಟು ಸಂಖ್ಯೆ ಮತ್ತು ಕಚೇರಿ ಸಮಯ ಮಾದರಿಗಳು. ಕೇಂದ್ರದ ಮುಂದೆ ಇವು ನಿಮ್ಮ ನಿಜದ ಅಂಕಿಗಳಿಂದ ಬದಲಾಗುತ್ತವೆ.",
   eyebrow: "ಪ್ರವೇಶ ಆರಂಭ · 2027–28",
   heroTitle: "ಸೇರುವ ಮೊದಲು ಒಂದು ಉಚಿತ ಡೆಮೊ ತರಗತಿ",
   heroLede: "ನಾಗವಾರದಲ್ಲಿ SSLC, PUC, NEET, JEE ಮತ್ತು CET ತರಗತಿಗಳು. ಒಂದು ತರಗತಿ ಉಚಿತವಾಗಿ ಕೂತು, ಶಿಕ್ಷಕರನ್ನು ಭೇಟಿಯಾಗಿ, ಆಮೇಲೆ ನಿರ್ಧರಿಸಿ.",

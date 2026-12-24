@@ -58,9 +58,9 @@ a{color:var(--brand2)}
 /* course cards */
 .card{border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;margin-bottom:10px}
 .card h4{margin-bottom:2px}
-.card dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 2px;font-size:14px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:10px 0 2px;font-size:14px}
 .card dt{color:var(--ink2)}
-.card dd{margin:0;text-align:right}
+.card dd{margin:0;text-align:right;font-weight:600;word-break:break-word}
 .ph{color:var(--ph);background:var(--phbg);border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600;white-space:nowrap}
 
 /* admissions strip */
