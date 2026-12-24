@@ -1,0 +1,20 @@
+{
+  "name": "The Eleven Cakes & More",
+  "short_name": "The Eleven",
+  "description": "Cakes in HRBR Layout 1st Block, Kalyan Nagar, Bengaluru. Build a cake for a day and a time and send the order to the shop on WhatsApp, at any hour.",
+  "id": "/sb-nagavara-demo-9f4k2/t11-9k4wz/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf5ec",
+  "theme_color": "#6d2145",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
