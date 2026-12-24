@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Book an appointment &middot; Adorn &amp; Admire, Kalyan Nagar</title>
+<meta name="description" content="Pick a service, a stylist and a slot at Adorn &amp; Admire, Kalyan Nagar. The booking goes to the salon on WhatsApp with a reference.">
+<meta name="theme-color" content="#17120f">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Adorn &amp; Admire">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-page="book" data-base="../">
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="mark">A&amp;A</span>
+      <span>
+        <span class="brand-name">Adorn &amp; Admire</span>
+        <span class="brand-sub">Salon &amp; Wellness &middot; Kalyan Nagar</span>
+      </span>
+    </a>
+    <nav class="nav"><a href="../services/" data-nav="services">Services</a><a href="../book/" data-nav="book">Book</a><a href="../bridal/" data-nav="bridal">Bridal</a><a href="../first-visit/" data-nav="first">First visit</a><a href="../desk/" data-nav="desk">Front desk</a><a href="../settings/" data-nav="settings">Settings</a></nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="../book/">Book</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Booking</p>
+    <h1 class="page-title">Pick a service, a stylist and a time.</h1>
+    <p class="lede">Four steps. At the end the request goes to the salon on WhatsApp with a reference. Nothing is charged here, and the price stays an example until the desk confirms it.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap book-grid">
+    <div id="bookFlow">
+      <ol class="steps">
+        <li data-step="1" class="on">Service</li>
+        <li data-step="2">Stylist</li>
+        <li data-step="3">Day and time</li>
+        <li data-step="4">Your details</li>
+      </ol>
+
+      <div class="pane on" data-step="1">
+        <h2 class="sub" style="margin-top:0">What are you booking?</h2>
+        <p class="small muted">Every price and duration is an example. Tap one to go on.</p>
+        <div id="bkServices"></div>
+      </div>
+
+      <div class="pane" data-step="2">
+        <h2 class="sub" style="margin-top:0">Who would you like?</h2>
+        <p class="small muted">Names are the stylists clients mention in reviews on the salon's own site. The desk confirms who is on the floor that day.</p>
+        <div class="pick-grid" id="bkStylists" style="grid-template-columns:1fr"></div>
+      </div>
+
+      <div class="pane" data-step="3">
+        <h2 class="sub" style="margin-top:0">Which day?</h2>
+        <div class="days" id="bkDays"></div>
+        <h2 class="sub">Which time?</h2>
+        <div class="slots" id="bkSlots"></div>
+        <p class="tiny" id="slotNote" style="margin-top:12px"></p>
+      </div>
+
+      <div class="pane" data-step="4">
+        <h2 class="sub" style="margin-top:0">Your details</h2>
+        <div class="field">
+          <label for="bkName">Name</label>
+          <input id="bkName" type="text" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="bkPhone">Mobile</label>
+          <input id="bkPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number">
+        </div>
+        <div class="field">
+          <label for="bkNote">Anything the stylist should know (optional)</label>
+          <textarea id="bkNote" placeholder="Allergies, a reference picture, running late"></textarea>
+        </div>
+        <p class="tiny">The request opens WhatsApp with the service, price, stylist, day, slot and your reference. The salon replies to confirm.</p>
+      </div>
+
+      <div class="stepnav">
+        <button class="btn btn-soft" id="bkBack" type="button">Back</button>
+        <button class="btn btn-primary" id="bkNext" type="button">Next</button>
+      </div>
+      <p class="formmsg" id="bkMsg"></p>
+      <div class="done" id="bkDone"></div>
+    </div>
+
+    <div class="summary-wrap">
+      <div class="summary" id="bkSummary"></div>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Adorn &amp; Admire Salon &amp; Wellness</h4>
+        <p>1st Floor, No. 420, V P Plaza<br>CMR Main Road, HRBR Layout 2nd Block<br>Kalyan Nagar, Bengaluru 560043</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Adorn+%26+Admire+Salon+%26+Wellness+V+P+Plaza+CMR+Main+Road+HRBR+Layout+Kalyan+Nagar+Bengaluru+560043" target="_blank" rel="noopener">Directions</a></p>
+      </div>
+      <div>
+        <h4>Reach the salon</h4>
+        <p><a href="tel:+919663788314">+91 96637 88314</a><br><a href="tel:+919110423554">+91 91104 23554</a></p>
+        <p><a href="mailto:adornadmire.kalyannagar@gmail.com">adornadmire.kalyannagar@gmail.com</a></p>
+        <p>Open every day, 10:30 am to 9 pm</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="../services/">Service menu</a></p>
+        <p><a href="../book/">Book an appointment</a></p>
+        <p><a href="../bridal/">Bridal and events</a></p>
+        <p><a href="../first-visit/">First visit</a></p>
+        <p><a href="../desk/">Front desk</a></p>
+        <p><a href="../settings/">Settings</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Demo build. This is not the salon's official site: it was made to show what a booking page for Adorn &amp; Admire would do. Prices, durations, stylist rotas and time slots are examples; the salon confirms the real price and slot on WhatsApp. Address, phone, hours and rating are from the salon's own sites and its Google listing.</p>
+      <p>Colour, keratin, smoothening and hair botox need a patch test at the salon 48 hours before the appointment. This page does not give medical advice: for an allergy, a skin condition or a pregnancy, speak to the salon and to your doctor.</p>
+      <p>&copy; <span id="year">2026</span> Demo for Adorn &amp; Admire Salon &amp; Wellness, Kalyan Nagar.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/core.js?v=1"></script>
+<script src="../assets/booking.js?v=1"></script>
+<script src="../assets/assistant.js?v=1"></script>
+</body>
+</html>
