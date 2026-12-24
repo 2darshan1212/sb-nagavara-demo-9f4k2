@@ -689,14 +689,14 @@ function renderParent() {
   for (var i = 0; i < s.tests.length; i++) {
     var t = s.tests[i];
     tests += '<div class="test-row"><div><strong>' + esc(t.name) + "</strong>"
-      + '<span class="small muted">' + esc(t.subject) + " \\u00b7 " + esc(t.date) + "</span></div>"
+      + '<span class="small muted">' + esc(t.subject) + " · " + esc(t.date) + "</span></div>"
       + '<span class="score">' + esc(t.score) + "</span></div>";
   }
 
   host.innerHTML = '<div class="portal-top">'
     + '<div><span class="pill">' + esc(s.label) + "</span>"
     + "<h2>" + esc(s.name) + "</h2>"
-    + '<p class="small muted mb0">' + esc(s.course) + " \\u00b7 " + esc(s.batch) + " batch \\u00b7 " + esc(CONFIG.centre.name) + "</p></div>"
+    + '<p class="small muted mb0">' + esc(s.course) + " · " + esc(s.batch) + " batch · " + esc(CONFIG.centre.name) + "</p></div>"
     + '<div class="att-ring"><span>' + pct + "%</span><small>attendance</small></div>"
     + "</div>"
     + '<div class="portal-grid">'
