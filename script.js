@@ -173,8 +173,8 @@ I18N.hi = {
   ownerClear: "लिस्ट साफ़ करें",
   ownerEmpty: "अभी कोई इंक्वायरी नहीं।",
   footNote: "रेटिंग, रिव्यू संख्या और पता सेंटर की Google लिस्टिंग जैसा है। यहाँ की हर फीस, बैच टाइमिंग, रिजल्ट, सीट संख्या और ऑफिस समय नमूना है, जिसे सेंटर के असली आंकड़े बदलते हैं।",
-  ans_fees: "फीस हर कोर्स और बैच के लिए अलग होती है। अपनी क्लास की सही फीस सेंटर पर पूछें, और यह भी पूछें कि किश्तों में जमा हो सकती है या नहीं।",
-  ans_timings: "हर क्लास का बैच समय अलग होता है। सेंटर पर पूछें कि आपकी क्लास का अभी कौन सा बैच चल रहा है, और सुबह या शाम का बैच खाली है या नहीं।",
+  ans_fees: "ऊपर दी फीस नमूना है। अपनी क्लास की सही फीस सेंटर पर पूछें, और यह भी कि किश्तों में जमा हो सकती है या नहीं।",
+  ans_timings: "ऊपर दी बैच टाइमिंग नमूना है। सेंटर पर पूछें कि आपकी क्लास का अभी कौन सा बैच चल रहा है, और सुबह या शाम का बैच खाली है या नहीं।",
   ans_syllabus: "सेंटर पर पूछें कि बैच में अब तक कौन से चैप्टर हो चुके हैं और परीक्षा से पहले क्या पूरा होगा।",
   ans_results: "अपनी क्लास के पिछले साल के रिजल्ट सेंटर पर पूछें। यहाँ रिजल्ट इसलिए नहीं लिखे कि वे अभी पक्के नहीं हैं।",
   ans_demo: "एक डेमो क्लास फ्री है। नीचे फॉर्म भरें, वह सेंटर के WhatsApp पर खुलेगा, और वे आपसे दिन और समय पक्का करेंगे।",
@@ -252,8 +252,8 @@ I18N.kn = {
   ownerClear: "ಪಟ್ಟಿ ಖಾಲಿ ಮಾಡಿ",
   ownerEmpty: "ಇನ್ನೂ ಯಾವುದೇ ವಿಚಾರಣೆ ಇಲ್ಲ.",
   footNote: "ರೇಟಿಂಗ್, ವಿಮರ್ಶೆ ಸಂಖ್ಯೆ ಮತ್ತು ವಿಳಾಸ ಕೇಂದ್ರದ Google ಲಿಸ್ಟಿಂಗ್‌ನಂತೆ. ಇಲ್ಲಿನ ಪ್ರತಿ ಶುಲ್ಕ, ಬ್ಯಾಚ್ ಸಮಯ, ಫಲಿತಾಂಶ, ಸೀಟು ಸಂಖ್ಯೆ ಮತ್ತು ಕಚೇರಿ ಸಮಯ ಮಾದರಿ, ಕೇಂದ್ರದ ನಿಜದ ಅಂಕಿಗಳಿಂದ ಬದಲಾಗುತ್ತವೆ.",
-  ans_fees: "ಶುಲ್ಕ ಪ್ರತಿ ಕೋರ್ಸ್ ಮತ್ತು ಬ್ಯಾಚ್‌ಗೆ ಬೇರೆ ಬೇರೆ ಇರುತ್ತದೆ. ನಿಮ್ಮ ತರಗತಿಯ ನಿಖರ ಶುಲ್ಕವನ್ನು ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ, ಮತ್ತು ಕಂತುಗಳಲ್ಲಿ ಕಟ್ಟಬಹುದೇ ಎಂದೂ ಕೇಳಿ.",
-  ans_timings: "ಪ್ರತಿ ತರಗತಿಗೆ ಬೇರೆ ಬ್ಯಾಚ್ ಸಮಯ ಇರುತ್ತದೆ. ನಿಮ್ಮ ತರಗತಿಯ ಯಾವ ಬ್ಯಾಚ್ ಈಗ ನಡೆಯುತ್ತಿದೆ, ಬೆಳಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ಬ್ಯಾಚ್ ಖಾಲಿ ಇದೆಯೇ ಎಂದು ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ.",
+  ans_fees: "ಮೇಲಿನ ಶುಲ್ಕ ಮಾದರಿ. ನಿಮ್ಮ ತರಗತಿಯ ನಿಖರ ಶುಲ್ಕವನ್ನು ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ, ಕಂತುಗಳಲ್ಲಿ ಕಟ್ಟಬಹುದೇ ಎಂದೂ ಕೇಳಿ.",
+  ans_timings: "ಮೇಲಿನ ಬ್ಯಾಚ್ ಸಮಯ ಮಾದರಿ. ನಿಮ್ಮ ತರಗತಿಯ ಯಾವ ಬ್ಯಾಚ್ ಈಗ ನಡೆಯುತ್ತಿದೆ ಎಂದು ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ.",
   ans_syllabus: "ಬ್ಯಾಚ್‌ನಲ್ಲಿ ಇಲ್ಲಿಯವರೆಗೆ ಯಾವ ಪಾಠಗಳು ಮುಗಿದಿವೆ, ಪರೀಕ್ಷೆಯ ಮೊದಲು ಏನು ಮುಗಿಸುತ್ತಾರೆ ಎಂದು ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ.",
   ans_results: "ನಿಮ್ಮ ತರಗತಿಯ ಕಳೆದ ವರ್ಷದ ಫಲಿತಾಂಶವನ್ನು ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ. ಖಚಿತವಲ್ಲದ ಕಾರಣ ಈ ಪುಟದಲ್ಲಿ ಫಲಿತಾಂಶ ಬರೆದಿಲ್ಲ.",
   ans_demo: "ಒಂದು ಡೆಮೊ ತರಗತಿ ಉಚಿತ. ಕೆಳಗಿನ ಫಾರ್ಮ್ ತುಂಬಿ, ಅದು ಕೇಂದ್ರದ WhatsApp ತೆರೆಯುತ್ತದೆ, ಅವರು ದಿನ ಮತ್ತು ಸಮಯ ಖಚಿತಪಡಿಸುತ್ತಾರೆ.",
@@ -261,8 +261,8 @@ I18N.kn = {
   wa_owner: "ಸೋಮವಾರದ ಸಾರಾಂಶ — 22 ಡಿಸೆಂಬರ್ ವಾರ\nಸತತ 3 ದಿನ ಗೈರು: [2 ವಿದ್ಯಾರ್ಥಿಗಳು]\nಈ ತಿಂಗಳು ಬಾಕಿ ಶುಲ್ಕ: ₹[ಮೊತ್ತ]\nಇನ್ನೂ ಕಟ್ಟಿಲ್ಲ: [3 ಹೆಸರು]\nಸಂಜೆ ಬ್ಯಾಚ್‌ನಲ್ಲಿ ಉಳಿದ ಸೀಟು: [ಸಂಖ್ಯೆ]"
 };
 
-I18N.en.ans_fees = "Fee is different for each course and batch. Ask at the centre for the exact amount for your class, and ask whether it can be paid in instalments.";
-I18N.en.ans_timings = "Every class has its own batch timing. Ask at the centre which batch is running for your class right now, and whether a morning or evening batch is free.";
+I18N.en.ans_fees = "The fee shown above is a sample. Ask at the centre for the exact amount for your class, and whether it can be paid in instalments.";
+I18N.en.ans_timings = "The batch timing above is a sample. Ask at the centre which batch is running for your class right now, and whether a morning or evening batch is free.";
 I18N.en.ans_syllabus = "Ask at the centre which chapters the batch has finished so far, and what will be covered before the exam.";
 I18N.en.ans_results = "Ask at the centre for last year's results for your class. They are not printed here because they have not been confirmed.";
 I18N.en.ans_demo = "One demo class is free. Fill the form below, it opens WhatsApp to the centre, and they confirm the day and time with you.";
