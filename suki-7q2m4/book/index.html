@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Book a treatment | Suki Thai Spa & Salon, Nagawara</title>
+<meta name="theme-color" content="#1f3b2c">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Suki">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=4">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="mark">ST</span>
+      <span class="brand-text">
+        <span class="brand-name">Suki Thai Spa & Salon</span>
+        <span class="brand-sub">Thai Spa &amp; Salon &middot; Nagawara</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="../first-visit/">First visit</a>
+      <a href="./">Book</a>
+      <a href="../gifts/">Gift vouchers</a>
+      <a href="../desk/">Front desk</a>
+      <a href="../settings/">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="tel:+919964127779">Call the spa</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Three steps</p>
+    <h1 style="margin-bottom:12px">Book a treatment</h1>
+    <p class="muted" style="font-size:19px;margin-bottom:26px">Pick the treatment, then a day and a slot, then your name and phone. WhatsApp opens with the details typed out.</p>
+
+    <div class="slip" id="apptCard">
+      <div class="slip-top"><p class="eyebrow" style="margin:0">Your appointment</p><span class="swatch" id="cardSwatch"></span></div>
+      <h2 id="cardTreatment" style="margin:10px 0 14px">Not chosen yet</h2>
+      <ul class="slip-rows">
+        <li><span>Duration</span><span id="cardDuration">&mdash;</span></li>
+        <li><span>Aroma</span><span id="cardAroma">Not chosen yet</span></li>
+        <li><span>Pressure</span><span id="cardPressure">Medium, steady pressure</span></li>
+        <li><span>Time</span><span id="cardSlot">Not chosen yet</span></li>
+        <li><span>Day</span><span id="cardDay">Any day</span></li>
+        <li><span>Price</span><span id="cardPrice">&mdash;</span></li>
+      </ul>
+      <p class="tiny" id="cardHint">Fill in a treatment and a time and this card completes.</p>
+      <button class="btn btn-ghost btn-block" type="button" id="cardWalk" style="margin-top:10px">See what happens</button>
+    </div>
+
+    <div id="bookFlow">
+      <ol class="steps">
+        <li data-step="1" class="on">Treatment</li>
+        <li data-step="2">Day and time</li>
+        <li data-step="3">Your details</li>
+      </ol>
+
+      <section class="step on" data-step="1">
+        <h2 style="margin-bottom:10px">Which treatment?</h2>
+        <p class="small muted">Prices are examples. The spa confirms the price when it confirms the slot.</p>
+        <div class="choices" id="bkTreatments"></div>
+        <div class="figure-wrap">
+          <svg id="figure" viewBox="0 0 140 300" role="img" aria-label="Outline of a person, showing the area a treatment works on">
+            <defs>
+              <filter id="softGlow" x="-45%" y="-45%" width="190%" height="190%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+            </defs>
+            <g class="figure-body">
+              <rect class="arm" x="28" y="76" width="16" height="112" rx="8" transform="rotate(2 36 76)"/>
+              <rect class="arm" x="96" y="76" width="16" height="112" rx="8" transform="rotate(-2 104 76)"/>
+              <path class="base" d="M70 66c-8 0-16 2-20 8-4 6-5 18-5 30 0 16 2 32 4 46 2 12 1 22 1 32-1 20-2 44-1 68 1 18 1 28 2 34 1 6 11 6 12 0 1-8 0-22 0-38 0-20-1-36 1-48 2-4 10-4 12 0 2 12 1 28 1 48 0 16-1 30 0 38 1 6 11 6 12 0 1-6 1-16 2-34 1-24 0-48-1-68 0-10-1-20 1-32 2-14 4-30 4-46 0-12-1-24-5-30-4-6-12-8-20-8z"/>
+              <ellipse class="base" cx="70" cy="34" rx="19" ry="23"/>
+            </g>
+            <g class="figure-areas">
+              <path class="halo" data-area="neck" d="M70 60c-12 0-22 5-22 13 0 8 10 13 22 13s22-5 22-13c0-8-10-13-22-13z"/>
+              <path class="part" data-area="neck" d="M70 60c-12 0-22 5-22 13 0 8 10 13 22 13s22-5 22-13c0-8-10-13-22-13z"/>
+              <path class="halo" data-area="back" d="M48 84c12-6 32-6 44 0 0 26-2 52-4 74-12 6-24 6-36 0-2-22-4-48-4-74z"/>
+              <path class="part" data-area="back" d="M48 84c12-6 32-6 44 0 0 26-2 52-4 74-12 6-24 6-36 0-2-22-4-48-4-74z"/>
+              <path class="halo" data-area="legs" d="M50 166c12-6 28-6 40 0l-2 114c-6 6-14 6-16-2l-2-78-2 78c-2 8-10 8-16 2z"/>
+              <path class="part" data-area="legs" d="M50 166c12-6 28-6 40 0l-2 114c-6 6-14 6-16-2l-2-78-2 78c-2 8-10 8-16 2z"/>
+            </g>
+          </svg>
+          <p class="tiny" id="figureCap">Pick a treatment and the figure shows where it works.</p>
+        </div>
+      </section>
+
+      <section class="step" data-step="2">
+        <h2 style="margin-bottom:10px">When would you like to come?</h2>
+        <p class="small muted">Some slots are already taken today. Pick one marked free.</p>
+        <div class="choices" id="bkSlots"></div>
+        <h3 style="margin:26px 0 8px">How firm do you like it?</h3>
+        <p class="small muted">The therapist starts where you set this and follows you from there.</p>
+        <div class="dial" id="pressureDial">
+          <button class="press" type="button" data-p="soft">Soft</button>
+          <button class="press on" type="button" data-p="medium">Medium</button>
+          <button class="press" type="button" data-p="firm">Firm</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="3">
+        <h2 style="margin-bottom:10px">Your details</h2>
+        <p class="small muted">The spa replies on WhatsApp to confirm.</p>
+        <label for="bkName">Your name</label>
+        <input id="bkName" type="text" autocomplete="off" placeholder="Full name">
+        <label for="bkPhone">Mobile number</label>
+        <input id="bkPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="10 digit mobile number">
+        <label for="bkDay">A day that suits you (optional)</label>
+        <input id="bkDay" type="text" autocomplete="off" placeholder="For example, Saturday evening">
+      </section>
+
+      <div class="stepnav">
+        <button class="btn btn-soft" id="bkBack" type="button">Back</button>
+        <button class="btn btn-primary" id="bkNext" type="button">Next</button>
+      </div>
+      <p class="formmsg" id="bkMsg" role="status"></p>
+    </div>
+
+    <div class="block" style="margin-top:28px" id="hourBlock">
+      <h3 style="margin-bottom:8px">Your hour</h3>
+      <div id="hourStrip"></div>
+      <p class="tiny mb0">A normal session, not a promise. The therapist follows what your body wants on the day.</p>
+    </div>
+
+    <div class="block" style="margin-top:16px">
+      <h3 style="margin-bottom:8px">Rather call?</h3>
+      <p class="small muted">The spa answers during opening hours.</p>
+      <a class="btn btn-primary btn-block" href="tel:+919964127779">Call +91 99641 27779</a>
+      <p class="tiny" style="margin-top:12px">The number published for Suki Thai Spa & Salon. Ask the spa to confirm it for the Nagawara branch.</p>
+    </div>
+
+    <p class="tiny" style="margin-top:18px">A copy of your request stays on this phone so the front-desk page can show it. Nothing else is stored.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Suki Thai Spa & Salon</h4>
+        <p>Nagawara branch<br>Vyalikaval HBCS Layout, Nagawara,<br>Bengaluru 560045</p>
+      </div>
+      <div>
+        <h4>Reach the spa</h4>
+        <p><a href="tel:+919964127779">+91 99641 27779</a></p>
+        <p><a href="tel:+91"></a></p>
+        <p><a href="mailto:"></a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Prices, durations and time slots on this site are examples. The spa confirms the real price and timing when you book.</p>
+      <p>This site does not give medical advice. If you are pregnant, injured or on medication, call the spa first and speak to the therapist.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=4"></script>
+</body>
+</html>
