@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Little Baghdad, Kammanahalli | Arabian kitchen, order direct</title>
+<meta name="description" content="Little Baghdad, Kullappa Circle, Kammanahalli. Shawarma, grill and mandi, ordered straight from the restaurant with no app in the middle.">
+<meta name="theme-color" content="#2b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Little Baghdad">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap head">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M8 31c0-8.8 7.2-16 16-16s16 7.2 16 16"/><path d="M4 31h40"/><path d="M24 15V9"/><circle cx="24" cy="7" r="1.7" fill="currentColor" stroke="none"/><path d="M14 38h20"/></svg>
+      <span><span class="brand-name">Little Baghdad</span><span class="brand-sub">Arabian kitchen &middot; Kammanahalli</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Order</a>
+      <a href="platter.html">Family platter</a>
+      <a href="index.html#money">The cut</a>
+      <a href="kitchen.html">Kitchen</a>
+      <a href="settings.html">Owner</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-primary btn-sm" href="menu.html">Order</a>
+      <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="band-sand" style="padding:7px 0">
+  <div class="wrap"><p class="tiny" style="margin:0">Demo page for Little Baghdad. Dish prices from their Zomato listing; delivery times and GST are examples.</p></div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Kullappa Circle &middot; open till midnight</p>
+    <div id="heroArt" style="color:var(--aubergine);max-width:250px"></div>
+    <h1>98 people sat down and rated you 3.9.<br><em>11,200 ordered home and rated you 4.5.</em></h1>
+    <p class="lede">That is a delivery business with a dining room attached. Every one of those 11,200 orders came through an app that keeps about 30% of the bill. This page sends the order straight to the kitchen, with an order number, and the whole amount stays with you.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="menu.html">Order from the menu</a>
+      <a class="btn btn-ghost" href="#money">What the app keeps</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:4px">Two ratings, one business</h2>
+    <p class="muted small" style="margin-bottom:6px">Read from Little Baghdad's own Zomato pages on 24 December 2026. Google shows 4.5 as well. Rs 1,000 for two.</p>
+    <div class="duo" id="duo"></div>
+  </div>
+</section>
+
+<section class="band-dark section" id="money">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--sand)">The money</p>
+    <h2 style="margin-bottom:10px">The app's cut, on your own bill size</h2>
+    <p class="muted" style="margin-bottom:6px">Move the slider to a normal order for you.</p>
+    <p class="slider-val" id="sliderVal" style="margin:0">₹600</p>
+    <input type="range" id="orderValue" min="200" max="2500" step="50" value="600" aria-label="Order value">
+    <label for="perDay" style="color:#d9c3c9;margin-top:22px">Orders a day, for the monthly line (your guess, not their figure)</label>
+    <input type="range" id="perDay" min="5" max="80" step="5" value="20" aria-label="Orders a day">
+    <div id="moneyOut" style="margin-top:18px"></div>
+    <p class="small" style="margin-top:22px;color:#d9c3c9">Direct ordering does not mean no delivery cost. A bike still costs money, and the restaurant decides its own delivery charge. What it removes is the commission on the food.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid-2">
+      <div class="card-sand">
+        <p class="eyebrow">Before you order</p>
+        <h3 style="margin-bottom:6px">How long to your door</h3>
+        <select id="etaArea" aria-label="Your area"></select>
+        <div id="etaOut"></div>
+      </div>
+      <div class="card" id="repeatCard"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-sand">
+  <div class="wrap">
+    <p class="eyebrow">The plates people order most</p>
+    <h2 style="margin-bottom:14px">Start here</h2>
+    <div id="popular"></div>
+    <p class="small muted" style="margin-top:16px">Every plate on the menu, with the full list of grill, mandi, rolls, salads and drinks, is on the <a href="menu.html">order page</a>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <div id="platterArt" style="flex:1 1 220px;color:var(--aubergine)"></div>
+      <div style="flex:1 1 240px">
+        <p class="eyebrow">Family platter</p>
+        <h2 style="margin-bottom:8px">Build the table for six</h2>
+        <p class="small muted">Pick a headcount, then pick the dishes. The plate fills as you add, and the price and the cost a head add up under it. One message and the whole table is ordered.</p>
+        <a class="btn btn-dark" href="platter.html">Build a platter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 style="margin-bottom:16px">Three taps, then it is on the kitchen screen</h2>
+    <div class="grid-2">
+      <div class="card"><h3>1. Pick</h3><p class="small muted" style="margin:8px 0 0">The menu, the cart and a family platter that prices itself as it fills.</p></div>
+      <div class="card"><h3>2. Send</h3><p class="small muted" style="margin:8px 0 0">The order becomes a WhatsApp message to the restaurant, with an order number on top: LB-1043, LB-1044.</p></div>
+      <div class="card"><h3>3. Cook</h3><p class="small muted" style="margin:8px 0 0">The <a href="kitchen.html">kitchen screen</a> shows each order as new, cooking, out for delivery. No printer, no app.</p></div>
+      <div class="card"><h3>4. Come back</h3><p class="small muted" style="margin:8px 0 0">The phone remembers the last order, so a regular taps one button.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Little Baghdad</h4>
+        <p>44, Kullappa Circle Main Road,<br>Kammanahalli, Bengaluru 560084</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Little+Baghdad+Kullappa+Circle+Main+Road+Kammanahalli" target="_blank" rel="noopener">Open in Maps</a></p>
+      </div>
+      <div>
+        <h4>Reach the kitchen</h4>
+        <p><a href="tel:+918217363698">+91 82173 63698</a></p>
+        <p>12:30 pm to 12 midnight,<br>every day</p>
+      </div>
+      <div>
+        <h4>On this demo</h4>
+        <p><a href="menu.html">Order</a></p>
+        <p><a href="platter.html">Family platter</a></p>
+        <p><a href="kitchen.html">Kitchen screen</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>Prices, delivery times and GST here are examples. Little Baghdad confirms the real price and time when an order reaches them. Built as a demo, not the restaurant's live site.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="home.js?v=1"></script>
+<div id="toast" role="status" style="display:none;position:fixed;left:16px;right:16px;top:70px;z-index:45;background:var(--aubergine);color:var(--cream);padding:13px 16px;border-radius:16px;font-size:15px;box-shadow:var(--sh-2)"></div>
+
+</body>
+</html>

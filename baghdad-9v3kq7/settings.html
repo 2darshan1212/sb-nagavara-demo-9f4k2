@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Owner settings | Little Baghdad</title>
+<meta name="theme-color" content="#2b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Little Baghdad">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap head">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M8 31c0-8.8 7.2-16 16-16s16 7.2 16 16"/><path d="M4 31h40"/><path d="M24 15V9"/><circle cx="24" cy="7" r="1.7" fill="currentColor" stroke="none"/><path d="M14 38h20"/></svg>
+      <span><span class="brand-name">Little Baghdad</span><span class="brand-sub">Owner settings</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Order</a>
+      <a href="platter.html">Family platter</a>
+      <a href="index.html#money">The cut</a>
+      <a href="kitchen.html">Kitchen</a>
+      <a href="settings.html">Owner</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-primary btn-sm" href="menu.html">Order</a>
+      <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">For the restaurant</p>
+    <h1 style="font-size:clamp(30px,7vw,40px);margin-bottom:10px">What is real here, and what is an example</h1>
+    <p class="muted">Nothing on this page is sent anywhere. The orders and the cart stay in this phone's browser.</p>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card">
+        <h3 style="margin-bottom:8px">Real, read from your listings</h3>
+        <p class="small" style="margin:0">Address, phone, timings, the dish names, the dish prices, the two Zomato rating figures and the Rs 1,000 for two. Google's 4.5. The Google and Zomato numbers were read on 24 December 2026 and can move.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">Example, made for this demo</h3>
+        <p class="small" style="margin:0">Delivery times, the GST line, the delivery charge, the platter rule, the sample orders on the kitchen screen and the commission illustration. Zomato's commission is usually quoted around 30%; the exact rate is in your contract.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-bottom:6px">Orders kept in this browser</h3>
+      <p class="small muted" style="margin-bottom:10px">Every order placed from this phone, newest first. Clearing them does not touch WhatsApp.</p>
+      <div id="orderList"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-soft btn-sm" type="button" id="clearOrders">Clear the orders</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="clearCart">Empty the cart</button>
+      </div>
+      <p class="formmsg" id="setMsg"></p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-bottom:8px">What to change first, if you take this on</h3>
+      <p class="small" style="margin:0 0 8px">Everything the restaurant controls sits in one file, <strong>config.js</strong>: the menu, the prices, the areas and their times, the phone number and the hours. Nothing else needs touching.</p>
+      <p class="small muted" style="margin:0">The assistant answers from that same file, in English, Hindi and Kannada, with no key and no monthly bill. It reads a dish and its price straight out of the menu, so a price change updates the answer too.</p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-bottom:8px">The next step, when you want it live</h3>
+      <p class="small muted" style="margin:0">The WhatsApp message already goes to 82173 63698. To make the kitchen screen fill from a guest's phone rather than this browser, the order needs somewhere to land: a small server, or a WhatsApp Business number with the Cloud API. That is the paid part, and it is a day or two of setup, not a rebuild.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-bottom" style="border-top:0;margin-top:0">
+      <p>Built as a demo, not the restaurant's live site.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function paint() {
+    var list = getOrders(), host = document.getElementById("orderList");
+    if (!list.length) { host.innerHTML = '<p class="small muted" style="margin:0">No orders from this phone yet.</p>'; return; }
+    var h = '<div class="cart-line" style="font-weight:600"><span>Order</span><span>Total</span></div>';
+    for (var i = 0; i < list.length; i++) {
+      h += '<div class="cart-line"><span>' + esc(list[i].id) + ' &middot; ' + esc(list[i].at) + '<br><span class="q">' + esc(list[i].name) + ' &middot; ' + esc(list[i].area || "pickup") + ' &middot; ' + esc(list[i].status) + '</span></span><span>' + fmt(list[i].total) + '</span></div>';
+    }
+    host.innerHTML = h;
+  }
+  paint();
+  document.getElementById("clearOrders").addEventListener("click", function () {
+    try { localStorage.removeItem(ORDER_KEY); } catch (e) {}
+    paint();
+    document.getElementById("setMsg").className = "formmsg ok";
+    document.getElementById("setMsg").textContent = "Orders cleared from this browser.";
+  });
+  document.getElementById("clearCart").addEventListener("click", function () {
+    setCart({});
+    document.getElementById("setMsg").className = "formmsg ok";
+    document.getElementById("setMsg").textContent = "Cart emptied.";
+  });
+});
+</script>
+</body>
+</html>

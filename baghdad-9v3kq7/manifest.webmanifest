@@ -1,0 +1,19 @@
+{
+  "name": "Little Baghdad, Kammanahalli",
+  "short_name": "Little Baghdad",
+  "description": "Arabian kitchen at Kullappa Circle, Kammanahalli. Shawarma, grill and mandi, ordered straight to the kitchen.",
+  "id": "/sb-nagavara-demo-9f4k2/baghdad-9v3kq7/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf6e8",
+  "theme_color": "#2b1220",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

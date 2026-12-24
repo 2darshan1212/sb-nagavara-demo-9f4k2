@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Order | Little Baghdad, Kammanahalli</title>
+<meta name="description" content="Little Baghdad's menu: shawarma, grill, mandi, rolls, salads and drinks. Pick, then send the order to the kitchen.">
+<meta name="theme-color" content="#2b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Little Baghdad">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap head">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M8 31c0-8.8 7.2-16 16-16s16 7.2 16 16"/><path d="M4 31h40"/><path d="M24 15V9"/><circle cx="24" cy="7" r="1.7" fill="currentColor" stroke="none"/><path d="M14 38h20"/></svg>
+      <span><span class="brand-name">Little Baghdad</span><span class="brand-sub">Arabian kitchen &middot; Kammanahalli</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Order</a>
+      <a href="platter.html">Family platter</a>
+      <a href="index.html#money">The cut</a>
+      <a href="kitchen.html">Kitchen</a>
+      <a href="settings.html">Owner</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-primary btn-sm" href="menu.html">Order</a>
+      <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="band-sand" style="padding:7px 0">
+  <div class="wrap"><p class="tiny" style="margin:0">Dish names and prices are Little Baghdad's own Zomato listing, read 24 December 2026. They are delivery prices and can differ from the card on the table.</p></div>
+</div>
+
+<section class="section" style="padding-bottom:20px">
+  <div class="wrap">
+    <p class="eyebrow">The menu</p>
+    <h1 style="font-size:clamp(32px,8vw,44px);margin-bottom:10px">Order straight from the kitchen</h1>
+    <p class="muted" style="margin-bottom:0">No app in the middle. Add what you want, send it, and the order arrives as a WhatsApp message with an order number on it.</p>
+    <div class="catnav" id="catNav" style="margin-top:18px"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div id="dishList"></div>
+  </div>
+</section>
+
+<section class="section band-sand" id="cart">
+  <div class="wrap">
+    <div id="cartPanel">
+      <p class="eyebrow">Your order</p>
+      <h2 style="margin-bottom:12px">The cart</h2>
+      <div class="card">
+        <div id="cartLines"></div>
+        <div class="total-row"><span>Subtotal</span><span id="subLine">₹0</span></div>
+        <div class="total-row"><span class="small muted">GST 5% (example)</span><span id="gstLine">₹0</span></div>
+        <div class="total-row big"><span>Total</span><span id="totLine">₹0</span></div>
+        <p class="tiny" style="margin:6px 0 0">The delivery charge is not on this page. The kitchen tells you what it is for your area on WhatsApp, before the food leaves.</p>
+      </div>
+
+      <form id="orderForm" style="margin-top:20px">
+        <div class="card">
+          <h3 style="margin-bottom:2px">Where it goes</h3>
+          <label for="orderName">Your name</label>
+          <input id="orderName" type="text" autocomplete="name" placeholder="Name the kitchen should call">
+          <label for="orderPhone">Mobile number</label>
+          <input id="orderPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile">
+          <label for="orderArea">Delivery area</label>
+          <select id="orderArea"></select>
+          <p class="tiny" id="orderEta" style="margin:8px 0 0"></p>
+          <label for="orderNote">Anything the kitchen should know (optional)</label>
+          <input id="orderNote" type="text" placeholder="Less spicy, no onion, ring the bell twice">
+          <button class="btn btn-primary btn-block" id="sendBtn" type="submit" style="margin-top:20px">Send the order on WhatsApp</button>
+          <p class="formmsg" id="orderMsg"></p>
+          <p class="tiny" style="margin-top:6px">This opens WhatsApp with the order already written. You still press send there, so nothing leaves your phone without you.</p>
+        </div>
+      </form>
+    </div>
+
+    <div id="donePanel" class="hide"></div>
+  </div>
+</section>
+
+<div class="cartbar" id="cartBar">
+  <div>
+    <div class="t">In the cart</div>
+    <div class="v">₹0</div>
+  </div>
+  <button class="btn btn-primary btn-sm" type="button" id="cartJump">Go to cart</button>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Little Baghdad</h4>
+        <p>44, Kullappa Circle Main Road,<br>Kammanahalli, Bengaluru 560084</p>
+      </div>
+      <div>
+        <h4>Reach the kitchen</h4>
+        <p><a href="tel:+918217363698">+91 82173 63698</a></p>
+        <p>12:30 pm to 12 midnight,<br>every day</p>
+      </div>
+      <div>
+        <h4>On this demo</h4>
+        <p><a href="platter.html">Family platter</a></p>
+        <p><a href="kitchen.html">Kitchen screen</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>Prices, delivery times and GST here are examples. Little Baghdad confirms the real price and time when an order reaches them. Built as a demo, not the restaurant's live site.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="menu.js?v=1"></script>
+</body>
+</html>

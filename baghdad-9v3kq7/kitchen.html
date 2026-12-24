@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Kitchen screen | Little Baghdad</title>
+<meta name="description" content="The kitchen screen: orders as they land, with an order number, the plates and the area.">
+<meta name="theme-color" content="#2b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Little Baghdad Kitchen">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap head">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M8 31c0-8.8 7.2-16 16-16s16 7.2 16 16"/><path d="M4 31h40"/><path d="M24 15V9"/><circle cx="24" cy="7" r="1.7" fill="currentColor" stroke="none"/><path d="M14 38h20"/></svg>
+      <span><span class="brand-name">Little Baghdad</span><span class="brand-sub">Kitchen screen</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Order</a>
+      <a href="platter.html">Family platter</a>
+      <a href="index.html#money">The cut</a>
+      <a href="kitchen.html">Kitchen</a>
+      <a href="settings.html">Owner</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-primary btn-sm" href="menu.html">Order</a>
+      <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="band-sand" style="padding:7px 0">
+  <div class="wrap"><p class="tiny" style="margin:0">This screen reads the orders placed from this browser, so a demo order appears here within a few seconds. The two orders already on it are examples.</p></div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Behind the counter</p>
+    <h1 style="font-size:clamp(30px,7vw,40px);margin-bottom:8px">Tonight in the kitchen</h1>
+    <p class="muted" style="margin-bottom:20px">New, cooking, out for delivery. Tap a card to move the order along. The chime goes off when a new one lands, so this screen can stay open on a spare phone.</p>
+    <div class="stats">
+      <div class="stat"><b id="sNew">0</b><span>New</span></div>
+      <div class="stat"><b id="sCooking">0</b><span>Cooking</span></div>
+      <div class="stat"><b id="sValue">₹0</b><span>On the rail</span></div>
+    </div>
+    <div id="orders"></div>
+    <p class="small muted" style="margin-top:18px">In the real thing, an order placed on a guest's phone reaches this screen over the internet, and the restaurant's own number gets the WhatsApp message. This demo keeps the order in the browser it was placed in.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Little Baghdad</h4>
+        <p>44, Kullappa Circle Main Road,<br>Kammanahalli, Bengaluru 560084</p>
+      </div>
+      <div>
+        <h4>Reach the kitchen</h4>
+        <p><a href="tel:+918217363698">+91 82173 63698</a></p>
+      </div>
+      <div>
+        <h4>On this demo</h4>
+        <p><a href="menu.html">Full menu</a></p>
+        <p><a href="settings.html">Owner settings</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>Built as a demo, not the restaurant's live site. Prices and times shown here are examples.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="kitchen.js?v=1"></script>
+</body>
+</html>
