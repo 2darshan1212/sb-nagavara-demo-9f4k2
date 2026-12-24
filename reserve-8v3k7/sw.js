@@ -5,7 +5,7 @@ var CACHE = "reserve-v1";
 var SHELL = ["./", "./index.html", "./cake/", "./table/", "./today/", "./desk/", "./settings/",
   "./assets/style.css", "./assets/app.js", "./assets/config.js", "./manifest.webmanifest",
   "./assets/icon-192.png", "./assets/icon-512.png",
-  "./assets/fonts/outfit-latin.woff2", "./assets/fonts/outfit-latin-ext.woff2"];
+  "./assets/fonts/outfit-400.woff2", "./assets/fonts/outfit-600.woff2"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
