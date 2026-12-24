@@ -1389,3 +1389,42 @@ document.addEventListener("DOMContentLoaded", function () {
   wireSettings();
   buildChat();
 });
+
+/* ---- salon side of the quiz ---- */
+function recommendSalon(want, time) {
+  var pick = {
+    hair: { short: "haircut", hour: "hair-spa", long: "cut-and-spa" },
+    face: { short: "detan", hour: "facial", long: "facial" },
+    nails: { short: "manipedi", hour: "manipedi", long: "manipedi" },
+    "hair-removal": { short: "threading", hour: "waxing", long: "waxing" }
+  };
+  var id = (pick[want] && pick[want][time]) || "haircut";
+  var t = treatmentById(id);
+  var why = "";
+  if (id === "haircut") why = "A cut and a finish in the chair. The stylist agrees the length with you before anything is cut.";
+  else if (id === "hair-spa") why = "An hour on the hair itself: a wash, a mask, steam and a rinse. No cut.";
+  else if (id === "cut-and-spa") why = "Both in one sitting, since you have the time: the cut, then the hair spa.";
+  else if (id === "detan") why = "A short pack and rinse for skin that has had a lot of sun. It is the quickest thing on the salon side.";
+  else if (id === "facial") why = "A cleanse, a massage, a mask and a finish. An hour for the face before an occasion.";
+  else if (id === "manipedi") why = "Hands and feet in one sitting: soak, shape, a short massage, and colour if you want it.";
+  else if (id === "threading") why = "The quickest tidy on the list, brows or upper lip, with a thread and no product.";
+  else if (id === "waxing") why = "Warm wax in strips, then a soothing gel. It takes about half an hour for one area.";
+  var ar = aromaById(getAroma());
+  if (ar && id === "facial") why += " The room will carry " + ar.name.toLowerCase() + " if you asked for it.";
+  return { treatment: t, why: why };
+}
+
+function renderQuizResult(r) {
+  var res = document.getElementById("quizResult");
+  res.innerHTML = '<p class="eyebrow" style="margin-bottom:8px">Your one service</p>'
+    + '<p class="rec">' + esc(r.treatment.name) + "</p>"
+    + '<p class="why">' + esc(r.why) + "</p>"
+    + '<p class="small muted" style="margin-top:10px">' + esc(r.treatment.time) + " &middot; " + esc(r.treatment.price) + " (example price). " + esc(r.treatment.oil) + ".</p>"
+    + '<p style="margin-top:18px"><a class="btn btn-primary btn-block" href="' + base() + "book/?t=" + esc(r.treatment.id) + '">Book ' + esc(r.treatment.name) + "</a></p>"
+    + '<p style="margin-top:10px"><button class="btn btn-ghost btn-block" type="button" id="quizAgain">Start again</button></p>';
+  document.getElementById("quizSteps").style.display = "none";
+  document.getElementById("quizDots").style.display = "none";
+  res.className = "result on";
+  var again = document.getElementById("quizAgain");
+  if (again) again.addEventListener("click", resetQuiz);
+}
