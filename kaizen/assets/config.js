@@ -3,6 +3,7 @@
 var CONFIG = {
   centre: {
     initials: "KA",
+    slug: "kaizen",
     name: "Kaizen Academy",
     tagline: "PUC day scholars, taught in small batches",
     address: "FAZ Avenue, 6th Cross, Rashad Nagar, Govindapura Main Road",
