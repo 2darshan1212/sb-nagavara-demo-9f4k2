@@ -317,15 +317,77 @@ function isMuted() {
   try { return localStorage.getItem("sb_mute") === "1"; } catch (e) { return false; }
 }
 
-function speak(text) {
-  if (isMuted() || !window.speechSynthesis) return;
+/* Pick a real installed voice. On Android, asking for a language with no
+   installed voice gives silence, so fall back rather than fail. */
+function pickVoice(lang) {
+  var synth = window.speechSynthesis;
+  var voices = [];
+  try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+  if (!voices.length) return null;
+  var want = String(lang || "en-IN").toLowerCase();
+  var base = want.split("-")[0];
+  var i, v, l;
+  for (i = 0; i < voices.length; i++) { v = voices[i]; l = (v.lang || "").toLowerCase(); if (l === want) return v; }
+  for (i = 0; i < voices.length; i++) { v = voices[i]; l = (v.lang || "").toLowerCase(); if (l.indexOf(base) === 0) return v; }
+  for (i = 0; i < voices.length; i++) { v = voices[i]; l = (v.lang || "").toLowerCase(); if (l.indexOf("en") === 0) return v; }
+  return voices[0];
+}
+
+/* Warm the speech engine up inside a real tap. Android will not speak a
+   reply that is produced after an await unless the engine was started here. */
+function primeSpeech() {
+  if (!window.speechSynthesis) return;
   try {
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = currentSpeechLang();
-    u.rate = 0.98;
-    window.speechSynthesis.speak(u);
+    window.speechSynthesis.getVoices();
+    if (!primeSpeech.done) {
+      primeSpeech.done = true;
+      var warm = new SpeechSynthesisUtterance(" ");
+      warm.volume = 0;
+      warm.lang = currentSpeechLang();
+      var wv = pickVoice(warm.lang);
+      if (wv) warm.voice = wv;
+      window.speechSynthesis.speak(warm);
+    }
   } catch (e) {}
+}
+
+function speakNote(msg) {
+  var note = document.getElementById("chatNote");
+  if (!note) return;
+  note.textContent = msg;
+  note.className = "chat-note warn";
+}
+
+function speak(text) {
+  if (!text) return;
+  if (isMuted()) return;
+  if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") {
+    speakNote("This browser cannot speak out loud. The answer is above as text.");
+    return;
+  }
+  var synth = window.speechSynthesis;
+  try {
+    var lang = currentSpeechLang();
+    var u = new window.SpeechSynthesisUtterance(String(text));
+    var voice = pickVoice(lang);
+    if (voice) { u.voice = voice; u.lang = voice.lang || lang; } else { u.lang = lang; }
+    u.rate = 0.95;
+    u.pitch = 1;
+    u.volume = 1;
+    u.onerror = function (ev) {
+      var err = ev && ev.error ? ev.error : "";
+      if (err && err !== "interrupted" && err !== "canceled") {
+        speakNote("The phone blocked the spoken reply (" + err + "). The answer is above as text.");
+      }
+    };
+    /* cancel() immediately before speak() is swallowed on Chrome for Android. */
+    if (synth.speaking || synth.pending) synth.cancel();
+    window.setTimeout(function () {
+      try { synth.resume(); synth.speak(u); } catch (e) { speakNote("The phone could not speak the reply. The answer is above as text."); }
+    }, 80);
+  } catch (e) {
+    speakNote("The phone could not speak the reply. The answer is above as text.");
+  }
 }
 
 function buildChat() {
@@ -360,6 +422,7 @@ function buildChat() {
   if (isMuted()) mute.textContent = "\ud83d\udd08";
 
   fab.addEventListener("click", function () {
+    primeSpeech();
     panel.classList.add("open");
     fab.style.display = "none";
     note.textContent = getKey() ? "" : "The assistant needs a Groq key. Add it on the Settings page.";
@@ -390,10 +453,54 @@ function buildChat() {
 
   document.getElementById("chatForm").addEventListener("submit", function (e) {
     e.preventDefault();
+    primeSpeech();
     askAssistant(input.value.trim());
   });
 
   setupVoice(mic, input, note);
+}
+
+/* Answers from the centre's own config when no key is set, so the
+   assistant still answers and speaks in front of a customer. */
+function localAnswer(q) {
+  var t = String(q || "").toLowerCase();
+  var c = CONFIG.centre;
+  function has() {
+    for (var i = 0; i < arguments.length; i++) if (t.indexOf(arguments[i]) > -1) return true;
+    return false;
+  }
+  var i, out;
+  if (has("fee", "fees", "cost", "price", "charge", "शुल्क", "फीस", "ಶುಲ್ಕ", "ಫೀಸ್", "ಫೀಸು")) {
+    out = "Fees: ";
+    for (i = 0; i < CONFIG.courses.length; i++) out += CONFIG.courses[i].name + " " + CONFIG.courses[i].fee + ". ";
+    return out + "These are example figures, and the office confirms the exact fee for your batch.";
+  }
+  if (has("timing", "time", "batch", "when", "morning", "evening", "समय", "ಟೈಮ್", "ಸಮಯ")) {
+    out = "Batch timings: ";
+    for (i = 0; i < CONFIG.courses.length && i < 3; i++) out += CONFIG.courses[i].name + " " + CONFIG.courses[i].timing.replace("Mon to Sat, ", "") + ". ";
+    return out + "Batches run Monday to Saturday.";
+  }
+  if (has("syllabus", "chapter", "topic", "subject", "पाठ्यक्रम", "ಪಠ್ಯ")) {
+    out = "The " + CONFIG.courses[0].name + " batch covers ";
+    var subs = CONFIG.courses[0].subjects || [];
+    for (i = 0; i < subs.length; i++) out += subs[i].name + " (" + (subs[i].topics || []).slice(0, 3).join(", ") + ") ";
+    return out + "Each course page lists the full chapter list.";
+  }
+  if (has("where", "address", "location", "reach", "direction", "कहाँ", "एड्रेस", "ಎಲ್ಲಿ", "ವಿಳಾಸ")) {
+    return c.name + " is at " + c.address + ", " + c.area + ".";
+  }
+  if (has("phone", "call", "number", "contact", "whatsapp", "फोन", "नंबर", "ಫೋನ್", "ನಂಬರ್")) {
+    return "Call or message " + c.phone + ".";
+  }
+  if (has("demo", "book", "trial", "visit", "free", "डेमो", "ಡೆಮೊ")) {
+    return "One demo class is free. Book it on the booking page and the office confirms the day and time on WhatsApp, or call " + c.phone + ".";
+  }
+  if (has("result", "score", "marks", "percent", "परिणाम", "ಫಲಿತಾಂಶ")) {
+    out = "Results: ";
+    for (i = 0; i < CONFIG.courses.length && i < 3; i++) out += CONFIG.courses[i].name + " " + CONFIG.courses[i].result + ". ";
+    return out + "These are example figures.";
+  }
+  return "I can answer about fees, batch timings, the syllabus, the address, the phone number and the free demo class. For anything else, call " + c.phone + ".";
 }
 
 function askAssistant(text) {
@@ -401,8 +508,13 @@ function askAssistant(text) {
   var input = document.getElementById("chatInput");
   var note = document.getElementById("chatNote");
   if (!getKey()) {
-    note.textContent = "The assistant needs a Groq key. Add it on the Settings page.";
-    note.className = "chat-note warn";
+    var local = localAnswer(text);
+    input.value = "";
+    pushBubble(text, "in");
+    pushBubble(local, "out");
+    note.textContent = "Answered from the centre's own details. Add the Groq key on Settings for free-form answers.";
+    note.className = "chat-note";
+    speak(local);
     return;
   }
   input.value = "";
