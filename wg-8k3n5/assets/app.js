@@ -1347,7 +1347,7 @@ function load3D(cb) {
   s.type = "module";
   s.src = base() + "assets/three-scene.js";
   s.onload = function () { cb(); };
-  s.onerror = function () { wg3d.failed = true; };
+  s.onerror = function () { wg3d.failed = true; document.body.classList.remove("pre3d"); };
   document.head.appendChild(s);
 }
 function drop3D() {
@@ -1355,6 +1355,9 @@ function drop3D() {
   if (wg3d.dish) { try { wg3d.dish.dispose(); } catch (e) {} wg3d.dish = null; }
   wg3d.failed = true;
   document.body.classList.remove("has3d");
+  document.body.classList.remove("pre3d");
+  var host = document.getElementById("plate3d");
+  if (host) host.innerHTML = "";
 }
 function syncThali3D() {
   if (!wg3d.thali) return;
@@ -1369,9 +1372,9 @@ function mountThali3D() {
   var host = document.getElementById("plate3d");
   if (!host || wg3d.thali || wg3d.failed) return;
   load3D(function () {
-    if (!window.WG3D || !window.WG3D.supported) { wg3d.failed = true; return; }
+    if (!window.WG3D || !window.WG3D.supported) { wg3d.failed = true; document.body.classList.remove("pre3d"); return; }
     var inst = window.WG3D.thali(host, { onSlow: function () { drop3D(); } });
-    if (!inst) { wg3d.failed = true; return; }
+    if (!inst) { wg3d.failed = true; document.body.classList.remove("pre3d"); return; }
     wg3d.thali = inst;
     document.body.classList.add("has3d");
     syncThali3D();
@@ -1381,8 +1384,11 @@ function watchPlate() {
   var host = document.getElementById("plate3d");
   if (!host || wg3d.watched) return;
   wg3d.watched = true;
-  /* This page exists for the plate, so it loads the module straight away.
-     Every other page never fetches it: they have no #plate3d. */
+  /* Hide the flat plate the moment we commit to the 3D, so the two never show
+     together and the box does not change height. If anything fails, drop3D()
+     or the branches in mountThali3D() take this class off again and the flat
+     plate comes back. */
+  document.body.classList.add("pre3d");
   mountThali3D();
 }
 var ART3D = { bowl: "curry", pot: "pot", skewer: "kebab", kebab: "kebab", bread: "bread", sweet: "sweet", glass: "glass", cup: "glass", pasta: "curry", pizza: "curry", plate: "curry" };
