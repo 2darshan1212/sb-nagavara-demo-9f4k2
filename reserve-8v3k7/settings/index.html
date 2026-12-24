@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Settings | 11:11 Reserve demo</title>
+<meta name="theme-color" content="#fff9f0">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="11:11 Reserve">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="../assets/icon-192.png" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#3a2318"/><circle cx="22" cy="22" r="12.5" fill="none" stroke="#fff9f0" stroke-width="1.4"/><path d="M22 22l-6.2-8.4" stroke="#fff9f0" stroke-width="1.8" stroke-linecap="round"/><path d="M22 22l4.4-9.4" stroke="#f9e0df" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="22" r="1.5" fill="#f9e0df"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">11:11 Reserve</span>
+        <span class="brand-sub">HRBR Layout, Kalyan Nagar</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="../cake/">Cakes</a>
+      <a href="../table/">Table</a>
+      <a href="../today/">Fresh today</a>
+      <a href="../desk/">Front desk</a>
+      <a href="./">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-soft btn-sm" href="tel:+918660127415">Call</a>
+      <a class="btn btn-primary btn-sm" href="../cake/">Order a cake</a>
+    </div>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap narrow">
+    <p class="eyebrow">Optional</p>
+    <h1 style="margin-bottom:12px">Settings</h1>
+    <p class="lede" style="margin-bottom:22px">The assistant already works with no key: it answers from the cafe's menu, timings and address. A key only lets it answer a question the scripted answers do not cover, in its own words.</p>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">K</span><h3>Free-form answers (optional)</h3></div>
+      <p class="small" id="keyState">No key saved. The assistant still answers from the cafe's own details.</p>
+      <div class="field" style="margin-top:12px">
+        <label class="label" for="groqKey">Groq API key</label>
+        <input class="input" id="groqKey" type="password" placeholder="gsk_..." autocomplete="off">
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="saveKey" type="button">Save on this phone</button>
+        <button class="btn btn-ghost" id="clearKey" type="button">Remove</button>
+      </div>
+      <p class="formmsg" id="keyMsg"></p>
+      <p class="step-note">The key is kept in this browser on this phone only. It is never written into the page or the code, so nobody who opens the link can read it. If it is ever pasted somewhere public, replace it.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">&#8635;</span><h3>Clear this phone</h3></div>
+      <p class="small">Removes the orders, bookings and fresh-today changes saved in this browser. The sample rows on the front desk stay.</p>
+      <button class="btn btn-ghost" id="clearAll" type="button" style="margin-top:10px">Clear saved data</button>
+    </div>
+
+    <p class="tiny">This is a demo page. Nothing here is sent anywhere except the WhatsApp message you choose to send, which opens in your own WhatsApp.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>11:11 Reserve</h4>
+        <p>10M-231, 10th Main, 100 Feet Road,<br>HRBR Layout 1st Block, Kalyan Nagar,<br>Bengaluru 560043</p>
+      </div>
+      <div>
+        <h4>Reach the cafe</h4>
+        <p><a href="tel:+918660127415">86601 27415</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="../">Home</a></p>
+        <p><a href="../desk/">Front desk</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>A demo built for 11:11 Reserve.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
+
