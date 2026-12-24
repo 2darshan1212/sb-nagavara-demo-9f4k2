@@ -1,6 +1,7 @@
-/* The colour studio: a stylised hand built from primitives, so a nail shade
-   can be seen on nails that can be turned and lengthened. Three.js is
-   vendored next to this file and loaded only on this page.
+/* The colour studio: a salon display built from primitives, a polish bottle
+   and a fan of nail tips, so a shade can be seen on glass and on tips that
+   can be turned and lengthened. Three.js is vendored next to this file and
+   loaded only on this page.
    If WebGL is missing, or the first second of frames is slow, the page keeps
    the shade card and drops the canvas quietly. */
 
@@ -32,9 +33,9 @@ const LENGTHS = [
 let state = { shade: SHADES[0], length: LENGTHS[1] };
 
 /* ---------- the scene ---------- */
-let renderer, scene, camera, hand, nailMat, nails = [];
-let dragging = false, lastX = 0, lastY = 0, idleT = 0, targetY = -0.18;
-function clampY(v) { return Math.max(-0.72, Math.min(0.42, v)); }
+let renderer, scene, camera, display, mats = {}, tips = [];
+let dragging = false, lastX = 0, lastY = 0, idleT = 0, targetY = -0.34;
+function clampY(v) { return Math.max(-1.4, Math.min(1.4, v)); }
 let reduced = false;
 let visible = true, frames = 0, totalMs = 0, measured = 0, checkedSpeed = false;
 
@@ -69,141 +70,100 @@ function makeEnvironment(renderer) {
   return env;
 }
 
-/* An almond nail: an oval that narrows to a soft point at the free edge,
-   flattened at the back so it sits on the finger. Unit radius, base at y = -1,
-   tip at y = +1, so a length change grows the free edge and nothing else. */
-function nailGeometry() {
+/* An almond nail tip: an oval that narrows to a soft point at the free edge,
+   flattened at the back. Unit radius, base at y = -1, tip at y = +1, so a
+   length change grows the free edge and nothing else. */
+function tipGeometry() {
   const g = new THREE.SphereGeometry(1, 30, 24);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const x = p.getX(i), y0 = p.getY(i), z = p.getZ(i);
+    const y = y0 < -0.52 ? -0.52 + (y0 + 0.52) * 0.14 : y0;
     const t = Math.max(0, y);
-    const k = 1 - 0.46 * Math.pow(t, 1.8);
+    const k = 1 - 0.44 * Math.pow(t, 1.9);
     p.setX(i, x * k);
-    p.setZ(i, z < 0 ? z * 0.42 : z);
+    p.setY(i, y);
+    p.setZ(i, z < 0 ? z * 0.30 : z);
   }
   g.computeVertexNormals();
   return g;
 }
 
-const NAIL_GEO = { geo: null };
+const TIP_GEO = { geo: null };
 
-function capsule(r, len, mat, radial) {
-  const g = new THREE.CapsuleGeometry(r, Math.max(0.001, len), 6, radial || 20);
-  const m = new THREE.Mesh(g, mat);
-  m.castShadow = true;
-  m.receiveShadow = true;
-  return m;
+/* A bottle profile, used for the glass and again, slightly smaller, for the
+   liquid inside it. */
+function bottleProfile(scale) {
+  return [
+    [0.001, 0.000], [0.330, 0.006], [0.398, 0.045], [0.404, 0.300],
+    [0.398, 0.520], [0.360, 0.585], [0.280, 0.625], [0.180, 0.648],
+    [0.128, 0.660]
+  ].map(function (q) { return new THREE.Vector2(q[0] * scale, q[1]); });
 }
 
-function addFinger(group, skin, x, y0, len, r0, spread, curl) {
-  const dir = new THREE.Vector3(spread, 1, 0).normalize();
-  const pos = new THREE.Vector3(x, y0, 0);
-  const axisX = new THREE.Vector3(1, 0, 0);
-  const axisZ = new THREE.Vector3(0, 0, 1);
-  const parts = [0.42, 0.33, 0.25];
-  let r = r0;
-
-  /* Three overlapping tapered segments: a finger, not a string of beads. */
-  for (let i = 0; i < 3; i++) {
-    const l = len * parts[i];
-    const seg = capsule(r, l * 1.08, skin, 22);
-    seg.position.copy(pos.clone().addScaledVector(dir, l / 2));
-    seg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone());
-    group.add(seg);
-    pos.addScaledVector(dir, l);
-    dir.applyAxisAngle(axisZ, spread * 0.22).normalize();
-    dir.applyAxisAngle(axisX, curl).normalize();
-    r = r * 0.90;
-  }
-
-  const nail = new THREE.Mesh(NAIL_GEO.geo, nailMat);
-  nail.position.set(pos.x, pos.y + r * 0.16, pos.z + r * 0.88);
-  nail.rotation.set(-0.10, 0, -spread * 0.5);
-  nail.scale.set(r * 0.86, 0.082, r * 0.22);
-  nail.userData.baseScaleY = nail.scale.y;
-  nail.userData.baseY = nail.position.y;
-  group.add(nail);
-  nails.push(nail);
-}
-
-function buildHand(skin) {
+function buildArrangement(mats) {
   const group = new THREE.Group();
 
-  /* Forearm: a tapered lathe, closed at the bottom, opening into the wrist. */
-  const profile = [
-    [0.001, -1.42], [0.118, -1.40], [0.148, -1.22], [0.160, -0.98],
-    [0.156, -0.74], [0.150, -0.50], [0.158, -0.30]
+  /* Plinth: a dark glossy slab the arrangement stands on. */
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 1.02, 0.14, 64), mats.plinth);
+  plinth.position.y = -0.07;
+  plinth.receiveShadow = true;
+  group.add(plinth);
+
+  const bottle = new THREE.Group();
+  bottle.position.set(-0.06, 0, -0.06);
+  bottle.scale.set(0.94, 1.10, 0.84);
+
+  const liquid = new THREE.Mesh(new THREE.LatheGeometry(bottleProfile(0.90), 56), mats.liquid);
+  liquid.position.y = 0.02;
+  liquid.castShadow = true;
+  bottle.add(liquid);
+
+  const glass = new THREE.Mesh(new THREE.LatheGeometry(bottleProfile(1.0), 56), mats.glass);
+  glass.castShadow = false;
+  glass.renderOrder = 2;
+  bottle.add(glass);
+
+  /* Neck and cap. */
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.118, 0.132, 0.10, 40), mats.cap);
+  neck.position.y = 0.700;
+  neck.castShadow = true;
+  bottle.add(neck);
+
+  const capProfile = [
+    [0.001, 0.000], [0.150, 0.004], [0.156, 0.030], [0.156, 0.300],
+    [0.148, 0.360], [0.110, 0.410], [0.001, 0.418]
   ].map(function (q) { return new THREE.Vector2(q[0], q[1]); });
-  const arm = new THREE.Mesh(new THREE.LatheGeometry(profile, 44), skin);
-  arm.scale.z = 0.72;
-  arm.castShadow = true;
-  arm.receiveShadow = true;
-  group.add(arm);
+  const cap = new THREE.Mesh(new THREE.LatheGeometry(capProfile, 48), mats.cap);
+  cap.position.y = 0.742;
+  cap.castShadow = true;
+  bottle.add(cap);
 
-  /* Wrist, palm and heel as soft overlapping volumes: a hand, not a paddle. */
-  const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.42, 30, 22), skin);
-  wrist.position.set(0, -0.33, 0);
-  wrist.scale.set(0.40, 0.50, 0.30);
-  wrist.castShadow = true;
-  wrist.receiveShadow = true;
-  group.add(wrist);
+  group.add(bottle);
 
-  const palm = new THREE.Mesh(new THREE.SphereGeometry(0.42, 36, 26), skin);
-  palm.position.set(0, 0.02, 0);
-  palm.scale.set(0.76, 0.80, 0.34);
-  palm.castShadow = true;
-  palm.receiveShadow = true;
-  group.add(palm);
+  /* Five almond tips standing in a fan in front of the bottle, the way a
+     shade display sits in a salon window. */
+  const xs = [-0.52, -0.26, 0.0, 0.26, 0.52];
+  const hs = [0.108, 0.122, 0.130, 0.122, 0.108];
+  for (let i = 0; i < xs.length; i++) {
+    const holder = new THREE.Mesh(new THREE.CylinderGeometry(0.050, 0.058, 0.022, 28), mats.cap);
+    holder.position.set(xs[i], 0.011, 0.36 + Math.abs(xs[i]) * 0.10);
+    holder.receiveShadow = true;
+    holder.castShadow = true;
+    group.add(holder);
 
-  const knuckles = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 22), skin);
-  knuckles.position.set(0, 0.135, -0.005);
-  knuckles.scale.set(0.70, 0.33, 0.30);
-  knuckles.castShadow = true;
-  knuckles.receiveShadow = true;
-  group.add(knuckles);
-
-  addFinger(group, skin, -0.232, 0.19, 0.62, 0.052, -0.085, 0.05);
-  addFinger(group, skin, -0.080, 0.215, 0.70, 0.055, -0.020, 0.05);
-  addFinger(group, skin, 0.078, 0.205, 0.65, 0.051, 0.030, 0.05);
-  addFinger(group, skin, 0.220, 0.155, 0.48, 0.043, 0.098, 0.06);
-
-  /* Thumb: off the lower side of the palm, angled out and a little forward,
-     with a fuller thenar behind it. */
-  const thumbDir = new THREE.Vector3(-0.74, 0.60, 0.16).normalize();
-  const tp = new THREE.Vector3(-0.255, -0.150, 0.02);
-  const axisZ = new THREE.Vector3(0, 0, 1);
-  const axisX = new THREE.Vector3(1, 0, 0);
-  let tr = 0.062;
-  const tSegs = [0.235, 0.195];
-  for (let i = 0; i < 2; i++) {
-    const l = tSegs[i];
-    const seg = capsule(tr, l * 1.10, skin, 22);
-    seg.position.copy(tp.clone().addScaledVector(thumbDir, l / 2));
-    seg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), thumbDir.clone());
-    group.add(seg);
-    tp.addScaledVector(thumbDir, l);
-    thumbDir.applyAxisAngle(axisZ, -0.08).normalize();
-    thumbDir.applyAxisAngle(axisX, 0.08).normalize();
-    tr = tr * 0.90;
+    const tip = new THREE.Mesh(TIP_GEO.geo, mats.tip);
+    const hy = hs[i];
+    tip.scale.set(0.064, hy, 0.015);
+    tip.position.set(xs[i], 0.022 + hy, 0.36 + Math.abs(xs[i]) * 0.10);
+    tip.rotation.y = -xs[i] * 0.45;
+    tip.rotation.z = -xs[i] * 0.10;
+    tip.castShadow = true;
+    tip.userData.baseScaleY = hy;
+    tip.userData.baseY = tip.position.y;
+    group.add(tip);
+    tips.push(tip);
   }
-
-  const thenar = new THREE.Mesh(new THREE.SphereGeometry(0.19, 26, 18), skin);
-  thenar.position.set(-0.170, -0.190, 0.02);
-  thenar.scale.set(1.05, 1.50, 0.58);
-  thenar.rotation.z = -0.62;
-  thenar.castShadow = true;
-  thenar.receiveShadow = true;
-  group.add(thenar);
-
-  const thumbNail = new THREE.Mesh(NAIL_GEO.geo, nailMat);
-  thumbNail.position.set(tp.x - tr * 0.10, tp.y + tr * 0.05, tp.z + tr * 0.92);
-  thumbNail.rotation.set(-0.10, -0.40, -0.50);
-  thumbNail.scale.set(tr * 0.95, 0.075, tr * 0.22);
-  thumbNail.userData.baseScaleY = thumbNail.scale.y;
-  thumbNail.userData.baseY = thumbNail.position.y;
-  group.add(thumbNail);
-  nails.push(thumbNail);
 
   return group;
 }
@@ -229,64 +189,94 @@ function init() {
   scene = new THREE.Scene();
   scene.environment = makeEnvironment(renderer);
 
-  camera = new THREE.PerspectiveCamera(27, stage.clientWidth / stage.clientHeight, 0.1, 40);
-  camera.position.set(0, 0.05, 5.6);
-  camera.lookAt(0, -0.12, 0);
+  camera = new THREE.PerspectiveCamera(30, stage.clientWidth / stage.clientHeight, 0.1, 40);
+  camera.position.set(0, 0.98, 4.55);
+  camera.lookAt(0, 0.42, 0);
 
-  scene.add(new THREE.HemisphereLight(0xfff2e2, 0x2a1c14, 0.65));
+  scene.add(new THREE.HemisphereLight(0xffeedd, 0x140d09, 0.42));
 
-  const key = new THREE.SpotLight(0xffe8cc, 44, 16, 0.85, 0.65, 1.4);
-  key.position.set(2.2, 2.6, 3.4);
+  const key = new THREE.SpotLight(0xfff0dc, 42, 18, 0.80, 0.55, 1.5);
+  key.position.set(2.4, 3.2, 3.2);
   key.castShadow = true;
   key.shadow.mapSize.set(768, 768);
   key.shadow.bias = -0.0012;
   key.shadow.radius = 5;
   scene.add(key);
 
-  const fill = new THREE.DirectionalLight(0xffd9c0, 0.5);
-  fill.position.set(-2.6, 0.4, 2.0);
+  const fill = new THREE.DirectionalLight(0xffd9c0, 0.34);
+  fill.position.set(-2.6, 0.6, 2.2);
   scene.add(fill);
 
-  const rim = new THREE.DirectionalLight(0xffc78f, 1.2);
-  rim.position.set(-1.6, 1.8, -2.4);
+  const rim = new THREE.DirectionalLight(0xffc78f, 1.5);
+  rim.position.set(-1.8, 1.6, -2.6);
   scene.add(rim);
 
-  /* A backdrop that takes the shadow, so the hand sits in a lit room. */
-  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.ShadowMaterial({ opacity: 0.26 }));
+  /* A backdrop that takes the shadow, so the display sits in a lit room. */
+  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.ShadowMaterial({ opacity: 0.30 }));
   backdrop.position.z = -1.1;
   backdrop.receiveShadow = true;
   scene.add(backdrop);
 
-  /* Pale, soft skin: no veins, no texture, no attempt at realism. */
-  const skin = new THREE.MeshPhysicalMaterial({
-    color: 0xecd3c4,
-    roughness: 0.62,
-    metalness: 0,
-    clearcoat: 0.18,
-    clearcoatRoughness: 0.55,
-    sheen: 0.25,
-    sheenColor: new THREE.Color(0xffd9cf),
-    sheenRoughness: 0.8
-  });
-
-  nailMat = new THREE.MeshPhysicalMaterial({
+  /* The shade shows three ways: liquid in the bottle, the tips, and a tint in
+     the glass. All three move together when a shade is picked. */
+  mats.tip = new THREE.MeshPhysicalMaterial({
     color: state.shade.hex,
-    roughness: 0.16,
+    roughness: 0.14,
     metalness: 0.02,
-    clearcoat: 0.9,
-    clearcoatRoughness: 0.07,
-    envMapIntensity: 0.85
+    clearcoat: 1,
+    clearcoatRoughness: 0.05,
+    envMapIntensity: 0.95
   });
 
-  NAIL_GEO.geo = nailGeometry();
+  mats.liquid = new THREE.MeshPhysicalMaterial({
+    color: state.shade.hex,
+    roughness: 0.20,
+    metalness: 0.0,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.10,
+    envMapIntensity: 0.85,
+    emissive: new THREE.Color(state.shade.hex).multiplyScalar(0.04)
+  });
 
-  hand = new THREE.Group();
-  hand.add(buildHand(skin));
-  hand.rotation.set(0.02, -0.18, -0.02);
-  scene.add(hand);
+  mats.glass = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    roughness: 0.04,
+    metalness: 0,
+    transparent: true,
+    opacity: 0.10,
+    clearcoat: 1,
+    clearcoatRoughness: 0.02,
+    envMapIntensity: 2.4,
+    depthWrite: false
+  });
+
+  mats.cap = new THREE.MeshPhysicalMaterial({
+    color: 0x0b0808,
+    roughness: 0.22,
+    metalness: 0.10,
+    clearcoat: 1,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 0.9
+  });
+
+  mats.plinth = new THREE.MeshPhysicalMaterial({
+    color: 0x050403,
+    roughness: 0.38,
+    metalness: 0.18,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.16,
+    envMapIntensity: 0.8
+  });
+
+  TIP_GEO.geo = tipGeometry();
+
+  display = new THREE.Group();
+  display.add(buildArrangement(mats));
+  display.rotation.set(0.03, -0.34, 0);
+  scene.add(display);
 
   stage.classList.add("ready");
-  if (note) note.textContent = "Drag to turn the hand.";
+  if (note) note.textContent = "Drag to turn the display.";
 
   const el = renderer.domElement;
   el.addEventListener("pointerdown", function (e) {
@@ -302,9 +292,9 @@ function init() {
     const dy = e.clientY - lastY;
     lastX = e.clientX;
     lastY = e.clientY;
-    targetY = clampY(targetY + dx * 0.01);
-    hand.rotation.y = targetY;
-    hand.rotation.x = Math.max(-0.45, Math.min(0.45, hand.rotation.x + dy * 0.005));
+    targetY = clampY(targetY + dx * 0.008);
+    display.rotation.y = targetY;
+    display.rotation.x = Math.max(-0.16, Math.min(0.20, display.rotation.x + dy * 0.003));
     draw();
   });
   function endDrag(e) {
@@ -356,7 +346,7 @@ function loop() {
   if (!visible) return;
   if (!dragging) {
     idleT += dt;
-    hand.rotation.y = targetY + (reduced ? 0 : Math.sin(idleT * 0.0004) * 0.09);
+    display.rotation.y = targetY + (reduced ? 0 : Math.sin(idleT * 0.00030) * 0.22);
   }
   renderer.render(scene, camera);
 
@@ -378,9 +368,14 @@ function showFallback() {
 
 export function applyShade(shade, silent) {
   state.shade = shade;
-  if (nailMat) {
-    nailMat.color.setHex(shade.hex);
-    nailMat.needsUpdate = true;
+  if (mats.tip && mats.liquid && mats.glass) {
+    mats.tip.color.setHex(shade.hex);
+    mats.liquid.color.setHex(shade.hex);
+    mats.liquid.emissive.setHex(shade.hex).multiplyScalar(0.04);
+    mats.glass.color.setHex(shade.hex).lerp(new THREE.Color(0xffffff), 0.80);
+    mats.tip.needsUpdate = true;
+    mats.liquid.needsUpdate = true;
+    mats.glass.needsUpdate = true;
   }
   const label = document.getElementById("stageShade");
   if (label) label.textContent = shade.name;
@@ -391,11 +386,11 @@ export function applyShade(shade, silent) {
 
 export function applyLength(len, silent) {
   state.length = len;
-  for (let i = 0; i < nails.length; i++) {
-    const n = nails[i];
+  for (let i = 0; i < tips.length; i++) {
+    const n = tips[i];
     const base = n.userData.baseScaleY;
     n.scale.y = base * len.scale;
-    /* The free edge grows upward; the cuticle stays where it is. */
+    /* The free edge grows upward; the base stays on its holder. */
     n.position.y = n.userData.baseY + (n.scale.y - base) * 0.5;
   }
   const label = document.getElementById("stageLength");
