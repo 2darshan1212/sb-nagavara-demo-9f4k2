@@ -226,3 +226,15 @@ input.bad,select.bad{border-color:#b3261e;background:#fdf1ee}
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* compact header on phones */
+@media (max-width:520px){
+  .header-in{padding:10px 14px;gap:8px}
+  .mark{width:36px;height:36px;font-size:13px}
+  .brand-name{font-size:14px;white-space:nowrap;line-height:1.2}
+  .brand-sub{display:none}
+  .header-cta{gap:6px}
+  .header-cta .btn{padding:11px 15px;font-size:13px;white-space:nowrap}
+  .menu-btn{padding:9px 11px;font-size:12px}
+  .hero h1{font-size:28px}
+}
