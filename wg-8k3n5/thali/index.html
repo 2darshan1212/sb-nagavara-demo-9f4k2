@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Build your thali | White Garden, HRBR Layout</title>
+<meta name="theme-color" content="#2b3320">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="White Garden">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#2b3320"/><circle cx="22" cy="22" r="12.5" fill="none" stroke="#faf6ec" stroke-width="1.7"/><path d="M27.5 15.5c-6 0-10 4-10 9 0 1.8.7 3.2 1.9 4.2.6-5 3.8-8.4 8.1-9.6" fill="none" stroke="#d97a52" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+      <span>
+        <span class="brand-name">White Garden</span>
+        <span class="brand-sub">Vegetarian Artisan Kitchen</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="../menu/">Menu</a>
+      <a href="./">Thali</a>
+      <a href="../book/">Table</a>
+      <a href="../bulk/">Bulk</a>
+      <a href="../kitchen/">Kitchen</a>
+      <a href="../desk/">Desk</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary btn-sm" href="../menu/#cart">Cart</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Build your thali</p>
+    <h1 style="margin-bottom:10px">Five things, one plate</h1>
+    <p class="muted" style="font-size:18px;margin-bottom:8px">A dal, a sabzi, a bread, a rice and a sweet. Pick one from each and the plate fills in front of you. The price adds up as you go.</p>
+    <p class="tiny">Example dishes and example prices. The restaurant confirms the real price when it accepts the order.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <div class="thali-grid">
+      <div>
+        <div id="thaliRows"></div>
+        <p class="formmsg" id="thaliMsg" role="status"></p>
+        <p style="margin-top:16px"><button class="btn btn-primary btn-block" type="button" id="thaliAdd">Add this thali to the order</button></p>
+        <p class="tiny" style="margin-top:10px">Added thalis sit in the same cart as everything else, and go to the kitchen with the diet and spice you set on the menu page.</p>
+      </div>
+      <div>
+        <div class="plate-wrap">
+          <svg id="plate" viewBox="0 0 240 240" role="img" aria-label="A thali plate that fills as you choose">
+            <circle class="rim" cx="120" cy="120" r="112"/>
+            <circle cx="120" cy="120" r="96" fill="none" stroke="#ded4bd" stroke-width="1.5"/>
+            <circle class="slot" data-slot="dal" cx="88" cy="84" r="34"/>
+            <text class="slot-label" x="88" y="88">Dal</text>
+            <circle class="slot" data-slot="sabzi" cx="152" cy="84" r="34"/>
+            <text class="slot-label" x="152" y="88">Sabzi</text>
+            <ellipse class="slot" data-slot="bread" cx="120" cy="134" rx="36" ry="24"/>
+            <text class="slot-label" x="120" y="138">Bread</text>
+            <circle class="slot" data-slot="rice" cx="88" cy="180" r="30"/>
+            <text class="slot-label" x="88" y="184">Rice</text>
+            <circle class="slot sweet" data-slot="sweet" cx="152" cy="180" r="30"/>
+            <text class="slot-label" x="152" y="184">Sweet</text>
+          </svg>
+          <p class="plate-cap" id="thaliFull">0 of 5 chosen</p>
+          <p class="plate-cap" style="font-family:var(--head);font-weight:800;font-size:24px;color:var(--olive);letter-spacing:-.02em" id="thaliPrice">&#8377;0</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>White Garden</h4>
+        <p>425, 2nd Block, 7th Main,<br>80 Feet Road, HRBR Layout 2nd Block,<br>Kalyan Nagar, Bengaluru 560043</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Lunch 12 noon to 4 pm</p>
+        <p>Dinner 7 pm to 11 pm</p>
+        <p><a href="tel:+919686827272">96868 27272</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="../menu/">Menu and cart</a></p>
+        <p><a href="../book/">Table and pre-order</a></p>
+        <p><a href="../bulk/">Bulk orders</a></p>
+        <p><a href="../kitchen/">Kitchen screen</a></p>
+        <p><a href="../desk/">Front desk</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Example menu and example prices. The restaurant confirms the real total when it accepts the order.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartBar"></div>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
