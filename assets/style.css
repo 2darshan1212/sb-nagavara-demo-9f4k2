@@ -220,3 +220,20 @@ input.bad,select.bad{border-color:#b3261e;background:#fdf4f3}
 .enq:last-child{border-bottom:0}
 .enq strong{font-size:15px}
 .list-empty{color:var(--ink-3);font-size:14px;margin:0}
+
+/* small-screen header tuning */
+@media (max-width:520px){
+  .header-in{padding:10px 0;gap:10px}
+  .brand{gap:8px;min-width:0}
+  .mark{width:34px;height:34px;border-radius:9px;font-size:14px}
+  .brand-name{font-size:13.5px;line-height:1.2}
+  .brand-sub{font-size:9.5px;letter-spacing:.03em}
+  .header-cta .btn{padding:10px 12px;font-size:13.5px;white-space:nowrap}
+  .menu-btn{padding:8px 9px;font-size:13px}
+  .hero h1{font-size:28px}
+  h2{font-size:23px}
+  .section{padding:40px 0}
+  .page-head h1{font-size:29px}
+  .band-in{gap:16px}
+  .chat-fab{right:14px;bottom:14px;padding:12px 16px;font-size:14px}
+}
