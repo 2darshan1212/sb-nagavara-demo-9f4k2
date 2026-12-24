@@ -836,16 +836,16 @@ function wireGifts() {
     var to = document.getElementById("giftTo").value.trim();
     var note = document.getElementById("giftNote").value.trim();
     if (!picked) { msg.textContent = "Pick an amount first."; msg.className = "formmsg"; return; }
-    var code = "JV-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + new Date().getDate();
+    var code = "ZS-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + new Date().getDate();
     var card = document.getElementById("voucher");
     card.innerHTML = '<div class="voucher-card">'
       + "<h3>Gift voucher</h3>"
-      + '<p class="small" style="color:#cfdccf;margin:0">' + esc(CONFIG.spa.name) + ", " + esc(CONFIG.spa.branch) + "</p>"
+      + '<p class="small" style="color:#3f5559;margin:0">' + esc(CONFIG.spa.name) + ", " + esc(CONFIG.spa.branch) + "</p>"
       + '<p class="amt">' + esc(picked) + "</p>"
-      + (to ? '<p class="small" style="color:#cfdccf;margin:0">For ' + esc(to) + "</p>" : "")
+      + (to ? '<p class="small" style="color:#3f5559;margin:0">For ' + esc(to) + "</p>" : "")
       + (note ? '<p class="msg">&ldquo;' + esc(note) + "&rdquo;</p>" : "")
       + '<p class="code">' + esc(code) + "</p>"
-      + '<p class="tiny" style="color:#cfdccf;margin-top:14px">Example voucher. The amount and the code are examples; the spa issues the real one at the desk.</p>'
+      + '<p class="tiny" style="color:#3f5559;margin-top:14px">Example voucher. The amount and the code are examples; the spa issues the real one at the desk.</p>'
       + "</div>"
       + '<p style="margin-top:16px"><a class="btn btn-primary btn-block" id="giftSend" href="#">Send it on WhatsApp</a></p>';
     card.className = "voucher on";
@@ -1293,7 +1293,7 @@ function setupVoice(mic, input, note) {
 }
 
 
-/* ---- aroma: the page takes on the scent, and the booking remembers it ---- */
+/* ---- room light: the page takes its colour, and the booking remembers it ---- */
 var AROMA_STORE = "zia_aroma";
 function getAroma() {
   try { return localStorage.getItem(AROMA_STORE) || ""; } catch (e) { return ""; }
@@ -1330,7 +1330,7 @@ function renderAromas() {
     var note = document.getElementById("aromaNote");
     if (note) {
       var a = aromaById(id);
-      note.textContent = "The page is now " + a.name.toLowerCase() + ". Your booking will carry the same scent, and the suggestion leans towards " + (treatmentById(a.leans) ? treatmentById(a.leans).name.toLowerCase() : "a calm hour") + ".";
+      note.textContent = "The room will be " + a.name.toLowerCase() + ". Your booking carries the same note to the desk, and the suggestion leans towards " + (treatmentById(a.leans) ? treatmentById(a.leans).name.toLowerCase() : "a calm hour") + ".";
     }
   };
 }
@@ -1411,7 +1411,7 @@ function getRef() {
   var code = "";
   try { code = localStorage.getItem(REF_STORE) || ""; } catch (e) {}
   if (!code) {
-    code = "JV" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    code = "ZS" + Math.random().toString(36).slice(2, 6).toUpperCase();
     try { localStorage.setItem(REF_STORE, code); } catch (e) {}
   }
   return code;
