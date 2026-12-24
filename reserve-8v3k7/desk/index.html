@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Front desk | 11:11 Reserve</title>
+<meta name="description" content="Today's cake orders and table bookings for 11:11 Reserve.">
+<meta name="theme-color" content="#fff9f0">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="11:11 Reserve">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="../assets/icon-192.png" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#3a2318"/><circle cx="22" cy="22" r="12.5" fill="none" stroke="#fff9f0" stroke-width="1.4"/><path d="M22 22l-6.2-8.4" stroke="#fff9f0" stroke-width="1.8" stroke-linecap="round"/><path d="M22 22l4.4-9.4" stroke="#f9e0df" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="22" r="1.5" fill="#f9e0df"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">11:11 Reserve</span>
+        <span class="brand-sub">HRBR Layout, Kalyan Nagar</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="../cake/">Cakes</a>
+      <a href="../table/">Table</a>
+      <a href="../today/">Fresh today</a>
+      <a href="./">Front desk</a>
+      <a href="../settings/">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-soft btn-sm" href="tel:+918660127415">Call</a>
+      <a class="btn btn-primary btn-sm" href="../cake/">Order a cake</a>
+    </div>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Behind the counter</p>
+    <h1 style="margin-bottom:12px">Front desk</h1>
+    <p class="lede" style="margin-bottom:8px">The two lists a cafe actually needs in the morning: the cakes to have ready, and the tables to hold. Anything ordered from this phone lands here beside the samples.</p>
+    <div class="stat-row">
+      <div class="stat"><span class="num" id="deskCakeCount">0</span><span class="label">Cake orders</span></div>
+      <div class="stat"><span class="num" id="deskTableCount">0</span><span class="label">Table bookings</span></div>
+      <div class="stat"><span class="num" id="deskPhoneCount">0</span><span class="label">From this phone</span></div>
+    </div>
+
+    <div class="desk-grid" style="margin-top:20px">
+      <div class="desk-card">
+        <h2>Cake orders</h2>
+        <p class="small">Cake, size, the line on top, collection time, and whether an advance or a call was asked for.</p>
+        <ul class="desk-list" id="deskCakes"></ul>
+      </div>
+      <div class="desk-card">
+        <h2>Table bookings</h2>
+        <p class="small">Day, time, party size and the code the guest was given.</p>
+        <ul class="desk-list" id="deskTables"></ul>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center">
+      <button class="btn btn-ghost" id="deskClear" type="button">Clear this phone's orders</button>
+      <a class="btn btn-soft" href="../cake/">Add a cake order</a>
+      <a class="btn btn-soft" href="../table/">Add a table</a>
+    </div>
+    <p class="formmsg" id="deskMsg"></p>
+    <p class="tiny">Rows marked Sample are the demo's. Rows marked This phone came from orders placed on this device, and only this device can see them. A live version would save them on the cafe's account and send them to the cafe's WhatsApp.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>11:11 Reserve</h4>
+        <p>10M-231, 10th Main, 100 Feet Road,<br>HRBR Layout 1st Block, Kalyan Nagar,<br>Bengaluru 560043</p>
+      </div>
+      <div>
+        <h4>Reach the cafe</h4>
+        <p><a href="tel:+918660127415">86601 27415</a></p>
+        <p class="tiny">Listed number, from Google and Zomato.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="../">Home</a></p>
+        <p><a href="../today/">Fresh today</a></p>
+        <p><a href="../settings/">Settings</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>A demo built for 11:11 Reserve. Sample orders and bookings are marked as samples.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
+
