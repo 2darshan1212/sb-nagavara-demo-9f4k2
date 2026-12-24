@@ -193,7 +193,8 @@
     date: "",
     slot: "",
     name: "",
-    phone: ""
+    phone: "",
+    candle: true
   };
 
   function priceOf() {
@@ -265,7 +266,7 @@
     var p500 = $("#p500");
     if (p500) p500.textContent = money(p.cake.price) + " for 500 g";
 
-    window.__cakeState = { cakeId: B.cakeId, sizeId: B.sizeId, egg: B.egg, message: B.message };
+    window.__cakeState = { cakeId: B.cakeId, sizeId: B.sizeId, egg: B.egg, message: B.message, candle: B.candle };
     if (window.Cake3D) window.Cake3D.update(window.__cakeState);
 
     var upi = $("#upiBtn");
@@ -358,6 +359,13 @@
     var nm = $("#custName"), ph = $("#custPhone");
     if (nm) nm.addEventListener("input", function () { B.name = nm.value; });
     if (ph) ph.addEventListener("input", function () { B.phone = ph.value; });
+
+    var candle = $("#candleToggle");
+    if (candle) candle.addEventListener("change", function () {
+      B.candle = candle.checked;
+      window.__cakeState = { cakeId: B.cakeId, sizeId: B.sizeId, egg: B.egg, message: B.message, candle: B.candle };
+      if (window.Cake3D) window.Cake3D.update(window.__cakeState);
+    });
 
     var photo = $("#photoInput"), prev = $("#photoPreview");
     if (photo) photo.addEventListener("change", function () {

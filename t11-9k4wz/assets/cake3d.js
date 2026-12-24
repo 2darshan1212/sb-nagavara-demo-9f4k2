@@ -248,13 +248,18 @@ import * as THREE from "./vendor/three.module.min.js";
 
     /* the candle, on the top tier and clear of the writing */
     disposeGroup(candleGroup);
-    var candle = makeCandle(topY);
-    candle.position.x = topR * 0.55;
-    candle.position.z = topR * 0.5;
-    cakeGroup.add(candle);
-    flameLight.position.set(candle.position.x, topY + 0.62, candle.position.z);
+    if (state.candle !== false) {
+      var candle = makeCandle(topY);
+      candle.position.x = topR * 0.55;
+      candle.position.z = topR * 0.5;
+      cakeGroup.add(candle);
+      flameLight.position.set(candle.position.x, topY + 0.62, candle.position.z);
+      flameLight.visible = true;
+    } else {
+      flameLight.visible = false;
+    }
 
-    built = state.cakeId + "|" + state.sizeId + "|" + state.egg + "|" + (state.message || "");
+    built = state.cakeId + "|" + state.sizeId + "|" + state.egg + "|" + (state.message || "") + "|" + (state.candle === false ? "0" : "1");
   }
 
   function isDark(hex) {
@@ -373,7 +378,7 @@ import * as THREE from "./vendor/three.module.min.js";
   window.Cake3D = {
     update: function (state) {
       if (!state || !state.cakeId) return;
-      var sig = state.cakeId + "|" + state.sizeId + "|" + state.egg + "|" + (state.message || "");
+      var sig = state.cakeId + "|" + state.sizeId + "|" + state.egg + "|" + (state.message || "") + "|" + (state.candle === false ? "0" : "1");
       if (sig === built) return;
       build(state);
       resize();
