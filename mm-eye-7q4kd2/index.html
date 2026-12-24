@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>M M Eye Clinic, RT Nagar | Eye check-up, cataract and LASIK</title>
+<meta name="description" content="Eye clinic in RT Nagar, Bengaluru. Eye check-up, cataract and LASIK. Call or book a visit.">
+<meta name="theme-color" content="#0d4a45">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body data-base="">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="./">
+      <span class="mark">MM</span>
+      <span class="brand-text">
+        <span class="brand-name">M M Eye Clinic</span>
+        <span class="brand-sub">RT Nagar, Bengaluru</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="./">Home</a>
+      <a href="visit/">Visit us</a>
+      <a href="book/">Book a visit</a>
+      <a href="admin/">Clinic desk</a>
+      <a href="settings/">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="book/">Book a visit</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">M M Eye Clinic &middot; RT Nagar</p>
+    <h1>An eye check you can read about without your glasses on.</h1>
+    <p class="lede">A neighbourhood eye clinic in RT Nagar. Dr. Madan Raj checks your eyes, explains what he finds in plain words, and the clinic sends your follow-up reminders on WhatsApp.</p>
+    <div class="hero-actions">
+      <a class="btn btn-call" href="tel:+919945662111">Call the clinic &middot; +91 99456 62111</a>
+      <a class="btn btn-line" href="book/">Book a visit</a>
+    </div>
+    <ul class="facts">
+      <li><span><strong>Doctor.</strong> Dr. Madan Raj, at the clinic on all working days.</span></li>
+      <li><span><strong>Rating.</strong> 4.9 from 267 Google reviews.</span></li>
+      <li><span><strong>Timings.</strong> Mon to Sat, 9:30 am to 1:30 pm and 5:00 pm to 8:00 pm. Sunday closed.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="after-surgery">
+  <div class="wrap" id="followUp"></div>
+</section>
+
+<section class="section band-soft">
+  <div class="wrap" id="recall"></div>
+</section>
+
+<section class="band-teal">
+  <div class="wrap narrow center">
+    <h2>Need to speak to someone today?</h2>
+    <p style="font-size:20px;margin:14px 0 22px">The clinic answers the phone during working hours. One tap calls it.</p>
+    <a class="btn btn-call" href="tel:+919945662111">Call +91 99456 62111</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="margin-bottom:10px">Five questions patients ask</h2>
+    <p class="lede muted" style="font-size:21px;margin-bottom:24px">Short answers, in English, Hindi or Kannada. Tap a language, then a question.</p>
+    <div class="langs" id="qaLangs">
+      <button class="lang on" data-lang="en">English</button>
+      <button class="lang" data-lang="hi">हिंदी</button>
+      <button class="lang" data-lang="kn">ಕನ್ನಡ</button>
+    </div>
+    <div class="tabs" id="qaTabs"></div>
+    <p class="answer" id="qaAnswer"></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="margin-bottom:10px">What to bring</h2>
+    <ul class="facts" id="bringList"></ul>
+    <p style="margin-top:24px"><a class="btn btn-primary btn-block" href="visit/">Directions, timings and what to bring</a></p>
+  </div>
+</section>
+
+<section class="band-teal">
+  <div class="wrap narrow center">
+    <h2>Book a visit in three steps</h2>
+    <p style="font-size:20px;margin:14px 0 22px">What you need, a morning or an evening, then your name and phone. The clinic confirms on WhatsApp.</p>
+    <a class="btn btn-line" style="background:#fff;color:#0d4a45;border-color:#fff" href="book/">Book a visit</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>M M Eye Clinic</h4>
+        <p>1, 5th B Cross, Bhuvaneshwari Nagar,<br>RT Nagar, Bengaluru 560032</p>
+        <p><a href="tel:+919945662111">+91 99456 62111</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="visit/">Visit us</a></p>
+        <p><a href="book/">Book a visit</a></p>
+        <p><a href="admin/">Clinic desk</a></p>
+        <p><a href="settings/">Settings</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Rating, review count and address are as shown on the clinic's Google listing. Clinic timings, the follow-up and recall sequence and the dashboard figures on this site are examples, replaced with the clinic's real schedule.</p>
+      <p>This site does not give medical advice. For anything about your eyes, the doctor needs to see you.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/config.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+<script>
+  /* what to bring, from CONFIG */
+  (function () {
+    var host = document.getElementById("bringList");
+    if (!host) return;
+    var h = "";
+    for (var i = 0; i < CONFIG.whatToBring.length; i++) h += "<li><span>" + CONFIG.whatToBring[i] + "</span></li>";
+    host.innerHTML = h;
+  })();
+</script>
+</body>
+</html>
