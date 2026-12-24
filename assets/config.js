@@ -133,3 +133,36 @@ var CONFIG = {
     ]
   }
 };
+
+/* Batch options and seats, used by the booking flow */
+CONFIG.batches = {
+  sslc: [ { time: "6:00 to 8:00 am", seats: 6 }, { time: "4:00 to 6:00 pm", seats: 4 }, { time: "6:30 to 8:30 pm", seats: 2 } ],
+  puc:  [ { time: "7:00 to 9:00 am", seats: 5 }, { time: "4:00 to 6:00 pm", seats: 3 }, { time: "6:30 to 8:30 pm", seats: 6 } ],
+  neet: [ { time: "4:00 to 7:00 pm", seats: 4 }, { time: "6:00 to 9:00 am", seats: 3 }, { time: "7:00 to 10:00 pm", seats: 6 } ],
+  jee:  [ { time: "4:00 to 7:00 pm", seats: 2 }, { time: "6:00 to 9:00 am", seats: 5 }, { time: "7:00 to 10:00 pm", seats: 4 } ],
+  cet:  [ { time: "5:00 to 7:00 pm", seats: 6 }, { time: "6:00 to 8:00 am", seats: 3 }, { time: "7:00 to 9:00 pm", seats: 5 } ]
+};
+
+/* Sample student for the parent portal. Replace with the centre's real data. */
+CONFIG.student = {
+  label: "Sample student",
+  name: "[Student name]",
+  course: "NEET",
+  batch: "4:00 to 7:00 pm",
+  month: "December 2026",
+  workingDays: 24,
+  presentDays: [1,2,3,5,6,8,9,10,12,13,15,16,17,19,20,22,23,24],
+  absentDays: [4,11,18],
+  fee: {
+    total: "\u20b945,000",
+    paid: "\u20b930,000",
+    due: "\u20b915,000",
+    dueDate: "5 January 2027",
+    note: "One instalment left for this year"
+  },
+  tests: [
+    { name: "Unit test 4", subject: "Physics", score: "42 / 50", date: "18 Dec 2026" },
+    { name: "Weekly paper 12", subject: "Biology", score: "68 / 90", date: "12 Dec 2026" },
+    { name: "Unit test 3", subject: "Chemistry", score: "38 / 50", date: "5 Dec 2026" }
+  ]
+};
