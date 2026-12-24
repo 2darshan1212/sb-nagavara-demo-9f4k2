@@ -15,93 +15,44 @@
       <span class="mark">SB</span>
       <div>
         <h1>S.B Coaching Centre</h1>
-        <p class="sub">Nagavara &middot; Bengaluru 560045</p>
+        <p class="sub" data-i18n="sub">Nagavara &middot; Bengaluru 560045</p>
       </div>
     </div>
-    <a class="call" href="tel:+919611529511">Call</a>
+    <a class="call" href="tel:+919611529511" data-i18n="call">Call</a>
   </header>
 
-  <p class="preview">Preview page &middot; items marked &ldquo;to be confirmed&rdquo; are placeholders</p>
+  <p class="preview" data-i18n="preview">Preview page &middot; anything marked &ldquo;to be confirmed&rdquo; is a placeholder</p>
 
   <section class="hero">
-    <p class="eyebrow">Admissions open &middot; 2027&ndash;28</p>
-    <h2>Free demo class before you join</h2>
-    <p class="lede">Coaching for SSLC, PUC, NEET, JEE and CET in Nagavara. Sit in one class free, meet the teacher, then decide.</p>
-    <a class="btn" href="#demo">Book a free demo class</a>
-    <p class="tiny">30 seconds. Opens WhatsApp with your details already filled in.</p>
+    <p class="eyebrow" id="heroEyebrow">Admissions open</p>
+    <h2 data-i18n="heroTitle">Free demo class before you join</h2>
+    <p class="lede" data-i18n="heroLede">Coaching for SSLC, PUC, NEET, JEE and CET in Nagavara. Sit in one class free, meet the teacher, then decide.</p>
+    <a class="btn" href="#demo" data-i18n="heroCta">Book a free demo class</a>
+    <p class="tiny" data-i18n="heroNote">30 seconds. Opens WhatsApp with your details already filled in.</p>
   </section>
 
   <section class="trust">
     <div class="rating">
-      <strong>5.0</strong>
+      <strong id="ratingValue">5.0</strong>
       <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-      <span class="muted">335 Google reviews</span>
+      <span class="muted" id="reviewCount">335 Google reviews</span>
     </div>
-    <p class="small muted">Govindapura Main Road, Rashad Nagar, Govindapura, Nagavara, Bengaluru 560045</p>
+    <p class="small muted" id="addressLine">Govindapura Main Road, Rashad Nagar, Govindapura, Nagavara, Bengaluru 560045</p>
   </section>
 
   <section id="courses">
-    <h3>Courses</h3>
-    <p class="small muted">Fees, batch timings and results are filled in with the centre. Nothing on this page is estimated.</p>
-
-    <article class="card">
-      <h4>SSLC</h4>
-      <p class="small muted">Class 10</p>
-      <dl>
-        <dt>Fees</dt><dd class="ph">To be confirmed</dd>
-        <dt>Batch timings</dt><dd class="ph">To be confirmed</dd>
-        <dt>Results</dt><dd class="ph">To be confirmed</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h4>PUC</h4>
-      <p class="small muted">Class 11 and 12</p>
-      <dl>
-        <dt>Fees</dt><dd class="ph">To be confirmed</dd>
-        <dt>Batch timings</dt><dd class="ph">To be confirmed</dd>
-        <dt>Results</dt><dd class="ph">To be confirmed</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h4>NEET</h4>
-      <p class="small muted">Entrance exam coaching</p>
-      <dl>
-        <dt>Fees</dt><dd class="ph">To be confirmed</dd>
-        <dt>Batch timings</dt><dd class="ph">To be confirmed</dd>
-        <dt>Results</dt><dd class="ph">To be confirmed</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h4>JEE</h4>
-      <p class="small muted">Entrance exam coaching</p>
-      <dl>
-        <dt>Fees</dt><dd class="ph">To be confirmed</dd>
-        <dt>Batch timings</dt><dd class="ph">To be confirmed</dd>
-        <dt>Results</dt><dd class="ph">To be confirmed</dd>
-      </dl>
-    </article>
-
-    <article class="card">
-      <h4>CET</h4>
-      <p class="small muted">Entrance exam coaching</p>
-      <dl>
-        <dt>Fees</dt><dd class="ph">To be confirmed</dd>
-        <dt>Batch timings</dt><dd class="ph">To be confirmed</dd>
-        <dt>Results</dt><dd class="ph">To be confirmed</dd>
-      </dl>
-    </article>
+    <h3 data-i18n="coursesTitle">Courses</h3>
+    <p class="small muted" data-i18n="coursesNote">Fees, batch timings and results are filled in with the centre. Nothing here is estimated.</p>
+    <div id="courseList"></div>
   </section>
 
   <section class="strip">
-    <p class="strip-head">2027&ndash;28 admissions are open</p>
-    <p class="small">Seats remaining in each batch: <span class="ph">placeholder &mdash; confirm with the centre</span></p>
+    <p class="strip-head" id="stripHead">Admissions open</p>
+    <p class="small" id="stripSeats"></p>
   </section>
 
   <section id="answers">
-    <h3>Five questions parents ask</h3>
+    <h3 data-i18n="answersTitle">Five questions parents ask</h3>
     <div class="tabs" id="qTabs">
       <button class="tab on" data-q="fees">Fees</button>
       <button class="tab" data-q="timings">Timings</button>
@@ -114,103 +65,104 @@
       <button class="lang" data-lang="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
       <button class="lang" data-lang="kn">&#3221;&#3240;&#3277;&#3240;&#3239;</button>
     </div>
-    <p class="answer" id="answerBox">Loading</p>
+    <p class="answer" id="answerBox"></p>
+  </section>
+
+  <section id="assistant">
+    <h3 data-i18n="chatTitle">Ask the centre</h3>
+    <p class="small muted" data-i18n="chatNote">Answers come from the centre&rsquo;s own fees and batch timings. If it does not know, it says so and asks the office.</p>
+    <div class="chatbox">
+      <div class="chatlog" id="chatLog"></div>
+      <form class="chatrow" id="chatForm">
+        <input id="chatInput" type="text" autocomplete="off" data-i18n-ph="chatPlaceholder" placeholder="Type your question">
+        <button type="submit" data-i18n="chatSend">Send</button>
+      </form>
+      <p class="chatnote" id="chatNote"></p>
+    </div>
   </section>
 
   <section id="whatsapp">
-    <h3>What the centre would send on WhatsApp</h3>
-    <p class="small muted">Preview only. This page does not send anything. Numbers and names in brackets are examples.</p>
+    <h3 data-i18n="waTitle">Later: what the centre would send on WhatsApp</h3>
+    <p class="small muted" data-i18n="waNote">Not built yet. This is a preview of the paid add-on. Numbers in brackets are examples.</p>
 
     <div class="phone">
       <div class="phone-top">
         <span class="phone-name">S.B Coaching Centre</span>
-        <span class="phone-sub">to the parent &middot; every evening</span>
+        <span class="phone-sub" data-i18n="waParentSub">to the parent &middot; every evening</span>
       </div>
       <div class="langs" id="waLangs">
         <button class="lang on" data-wa="en">English</button>
         <button class="lang" data-wa="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
         <button class="lang" data-wa="kn">&#3221;&#3240;&#3277;&#3240;&#3239;</button>
       </div>
-      <div class="bubble" id="waParent">Loading</div>
-      <p class="phone-foot">Attended or absent today, what was covered, and the next fee date.</p>
+      <div class="bubble" id="waParent"></div>
     </div>
 
     <div class="phone">
       <div class="phone-top">
-        <span class="phone-name">Weekly summary</span>
-        <span class="phone-sub">to the owner &middot; every Monday</span>
+        <span class="phone-name" data-i18n="waOwnerName">Weekly summary</span>
+        <span class="phone-sub" data-i18n="waOwnerSub">to the owner &middot; every Monday</span>
       </div>
-      <div class="bubble" id="waOwner">Loading</div>
-      <p class="phone-foot">Who has been absent three days running, total fees outstanding, and who has not paid.</p>
+      <div class="bubble" id="waOwner"></div>
     </div>
-  </section>
-
-  <section id="chatpreview">
-    <h3>Preview: the assistant answering a parent</h3>
-    <p class="small muted">Example conversation. Numbers in brackets are placeholders. Nothing is sent from this page.</p>
-    <div class="phone">
-      <div class="phone-top">
-        <span class="phone-name">S.B Coaching Centre</span>
-        <span class="phone-sub">WhatsApp &middot; replies in Kannada, Hindi or English</span>
-      </div>
-      <div class="chat">
-        <p class="bub in">ನಮಸ್ಕಾರ, NEET ಬ್ಯಾಚ್ ಶುಲ್ಕ ಎಷ್ಟು?</p>
-        <p class="bub out">ನಮಸ್ಕಾರ. NEET ಬ್ಯಾಚ್ ಶುಲ್ಕ ₹[ಮೊತ್ತ]. ಬೆಳಗ್ಗಿನ ಬ್ಯಾಚ್ [ಸಮಯ] ರಿಂದ [ಸಮಯ].</p>
-        <p class="bub in">ಸಂಜೆ ಬ್ಯಾಚ್ ಇದೆಯಾ?</p>
-        <p class="bub out">ಹೌದು, ಸಂಜೆ ಬ್ಯಾಚ್ [ಸಮಯ] ರಿಂದ [ಸಮಯ]. ಒಂದು ಡೆಮೊ ತರಗತಿ ಉಚಿತ — ಬುಕ್ ಮಾಡೋಣವೇ?</p>
-      </div>
-    </div>
-    <p class="caption">The assistant answers only from the centre&rsquo;s own fee list and batch timings. When it does not know, it hands the question to the owner. It never invents a number.</p>
   </section>
 
   <section id="demo">
-    <h3>Book a free demo class</h3>
-    <p class="small muted">Fill this in and press the button. It opens WhatsApp to the centre with your details typed out. Nothing is stored on this page.</p>
+    <h3 data-i18n="formTitle">Book a free demo class</h3>
+    <p class="small muted" data-i18n="formNote">Fill this in and press the button. It opens WhatsApp to the centre with your details typed out.</p>
     <form id="demoForm" novalidate>
-      <label for="sname">Student name</label>
-      <input id="sname" name="sname" type="text" autocomplete="off" placeholder="Full name">
+      <label for="sname" data-i18n="lblName">Student name</label>
+      <input id="sname" name="sname" type="text" autocomplete="off" data-i18n-ph="phName" placeholder="Full name">
 
-      <label for="course">Class or course</label>
-      <select id="course" name="course">
-        <option value="">Choose one</option>
-        <option>SSLC</option>
-        <option>PUC</option>
-        <option>NEET</option>
-        <option>JEE</option>
-        <option>CET</option>
-        <option>Not sure yet</option>
-      </select>
+      <label for="course" data-i18n="lblCourse">Class or course</label>
+      <select id="course" name="course"></select>
 
-      <label for="phone">Parent&rsquo;s phone number</label>
-      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="10 digit mobile number">
+      <label for="phone" data-i18n="lblPhone">Parent&rsquo;s phone number</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" data-i18n-ph="phPhone" placeholder="10 digit mobile number">
 
-      <label for="slot">Preferred batch time</label>
-      <select id="slot" name="slot">
-        <option>Morning</option>
-        <option>Afternoon</option>
-        <option>Evening</option>
-        <option>Not sure &mdash; please suggest</option>
-      </select>
+      <label for="slot" data-i18n="lblSlot">Preferred batch time</label>
+      <select id="slot" name="slot"></select>
 
-      <button class="btn" type="submit">Send on WhatsApp</button>
+      <button class="btn" type="submit" data-i18n="formCta">Send on WhatsApp</button>
       <p class="formmsg" id="formMsg" role="status"></p>
     </form>
   </section>
 
   <section class="contact">
-    <h3>Visit the centre</h3>
-    <p class="small">Govindapura Main Road, Rashad Nagar, Govindapura,<br>Nagavara, Bengaluru 560045</p>
-    <p class="small">Phone and WhatsApp: <a href="tel:+919611529511">+91 96115 29511</a></p>
-    <p class="small">Office hours: <span class="ph">To be confirmed</span></p>
+    <h3 data-i18n="contactTitle">Visit the centre</h3>
+    <p class="small" id="contactAddress"></p>
+    <p class="small"><span data-i18n="contactPhone">Phone and WhatsApp:</span> <a href="tel:+919611529511">+91 96115 29511</a></p>
+    <p class="small"><span data-i18n="contactHours">Office hours:</span> <span id="hoursValue"></span></p>
     <p class="links">
-      <a class="btn2" href="https://www.google.com/maps/search/?api=1&amp;query=S.B+Coaching+Centre+Govindapura+Main+Road+Nagavara+Bengaluru+560045" target="_blank" rel="noopener">Open in Maps</a>
+      <a class="btn2" id="mapsLink" href="#" target="_blank" rel="noopener" data-i18n="maps">Open in Maps</a>
       <a class="btn2" href="https://wa.me/919611529511" target="_blank" rel="noopener">WhatsApp</a>
     </p>
   </section>
 
   <footer>
-    <p class="tiny">Rating, review count and address as shown on the centre&rsquo;s Google listing. Fees, batch timings, results, seat count and office hours are placeholders to be filled in by the centre.</p>
+    <p class="tiny" id="footNote">Rating, review count and address as shown on the centre&rsquo;s Google listing. Fees, batch timings, results, seat count and office hours are placeholders to be filled in by the centre.</p>
+    <p class="tiny"><button class="linkbtn" id="openSettings" type="button" data-i18n="settings">Settings</button></p>
   </footer>
+
+  <div class="panel" id="settingsPanel" hidden>
+    <h3 data-i18n="setTitle">Settings</h3>
+    <p class="small muted" data-i18n="setNote">Paste your Groq API key once. It is kept only in this browser on this phone and is never put in the page code.</p>
+    <label for="groqKey">Groq API key</label>
+    <input id="groqKey" type="password" autocomplete="off" placeholder="gsk_...">
+    <div class="panelrow">
+      <button class="btn2" id="saveKey" type="button" data-i18n="setSave">Save key</button>
+      <button class="btn2" id="clearKey" type="button" data-i18n="setClear">Remove key</button>
+    </div>
+    <p class="formmsg" id="keyMsg"></p>
+
+    <h3 data-i18n="ownerTitle">Enquiries received</h3>
+    <p class="small muted" data-i18n="ownerNote">Demo requests sent from this phone. Stored in this browser only.</p>
+    <div id="ownerList"></div>
+    <div class="panelrow">
+      <button class="btn2" id="clearEnq" type="button" data-i18n="ownerClear">Clear list</button>
+      <button class="btn2" id="closeSettings" type="button" data-i18n="setClose">Close</button>
+    </div>
+  </div>
 
 </div>
 <script src="script.js"></script>
