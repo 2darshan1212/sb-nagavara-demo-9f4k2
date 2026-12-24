@@ -216,6 +216,7 @@ function cleanPhone(v) {
 
 /* ---- pressure dial ---- */
 var PRESSURE_STORE = "mh_pressure";
+var SLOT_STORE = "mh_slot";
 function getPressure() {
   try { return localStorage.getItem(PRESSURE_STORE) || "medium"; } catch (e) { return "medium"; }
 }
@@ -430,7 +431,10 @@ function openWalkthrough(tid) {
   }
   h += "</ol>"
     + '<p class="tiny">A normal session for this treatment. The therapist follows what you want on the day.</p>'
-    + '<p style="margin-top:14px"><a class="btn btn-primary btn-block" href="' + base() + "book/?t=" + esc(t.id) + '">Book ' + esc(t.name) + "</a></p>"
+    + '<p style="margin-top:14px">' + (document.getElementById("bookFlow")
+        ? '<button class="btn btn-primary btn-block" type="button" id="walkBack">Back to your booking</button>'
+        : '<a class="btn btn-primary btn-block" href="' + base() + "book/?t=" + esc(t.id) + '">Book ' + esc(t.name) + "</a>")
+      + "</p>"
     + "</div>";
   sheet.innerHTML = h;
   document.body.appendChild(sheet);
@@ -440,6 +444,12 @@ function openWalkthrough(tid) {
     document.body.style.overflow = "";
   };
   document.getElementById("walkClose").addEventListener("click", close);
+  var wb = document.getElementById("walkBack");
+  if (wb) wb.addEventListener("click", function () {
+    close();
+    var f = document.getElementById("bookFlow");
+    if (f) f.scrollIntoView({ block: "start" });
+  });
   sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); });
 }
 
@@ -509,6 +519,7 @@ function renderSlotChoices() {
     var b = ev.target.closest(".choice");
     if (!b || b.disabled) return;
     booking.slot = b.getAttribute("data-slot");
+    try { localStorage.setItem(SLOT_STORE, booking.slot); } catch (e) {}
     renderSlotChoices();
     renderCard();
   };
@@ -519,6 +530,10 @@ function wireBooking() {
   if (!e.flow) return;
   var q = new URLSearchParams(location.search).get("t");
   if (q && treatmentById(q)) booking.treatmentId = q;
+  try {
+    var savedSlot = localStorage.getItem(SLOT_STORE);
+    if (savedSlot && CONFIG.slots.some(function (x) { return x.time === savedSlot && !x.taken; })) booking.slot = savedSlot;
+  } catch (e) {}
   renderTreatmentChoices();
   renderSlotChoices();
   applyPressure(getPressure());
@@ -534,7 +549,9 @@ function wireBooking() {
     });
   }
   var dayInput = document.getElementById("bkDay");
-  if (dayInput) dayInput.addEventListener("input", function () { booking.day = dayInput.value.trim(); renderCard(); });
+  if (dayInput) {
+    dayInput.addEventListener("input", function () { booking.day = dayInput.value.trim(); renderCard(); });
+  }
   renderFigure();
   renderCard();
   renderTimeline();
