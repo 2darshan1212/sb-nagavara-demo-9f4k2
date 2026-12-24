@@ -24,16 +24,18 @@ const SHADES = [
 ];
 
 const LENGTHS = [
-  { id: "short", name: "Short", scale: 0.92 },
-  { id: "medium", name: "Medium", scale: 1.25 },
-  { id: "long", name: "Long", scale: 1.62 }
+  { id: "short", name: "Short", scale: 0.90 },
+  { id: "medium", name: "Medium", scale: 1.18 },
+  { id: "long", name: "Long", scale: 1.52 }
 ];
 
 let state = { shade: SHADES[0], length: LENGTHS[1] };
 
 /* ---------- the scene ---------- */
 let renderer, scene, camera, hand, nailMat, nails = [];
-let dragging = false, lastX = 0, lastY = 0, velocity = 0, autoSpin = true;
+let dragging = false, lastX = 0, lastY = 0, idleT = 0, targetY = -0.18;
+function clampY(v) { return Math.max(-0.72, Math.min(0.42, v)); }
+let reduced = false;
 let visible = true, frames = 0, totalMs = 0, measured = 0, checkedSpeed = false;
 
 function makeEnvironment(renderer) {
@@ -49,9 +51,9 @@ function makeEnvironment(renderer) {
   grad.addColorStop(1, "#1a1310");
   g.fillStyle = grad;
   g.fillRect(0, 0, 256, 128);
-  g.fillStyle = "rgba(255,250,240,0.95)";
+  g.fillStyle = "rgba(255,250,240,0.80)";
   g.beginPath();
-  g.ellipse(60, 28, 30, 17, 0, 0, Math.PI * 2);
+  g.ellipse(58, 30, 17, 9, 0, 0, Math.PI * 2);
   g.fill();
   g.fillStyle = "rgba(255,232,200,0.55)";
   g.beginPath();
@@ -67,123 +69,137 @@ function makeEnvironment(renderer) {
   return env;
 }
 
-/* An almond nail: a flat shape with a rounded base and a soft point, given a
-   bevel so the edge catches the light. Base sits at y = 0 so a length change
-   grows the free edge and nothing else. */
+/* An almond nail: an oval that narrows to a soft point at the free edge,
+   flattened at the back so it sits on the finger. Unit radius, base at y = -1,
+   tip at y = +1, so a length change grows the free edge and nothing else. */
 function nailGeometry() {
-  /* A glossy dome: an oval cap that sits on the fingertip and always shows a
-     highlight from the front. */
-  return new THREE.SphereGeometry(1, 24, 18);
+  const g = new THREE.SphereGeometry(1, 30, 24);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const t = Math.max(0, y);
+    const k = 1 - 0.46 * Math.pow(t, 1.8);
+    p.setX(i, x * k);
+    p.setZ(i, z < 0 ? z * 0.42 : z);
+  }
+  g.computeVertexNormals();
+  return g;
 }
 
 const NAIL_GEO = { geo: null };
 
 function capsule(r, len, mat, radial) {
-  const g = new THREE.CapsuleGeometry(r, Math.max(0.001, len), 6, radial || 18);
+  const g = new THREE.CapsuleGeometry(r, Math.max(0.001, len), 6, radial || 20);
   const m = new THREE.Mesh(g, mat);
   m.castShadow = true;
   m.receiveShadow = true;
   return m;
 }
 
-function addFinger(group, skin, x, y0, len, r0, spread, bendStep) {
+function addFinger(group, skin, x, y0, len, r0, spread, curl) {
   const dir = new THREE.Vector3(spread, 1, 0).normalize();
   const pos = new THREE.Vector3(x, y0, 0);
   const axisX = new THREE.Vector3(1, 0, 0);
+  const axisZ = new THREE.Vector3(0, 0, 1);
+  const parts = [0.42, 0.33, 0.25];
   let r = r0;
 
-  /* Two overlapping segments, no joint balls: a finger, not a string of
-     beads. */
-  for (let i = 0; i < 2; i++) {
-    const l = len * (i === 0 ? 0.56 : 0.44);
-    const rNext = r * 0.88;
-    const seg = capsule(r, l, skin, 20);
+  /* Three overlapping tapered segments: a finger, not a string of beads. */
+  for (let i = 0; i < 3; i++) {
+    const l = len * parts[i];
+    const seg = capsule(r, l * 1.08, skin, 22);
     seg.position.copy(pos.clone().addScaledVector(dir, l / 2));
     seg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone());
     group.add(seg);
     pos.addScaledVector(dir, l);
-    dir.applyAxisAngle(axisX, bendStep).normalize();
-    r = rNext;
+    dir.applyAxisAngle(axisZ, spread * 0.22).normalize();
+    dir.applyAxisAngle(axisX, curl).normalize();
+    r = r * 0.90;
   }
 
   const nail = new THREE.Mesh(NAIL_GEO.geo, nailMat);
-  const tip = pos.clone();
-  nail.position.set(tip.x, tip.y - 0.085, tip.z + r0 * 0.40);
-  nail.rotation.x = -bendStep * 2.2;
-  nail.scale.set(r0 * 0.98, 0.125, r0 * 0.38);
+  nail.position.set(pos.x, pos.y + r * 0.16, pos.z + r * 0.88);
+  nail.rotation.set(-0.10, 0, -spread * 0.5);
+  nail.scale.set(r * 0.86, 0.082, r * 0.22);
   nail.userData.baseScaleY = nail.scale.y;
   nail.userData.baseY = nail.position.y;
   group.add(nail);
   nails.push(nail);
 }
 
-function roundedRectShape(w, h, r) {
-  const s = new THREE.Shape();
-  s.moveTo(-w / 2 + r, -h / 2);
-  s.lineTo(w / 2 - r, -h / 2);
-  s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
-  s.lineTo(w / 2, h / 2 - r);
-  s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
-  s.lineTo(-w / 2 + r, h / 2);
-  s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
-  s.lineTo(-w / 2, -h / 2 + r);
-  s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
-  return s;
-}
-
 function buildHand(skin) {
   const group = new THREE.Group();
 
-  const armProfile = [
-    new THREE.Vector2(0.001, -1.48),
-    new THREE.Vector2(0.155, -1.46),
-    new THREE.Vector2(0.205, -1.28),
-    new THREE.Vector2(0.215, -0.95),
-    new THREE.Vector2(0.208, -0.58),
-    new THREE.Vector2(0.215, -0.28)
-  ];
-  const arm = new THREE.Mesh(new THREE.LatheGeometry(armProfile, 44), skin);
-  arm.scale.z = 0.84;
+  /* Forearm: a tapered lathe, closed at the bottom, opening into the wrist. */
+  const profile = [
+    [0.001, -1.42], [0.118, -1.40], [0.148, -1.22], [0.160, -0.98],
+    [0.156, -0.74], [0.150, -0.50], [0.158, -0.30]
+  ].map(function (q) { return new THREE.Vector2(q[0], q[1]); });
+  const arm = new THREE.Mesh(new THREE.LatheGeometry(profile, 44), skin);
+  arm.scale.z = 0.72;
   arm.castShadow = true;
   arm.receiveShadow = true;
   group.add(arm);
 
-  const palm = new THREE.Mesh(new THREE.SphereGeometry(0.42, 40, 28), skin);
-  palm.position.set(0, 0.0, 0);
-  palm.scale.set(0.90, 0.94, 0.38);
+  /* Wrist, palm and heel as soft overlapping volumes: a hand, not a paddle. */
+  const wrist = new THREE.Mesh(new THREE.SphereGeometry(0.42, 30, 22), skin);
+  wrist.position.set(0, -0.33, 0);
+  wrist.scale.set(0.40, 0.50, 0.30);
+  wrist.castShadow = true;
+  wrist.receiveShadow = true;
+  group.add(wrist);
+
+  const palm = new THREE.Mesh(new THREE.SphereGeometry(0.42, 36, 26), skin);
+  palm.position.set(0, 0.02, 0);
+  palm.scale.set(0.76, 0.80, 0.34);
   palm.castShadow = true;
   palm.receiveShadow = true;
   group.add(palm);
 
-  const thenar = new THREE.Mesh(new THREE.SphereGeometry(0.20, 24, 18), skin);
-  thenar.position.set(-0.20, -0.18, 0.04);
-  thenar.scale.set(1.0, 1.3, 0.66);
-  thenar.castShadow = true;
-  group.add(thenar);
+  const knuckles = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 22), skin);
+  knuckles.position.set(0, 0.135, -0.005);
+  knuckles.scale.set(0.70, 0.33, 0.30);
+  knuckles.castShadow = true;
+  knuckles.receiveShadow = true;
+  group.add(knuckles);
 
-  addFinger(group, skin, -0.235, 0.16, 0.74, 0.068, -0.075, 0.07);
-  addFinger(group, skin, -0.078, 0.18, 0.82, 0.071, -0.02, 0.06);
-  addFinger(group, skin, 0.078, 0.17, 0.76, 0.066, 0.03, 0.07);
-  addFinger(group, skin, 0.220, 0.13, 0.60, 0.056, 0.09, 0.08);
+  addFinger(group, skin, -0.232, 0.19, 0.62, 0.052, -0.085, 0.05);
+  addFinger(group, skin, -0.080, 0.215, 0.70, 0.055, -0.020, 0.05);
+  addFinger(group, skin, 0.078, 0.205, 0.65, 0.051, 0.030, 0.05);
+  addFinger(group, skin, 0.220, 0.155, 0.48, 0.043, 0.098, 0.06);
 
-  const thumbDir = new THREE.Vector3(-0.62, 0.78, 0.14).normalize();
-  let tp = new THREE.Vector3(-0.27, -0.12, 0.02);
-  let tr = 0.076;
+  /* Thumb: off the lower side of the palm, angled out and a little forward,
+     with a fuller thenar behind it. */
+  const thumbDir = new THREE.Vector3(-0.74, 0.60, 0.16).normalize();
+  const tp = new THREE.Vector3(-0.255, -0.150, 0.02);
+  const axisZ = new THREE.Vector3(0, 0, 1);
   const axisX = new THREE.Vector3(1, 0, 0);
+  let tr = 0.062;
+  const tSegs = [0.235, 0.195];
   for (let i = 0; i < 2; i++) {
-    const l = i === 0 ? 0.30 : 0.24;
-    const seg = capsule(tr, l, skin, 20);
+    const l = tSegs[i];
+    const seg = capsule(tr, l * 1.10, skin, 22);
     seg.position.copy(tp.clone().addScaledVector(thumbDir, l / 2));
     seg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), thumbDir.clone());
     group.add(seg);
     tp.addScaledVector(thumbDir, l);
-    thumbDir.applyAxisAngle(axisX, 0.16).normalize();
-    tr *= 0.9;
+    thumbDir.applyAxisAngle(axisZ, -0.08).normalize();
+    thumbDir.applyAxisAngle(axisX, 0.08).normalize();
+    tr = tr * 0.90;
   }
+
+  const thenar = new THREE.Mesh(new THREE.SphereGeometry(0.19, 26, 18), skin);
+  thenar.position.set(-0.170, -0.190, 0.02);
+  thenar.scale.set(1.05, 1.50, 0.58);
+  thenar.rotation.z = -0.62;
+  thenar.castShadow = true;
+  thenar.receiveShadow = true;
+  group.add(thenar);
+
   const thumbNail = new THREE.Mesh(NAIL_GEO.geo, nailMat);
-  thumbNail.position.set(tp.x - 0.01, tp.y - 0.05, tp.z + 0.045);
-  thumbNail.rotation.set(-0.2, -0.45, 0.2);
-  thumbNail.scale.set(0.092, 0.105, 0.042);
+  thumbNail.position.set(tp.x - tr * 0.10, tp.y + tr * 0.05, tp.z + tr * 0.92);
+  thumbNail.rotation.set(-0.10, -0.40, -0.50);
+  thumbNail.scale.set(tr * 0.95, 0.075, tr * 0.22);
   thumbNail.userData.baseScaleY = thumbNail.scale.y;
   thumbNail.userData.baseY = thumbNail.position.y;
   group.add(thumbNail);
@@ -214,8 +230,8 @@ function init() {
   scene.environment = makeEnvironment(renderer);
 
   camera = new THREE.PerspectiveCamera(27, stage.clientWidth / stage.clientHeight, 0.1, 40);
-  camera.position.set(0, 0.02, 6.1);
-  camera.lookAt(0, -0.20, 0);
+  camera.position.set(0, 0.05, 5.6);
+  camera.lookAt(0, -0.12, 0);
 
   scene.add(new THREE.HemisphereLight(0xfff2e2, 0x2a1c14, 0.65));
 
@@ -255,11 +271,11 @@ function init() {
 
   nailMat = new THREE.MeshPhysicalMaterial({
     color: state.shade.hex,
-    roughness: 0.08,
+    roughness: 0.16,
     metalness: 0.02,
-    clearcoat: 1,
-    clearcoatRoughness: 0.04,
-    envMapIntensity: 1.4
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.07,
+    envMapIntensity: 0.85
   });
 
   NAIL_GEO.geo = nailGeometry();
@@ -275,7 +291,6 @@ function init() {
   const el = renderer.domElement;
   el.addEventListener("pointerdown", function (e) {
     dragging = true;
-    autoSpin = false;
     lastX = e.clientX;
     lastY = e.clientY;
     el.setPointerCapture(e.pointerId);
@@ -287,9 +302,9 @@ function init() {
     const dy = e.clientY - lastY;
     lastX = e.clientX;
     lastY = e.clientY;
-    hand.rotation.y += dx * 0.01;
-    hand.rotation.x = Math.max(-0.5, Math.min(0.5, hand.rotation.x + dy * 0.005));
-    velocity = dx * 0.01;
+    targetY = clampY(targetY + dx * 0.01);
+    hand.rotation.y = targetY;
+    hand.rotation.x = Math.max(-0.45, Math.min(0.45, hand.rotation.x + dy * 0.005));
     draw();
   });
   function endDrag(e) {
@@ -340,11 +355,8 @@ function loop() {
   last = now;
   if (!visible) return;
   if (!dragging) {
-    if (autoSpin) hand.rotation.y += dt * 0.00014;
-    else if (Math.abs(velocity) > 0.0002) {
-      hand.rotation.y += velocity;
-      velocity *= 0.94;
-    }
+    idleT += dt;
+    hand.rotation.y = targetY + (reduced ? 0 : Math.sin(idleT * 0.0004) * 0.09);
   }
   renderer.render(scene, camera);
 
@@ -427,7 +439,7 @@ if (lengthRow) {
 }
 
 if (stage) {
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) autoSpin = false;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) reduced = true;
   if (document.readyState === "complete") init();
   else window.addEventListener("load", init);
 }
