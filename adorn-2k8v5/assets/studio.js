@@ -105,14 +105,14 @@ function buildArrangement(mats) {
   const group = new THREE.Group();
 
   /* Plinth: a dark glossy slab the arrangement stands on. */
-  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 1.02, 0.14, 64), mats.plinth);
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.92, 0.13, 64), mats.plinth);
   plinth.position.y = -0.07;
   plinth.receiveShadow = true;
   group.add(plinth);
 
   const bottle = new THREE.Group();
   bottle.position.set(-0.06, 0, -0.06);
-  bottle.scale.set(0.94, 1.10, 0.84);
+  bottle.scale.set(0.84, 1.16, 0.80);
 
   const liquid = new THREE.Mesh(new THREE.LatheGeometry(bottleProfile(0.90), 56), mats.liquid);
   liquid.position.y = 0.02;
@@ -190,7 +190,7 @@ function init() {
   scene.environment = makeEnvironment(renderer);
 
   camera = new THREE.PerspectiveCamera(30, stage.clientWidth / stage.clientHeight, 0.1, 40);
-  camera.position.set(0, 0.98, 4.55);
+  camera.position.set(0, 0.95, 4.35);
   camera.lookAt(0, 0.42, 0);
 
   scene.add(new THREE.HemisphereLight(0xffeedd, 0x140d09, 0.42));
@@ -243,7 +243,7 @@ function init() {
     roughness: 0.04,
     metalness: 0,
     transparent: true,
-    opacity: 0.10,
+    opacity: 0.12,
     clearcoat: 1,
     clearcoatRoughness: 0.02,
     envMapIntensity: 2.4,
@@ -260,11 +260,11 @@ function init() {
   });
 
   mats.plinth = new THREE.MeshPhysicalMaterial({
-    color: 0x050403,
-    roughness: 0.38,
-    metalness: 0.18,
-    clearcoat: 0.6,
-    clearcoatRoughness: 0.16,
+    color: 0x060404,
+    roughness: 0.52,
+    metalness: 0.06,
+    clearcoat: 0.45,
+    clearcoatRoughness: 0.22,
     envMapIntensity: 0.8
   });
 
