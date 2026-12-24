@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Menu and cart | White Garden, HRBR Layout</title>
+<meta name="theme-color" content="#2b3320">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="White Garden">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#2b3320"/><circle cx="22" cy="22" r="12.5" fill="none" stroke="#faf6ec" stroke-width="1.7"/><path d="M27.5 15.5c-6 0-10 4-10 9 0 1.8.7 3.2 1.9 4.2.6-5 3.8-8.4 8.1-9.6" fill="none" stroke="#d97a52" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+      <span>
+        <span class="brand-name">White Garden</span>
+        <span class="brand-sub">Vegetarian Artisan Kitchen</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="./">Menu</a>
+      <a href="../thali/">Thali</a>
+      <a href="../book/">Table</a>
+      <a href="../bulk/">Bulk</a>
+      <a href="../kitchen/">Kitchen</a>
+      <a href="../desk/">Desk</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary btn-sm" href="#cart">Cart</a>
+      <button class="menu-btn" type="button" aria-label="Menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="eyebrow">Order direct</p>
+    <h1 style="margin-bottom:10px">The menu</h1>
+    <p class="muted" style="font-size:18px;margin-bottom:14px">Add what you want, set Jain, no onion garlic and the spice level, then send it. The order becomes a token and lands on the kitchen screen. No app, no commission.</p>
+    <div class="pitch" style="padding:18px 20px;margin-bottom:6px">
+      <p style="font-size:19px">Zomato takes about 30 percent of this order. This way you keep it.</p>
+    </div>
+    <p class="tiny" style="margin-top:10px">This is an example menu with example prices, until White Garden sends its own. The restaurant confirms the real total when it accepts the order.</p>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <div class="chips" id="catChips"></div>
+    <div id="menuList"></div>
+  </div>
+</section>
+
+<section class="section band-ivory" id="cart">
+  <div class="wrap">
+    <p class="eyebrow">Your order</p>
+    <h2 style="margin-bottom:14px">Cart and checkout</h2>
+    <div class="panel">
+      <div id="cartPage"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:4px">How should the kitchen cook it?</h3>
+      <p class="small muted" style="margin-bottom:10px">Both go to the kitchen with the order, and both are on the kitchen screen.</p>
+      <label style="margin-top:6px">Diet</label>
+      <div class="optrow" id="dietRow"></div>
+      <label>Spice</label>
+      <div class="optrow" id="spiceRow"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:4px">Who is it for?</h3>
+      <label for="ordName">Name</label>
+      <input id="ordName" type="text" autocomplete="off" placeholder="Full name">
+      <label for="ordPhone">Mobile number</label>
+      <input id="ordPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="10 digit mobile number">
+      <label>Delivery or pickup</label>
+      <div class="optrow" id="modeRow">
+        <label class="optbtn" style="margin:0;display:flex;gap:8px;align-items:center;cursor:pointer"><input type="radio" name="ordMode" value="Delivery" checked style="width:auto;min-height:0;margin:0"> Delivery</label>
+        <label class="optbtn" style="margin:0;display:flex;gap:8px;align-items:center;cursor:pointer"><input type="radio" name="ordMode" value="Pickup" style="width:auto;min-height:0;margin:0"> Pickup</label>
+      </div>
+      <label for="ordAddress">Delivery address</label>
+      <input id="ordAddress" type="text" autocomplete="off" placeholder="Flat, building, street, area">
+      <label for="ordNote">Anything else for the kitchen (optional)</label>
+      <input id="ordNote" type="text" autocomplete="off" placeholder="Less salt, extra chutney">
+      <p style="margin-top:18px"><button class="btn btn-primary btn-block" id="sendOrder" type="button">Send the order</button></p>
+      <p class="formmsg" id="orderMsg" role="status"></p>
+      <div id="tokenCard" style="margin-top:14px"></div>
+      <p class="tiny" style="margin-top:12px">No payment is taken here. The order goes to the restaurant on WhatsApp, and the kitchen screen shows it at once.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>White Garden</h4>
+        <p>425, 2nd Block, 7th Main,<br>80 Feet Road, HRBR Layout 2nd Block,<br>Kalyan Nagar, Bengaluru 560043</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Lunch 12 noon to 4 pm</p>
+        <p>Dinner 7 pm to 11 pm</p>
+        <p><a href="tel:+919686827272">96868 27272</a></p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="../thali/">Build a thali</a></p>
+        <p><a href="../book/">Table and pre-order</a></p>
+        <p><a href="../bulk/">Bulk orders</a></p>
+        <p><a href="../kitchen/">Kitchen screen</a></p>
+        <p><a href="../desk/">Front desk</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Example menu and example prices. The restaurant confirms the real total when it accepts the order. This demo does not take payments.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartBar"></div>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
