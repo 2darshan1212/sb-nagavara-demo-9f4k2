@@ -770,7 +770,7 @@ function wireGifts() {
     var to = document.getElementById("giftTo").value.trim();
     var note = document.getElementById("giftNote").value.trim();
     if (!picked) { msg.textContent = "Pick an amount first."; msg.className = "formmsg"; return; }
-    var code = "ST-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + new Date().getDate();
+    var code = "JV-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + new Date().getDate();
     var card = document.getElementById("voucher");
     card.innerHTML = '<div class="voucher-card">'
       + "<h3>Gift voucher</h3>"
@@ -1344,7 +1344,7 @@ function getRef() {
   var code = "";
   try { code = localStorage.getItem(REF_STORE) || ""; } catch (e) {}
   if (!code) {
-    code = "ST" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    code = "JV" + Math.random().toString(36).slice(2, 6).toUpperCase();
     try { localStorage.setItem(REF_STORE, code); } catch (e) {}
   }
   return code;
