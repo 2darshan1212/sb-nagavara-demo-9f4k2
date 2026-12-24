@@ -208,6 +208,102 @@ function cleanPhone(v) {
   return d;
 }
 
+
+/* ---- pressure dial ---- */
+var PRESSURE_STORE = "mh_pressure";
+function getPressure() {
+  try { return localStorage.getItem(PRESSURE_STORE) || "medium"; } catch (e) { return "medium"; }
+}
+function pressureWord(p) {
+  if (p === "soft") return "Soft, light and even";
+  if (p === "firm") return "Firm, slow and deep";
+  return "Medium, steady pressure";
+}
+function applyPressure(p) {
+  document.documentElement.setAttribute("data-pressure", p);
+  var all = document.querySelectorAll("#pressureDial .press");
+  for (var i = 0; i < all.length; i++) all[i].className = all[i].getAttribute("data-p") === p ? "press on" : "press";
+}
+
+/* ---- which area a treatment works on ---- */
+function areaFor(id) {
+  if (id === "foot") return "legs";
+  if (id === "deep-tissue") return "back";
+  if (id === "aroma") return "neck";
+  return "whole";
+}
+function renderFigure() {
+  var svg = document.getElementById("figure");
+  if (!svg) return;
+  var area = booking.treatmentId ? areaFor(booking.treatmentId) : "";
+  var parts = svg.querySelectorAll("[data-area]");
+  for (var i = 0; i < parts.length; i++) {
+    var a = parts[i].getAttribute("data-area");
+    var on = area === "whole" || (area && a === area);
+    parts[i].setAttribute("class", on ? "part on" : "part");
+  }
+  var cap = document.getElementById("figureCap");
+  if (cap) {
+    cap.textContent = area
+      ? (area === "whole" ? "This treatment works over the whole body." : (area === "back" ? "This treatment works on the lower back and the back of the body." : (area === "legs" ? "This treatment works on the legs and feet." : "This treatment works on the neck and shoulders.")))
+      : "Pick a treatment and the figure shows where it works.";
+  }
+}
+
+/* ---- the appointment card ---- */
+function renderCard() {
+  var card = document.getElementById("apptCard");
+  if (!card) return;
+  var t = booking.treatmentId ? treatmentById(booking.treatmentId) : null;
+  var ar = aromaById(getAroma());
+  var pr = getPressure();
+  var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+  set("cardTreatment", t ? t.name : "Not chosen yet");
+  set("cardDuration", t ? t.time : "\u2014");
+  set("cardAroma", ar ? ar.name : "Not chosen yet");
+  set("cardPressure", pressureWord(pr));
+  set("cardSlot", booking.slot || "Not chosen yet");
+  set("cardDay", booking.day || "Any day");
+  set("cardPrice", t ? t.price + " (example)" : "\u2014");
+  var sw = document.getElementById("cardSwatch");
+  if (sw) sw.style.background = ar ? ar.accent : "#cfcabb";
+  var ready = !!(t && booking.slot);
+  card.setAttribute("data-ready", ready ? "yes" : "no");
+  var hint = document.getElementById("cardHint");
+  if (hint) hint.textContent = ready
+    ? "This is what the spa will receive. Check it before you send."
+    : "Fill in a treatment and a time and this card completes.";
+}
+
+/* ---- your hour ---- */
+function renderTimeline() {
+  var host = document.getElementById("hourStrip");
+  if (!host) return;
+  var t = booking.treatmentId ? treatmentById(booking.treatmentId) : null;
+  var mins = t ? parseInt(t.time, 10) || 60 : 60;
+  var parts = [
+    { name: "Two minutes to talk", pct: 8 },
+    { name: "Oil and settling in", pct: 12 },
+    { name: "The main work", pct: 64 },
+    { name: "The quiet finish", pct: 16 }
+  ];
+  var h = '<p class="small muted" style="margin-bottom:12px">' + (t ? esc(t.name) + ", " + mins + " minutes, roughly like this:" : "A normal session, roughly like this:") + "</p>";
+  h += '<div class="strip" id="stripBars">';
+  for (var i = 0; i < parts.length; i++) {
+    var m = Math.max(2, Math.round(mins * parts[i].pct / 100));
+    h += '<div class="seg" style="--w:' + parts[i].pct + '%"><span class="seg-name">' + esc(parts[i].name) + "</span><span class=\"seg-min\">" + m + " min</span></div>";
+  }
+  h += "</div>";
+  host.innerHTML = h;
+  fillStrip();
+}
+function fillStrip() {
+  var bars = document.getElementById("stripBars");
+  if (!bars) return;
+  var r = bars.getBoundingClientRect();
+  if (r.top < window.innerHeight - 40) bars.classList.add("in");
+}
+
 /* ---- booking ---- */
 var booking = { step: 1, treatmentId: null, slot: null, name: "", phone: "", day: "" };
 
@@ -236,6 +332,7 @@ function showStep(n) {
   e.next.textContent = n === 3 ? "Send on WhatsApp" : "Next";
   e.msg.textContent = "";
   e.msg.className = "formmsg";
+  renderCard();
   window.scrollTo({ top: Math.max(0, e.flow.getBoundingClientRect().top + window.scrollY - 70), behavior: "smooth" });
 }
 function renderTreatmentChoices() {
@@ -253,6 +350,9 @@ function renderTreatmentChoices() {
     if (!b) return;
     booking.treatmentId = b.getAttribute("data-t");
     renderTreatmentChoices();
+    renderFigure();
+    renderCard();
+    renderTimeline();
   };
 }
 function renderSlotChoices() {
@@ -271,6 +371,7 @@ function renderSlotChoices() {
     if (!b || b.disabled) return;
     booking.slot = b.getAttribute("data-slot");
     renderSlotChoices();
+    renderCard();
   };
 }
 function wireBooking() {
@@ -280,6 +381,24 @@ function wireBooking() {
   if (q && treatmentById(q)) booking.treatmentId = q;
   renderTreatmentChoices();
   renderSlotChoices();
+  applyPressure(getPressure());
+  var dial = document.getElementById("pressureDial");
+  if (dial) {
+    dial.addEventListener("click", function (ev) {
+      var b = ev.target.closest(".press");
+      if (!b) return;
+      var p = b.getAttribute("data-p");
+      try { localStorage.setItem(PRESSURE_STORE, p); } catch (e) {}
+      applyPressure(p);
+      renderCard();
+    });
+  }
+  var dayInput = document.getElementById("bkDay");
+  if (dayInput) dayInput.addEventListener("input", function () { booking.day = dayInput.value.trim(); renderCard(); });
+  renderFigure();
+  renderCard();
+  renderTimeline();
+  window.addEventListener("scroll", fillStrip, { passive: true });
   showStep(1);
   e.back.addEventListener("click", function () { if (booking.step > 1) showStep(booking.step - 1); });
   e.next.addEventListener("click", function () {
@@ -305,7 +424,7 @@ function wireBooking() {
     var when = new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
     var ar = aromaById(getAroma());
     var stampCount = addStamp();
-    saveRequest({ name: name.value.trim(), treatment: t.name, slot: booking.slot, day: day.value.trim(), phone: p, when: when, aroma: ar ? ar.name : "", ref: getRef(), stamps: stampCount });
+    saveRequest({ name: name.value.trim(), treatment: t.name, slot: booking.slot, day: day.value.trim(), phone: p, when: when, aroma: ar ? ar.name : "", pressure: pressureWord(getPressure()), ref: getRef(), stamps: stampCount });
 
     var text = "Booking request - " + CONFIG.spa.name + ", " + CONFIG.spa.branch + "\n"
       + "Name: " + name.value.trim() + "\n"
@@ -313,6 +432,8 @@ function wireBooking() {
       + "Preferred time: " + booking.slot + "\n"
       + "Preferred day: " + (day.value.trim() || "Any day") + "\n"
       + (ar ? "Aroma: " + ar.name + "\n" : "")
+      + "Pressure: " + pressureWord(getPressure()) + "\n"
+      + "Price: " + t.price + " (example)\n"
       + "Phone: " + p + "\n"
       + "Bring-a-friend code: " + getRef();
     window.open("https://wa.me/" + CONFIG.spa.phone1raw + "?text=" + encodeURIComponent(text), "_blank");
@@ -385,7 +506,7 @@ function renderDesk() {
     reqs = '<ul class="list">';
     for (var k = 0; k < list.length; k++) {
       var r = list[k];
-      reqs += "<li><strong>" + esc(r.name) + " &middot; " + esc(r.phone) + '</strong><span class="when">' + esc(r.treatment) + " &middot; " + esc(r.slot) + (r.day ? " &middot; " + esc(r.day) : "") + (r.aroma ? " &middot; " + esc(r.aroma) : "") + '</span><span class="note">asked ' + esc(r.when) + (r.ref ? " &middot; code " + esc(r.ref) : "") + "</span>" + followUpFor(r) + "</li>";
+      reqs += "<li><strong>" + esc(r.name) + " &middot; " + esc(r.phone) + '</strong><span class="when">' + esc(r.treatment) + " &middot; " + esc(r.slot) + (r.day ? " &middot; " + esc(r.day) : "") + (r.aroma ? " &middot; " + esc(r.aroma) : "") + (r.pressure ? " &middot; " + esc(r.pressure) : "") + '</span><span class="note">asked ' + esc(r.when) + (r.ref ? " &middot; code " + esc(r.ref) : "") + "</span>" + followUpFor(r) + "</li>";
     }
     reqs += "</ul>";
   }
