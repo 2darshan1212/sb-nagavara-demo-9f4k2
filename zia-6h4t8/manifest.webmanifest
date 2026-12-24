@@ -1,0 +1,38 @@
+{
+  "name": "Zia Luxury Spa",
+  "short_name": "Zia",
+  "description": "Massage and spa in HRBR Layout, Kalyan Nagar, Bengaluru. Book a treatment, the couple room or a gift voucher day or night.",
+  "id": "/sb-nagavara-demo-9f4k2/zia-6h4t8/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c3b40",
+  "theme_color": "#0c3b40",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "health",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
