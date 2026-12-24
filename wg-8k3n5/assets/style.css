@@ -364,8 +364,8 @@ input.bad,select.bad{box-shadow:inset 0 0 0 2px #a8341b}
 
 /* ---------- the 3D plate ---------- */
 .plate3d{width:100%;height:300px;display:none;border-radius:var(--r);overflow:hidden;touch-action:none}
-body.has3d .plate3d{display:block}
-body.has3d #plate{display:none}
+body.pre3d .plate3d,body.has3d .plate3d{display:block}
+body.pre3d #plate,body.has3d #plate{display:none}
 body.has3d .plate-hint{display:block}
 .plate-hint{display:none;font-size:12.5px;color:var(--ink-3);text-align:center;margin:6px 0 0}
 .dish3d{height:190px;border-radius:var(--r);overflow:hidden;background:var(--ivory-2);margin-top:12px;touch-action:none}
