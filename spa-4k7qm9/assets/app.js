@@ -831,6 +831,9 @@ function pickVoice(l, voices) {
   var i, v, x;
   for (i = 0; i < voices.length; i++) { v = voices[i]; x = (v.lang || "").toLowerCase(); if (x === want) return v; }
   for (i = 0; i < voices.length; i++) { v = voices[i]; x = (v.lang || "").toLowerCase(); if (x.indexOf(base) === 0) return v; }
+  /* No voice for this language on this phone: say so rather than reading
+     Kannada text with an English voice. */
+  if (base !== "en") return null;
   for (i = 0; i < voices.length; i++) { v = voices[i]; x = (v.lang || "").toLowerCase(); if (x.indexOf("en") === 0) return v; }
   return voices[0];
 }
@@ -843,6 +846,11 @@ function setVoiceState() {
   if (!speechAvailable()) { el.textContent = "Voice: not available in this browser. Answers show as text."; el.className = "chat-note warn"; return; }
   if (isMuted()) { el.textContent = "Voice: off. Tap the speaker to turn it back on."; el.className = "chat-note"; return; }
   var v = pickVoice(currentSpeechLang(), voiceList());
+  if (!v && voiceList().length) {
+    el.textContent = "Voice: no " + speechLangName(currentSpeechLang()) + " voice on this phone. Answers show as text.";
+    el.className = "chat-note warn";
+    return;
+  }
   el.textContent = v ? ("Voice: on, " + (v.name || v.lang) + ".") : "Voice: on. Loading the phone's voices\u2026";
   el.className = "chat-note";
 }
@@ -891,10 +899,18 @@ function speakAttempt(text, l, tries) {
     }, 80);
   } catch (e) { speakNote("The phone could not speak the reply. The answer is above as text."); }
 }
+function speechLangName(l) {
+  var b = String(l || "").toLowerCase().split("-")[0];
+  return b === "hi" ? "Hindi" : (b === "kn" ? "Kannada" : "English");
+}
 function speak(text) {
   if (!text) return;
   if (isMuted()) return;
   if (!speechAvailable()) { speakNote("This browser cannot speak out loud. The answer is above as text."); return; }
+  if (voiceList().length && !pickVoice(currentSpeechLang(), voiceList())) {
+    speakNote("This phone has no " + speechLangName(currentSpeechLang()) + " voice installed, so the reply is text only.");
+    return;
+  }
   speakAttempt(text, currentSpeechLang(), 0);
 }
 
