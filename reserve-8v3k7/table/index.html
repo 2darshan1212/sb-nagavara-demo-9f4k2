@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Book a table | 11:11 Reserve, HRBR Layout</title>
+<meta name="description" content="Book a table at 11:11 Reserve, HRBR Layout: the day, the time and how many of you, ending in a WhatsApp confirmation.">
+<meta name="theme-color" content="#fff9f0">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="11:11 Reserve">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="../assets/icon-192.png" type="image/png">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body data-base="../">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#3a2318"/><circle cx="22" cy="22" r="12.5" fill="none" stroke="#fff9f0" stroke-width="1.4"/><path d="M22 22l-6.2-8.4" stroke="#fff9f0" stroke-width="1.8" stroke-linecap="round"/><path d="M22 22l4.4-9.4" stroke="#f9e0df" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="22" r="1.5" fill="#f9e0df"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">11:11 Reserve</span>
+        <span class="brand-sub">HRBR Layout, Kalyan Nagar</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="../">Home</a>
+      <a href="../cake/">Cakes</a>
+      <a href="./">Table</a>
+      <a href="../today/">Fresh today</a>
+      <a href="../desk/">Front desk</a>
+      <a href="../settings/">Settings</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-soft btn-sm" href="tel:+918660127415">Call</a>
+      <a class="btn btn-primary btn-sm" href="../cake/">Order a cake</a>
+    </div>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Three taps</p>
+    <h1 style="margin-bottom:12px">Book a table</h1>
+    <p class="lede" style="margin-bottom:22px">The day, the time, and how many of you. Slots marked taken are taken in this example, so the grid looks like a Saturday evening. It ends with a WhatsApp message to the cafe, carrying a reference code.</p>
+
+    <div class="slip">
+      <div class="slip-top"><p class="eyebrow" style="margin:0">Your table</p><span class="chip">Example slots</span></div>
+      <h2 id="tcDay">&mdash;</h2>
+      <ul class="slip-rows">
+        <li><span>Time</span><span id="tcTime">&mdash;</span></li>
+        <li><span>Party</span><span id="tcParty">&mdash;</span></li>
+        <li><span>Name</span><span id="tcName">&mdash;</span></li>
+        <li><span>Reference</span><span id="tcCode">&mdash;</span></li>
+      </ul>
+      <p class="slip-foot">Open 11am to 11pm. The kitchen takes orders until 10:45pm.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">1</span><h3>Which day?</h3></div>
+      <div class="days" id="tableDays"></div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">2</span><h3>What time?</h3></div>
+      <div class="slots" id="tableSlots"></div>
+      <p class="step-note">Crossed-out slots are the example's taken ones. When you book from this phone, that slot is marked taken too.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">3</span><h3>How many of you?</h3></div>
+      <div class="pick-row" id="tableParties"></div>
+      <p class="step-note">Nine or more: call 86601 27415 so the cafe can set the room up.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">4</span><h3>Who is the table for?</h3></div>
+      <div class="row2">
+        <div class="field">
+          <label class="label" for="tableName">Name</label>
+          <input class="input" id="tableName" type="text" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label class="label" for="tablePhone">Phone</label>
+          <input class="input" id="tablePhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number">
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" id="tableSend" type="button">Send the booking on WhatsApp</button>
+      <p class="formmsg" id="tableMsg"></p>
+      <div class="confirm" id="tableDone" style="display:none">
+        <h3>Table held, code below</h3>
+        <div class="code" id="tableCode">R-0000</div>
+        <p id="tableDoneText" style="font-size:15px"></p>
+        <p class="tiny">Show the code at the door. If WhatsApp did not open, call 86601 27415 and give them the same code.</p>
+      </div>
+    </div>
+
+    <p class="tiny">Every slot and taken state on this page is an example. The cafe confirms the real availability. Swiggy already takes reservations for 11:11 Reserve with a ₹25 booking fee; this is the same thing on the cafe's own page.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>11:11 Reserve</h4>
+        <p>10M-231, 10th Main, 100 Feet Road,<br>HRBR Layout 1st Block, Kalyan Nagar,<br>Bengaluru 560043</p>
+      </div>
+      <div>
+        <h4>Reach the cafe</h4>
+        <p><a href="tel:+918660127415">86601 27415</a></p>
+        <p class="tiny">Listed number, from Google and Zomato.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <p><a href="../">Home</a></p>
+        <p><a href="../cake/">Cake pre-order</a></p>
+        <p><a href="../today/">Fresh today</a></p>
+        <p><a href="../desk/">Front desk</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>A demo built for 11:11 Reserve. Slots and taken states are examples.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/config.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
+
