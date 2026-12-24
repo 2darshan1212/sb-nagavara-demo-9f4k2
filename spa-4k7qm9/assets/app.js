@@ -114,6 +114,8 @@ function recommend(area, feeling, last) {
     head: { stiff: "aroma", tired: "aroma", stressed: "aroma", sore: "swedish" }
   };
   var id = (map[area] && map[area][feeling]) || "swedish";
+  var ar = aromaById(getAroma());
+  if (ar && (feeling === "stressed" || feeling === "tired") && area !== "legs") id = ar.leans;
   var firstTimer = (last === "never" || last === "long");
   if (firstTimer && id === "deep-tissue") id = "swedish";
   var t = treatmentById(id);
@@ -125,7 +127,22 @@ function recommend(area, feeling, last) {
   else if (id === "balinese") why = "A long, even session over the whole body. It is the one to pick when you want an hour and a quarter to yourself.";
   else why = "Long, warm strokes at an easy pace. It settles a tired body rather than working hard on one spot.";
   if (firstTimer && id === "swedish") why += " Since it has been a while, this is a good one to start with.";
+  if (ar) why += " You picked " + ar.name.toLowerCase() + ", so the room will be set up with it.";
   return { treatment: t, why: why };
+}
+
+function startQuizNeck() {
+  quiz.area = "neck";
+  quiz.feeling = null;
+  quiz.last = null;
+  document.getElementById("quizSteps").style.display = "";
+  document.getElementById("quizDots").style.display = "";
+  var res = document.getElementById("quizResult");
+  res.className = "result";
+  res.innerHTML = "";
+  showQuizStep(2);
+  var host = document.getElementById("quiz");
+  if (host) window.scrollTo({ top: Math.max(0, host.getBoundingClientRect().top + window.scrollY - 20), behavior: "smooth" });
 }
 
 function wireQuiz() {
@@ -286,14 +303,18 @@ function wireBooking() {
 
     var t = treatmentById(booking.treatmentId);
     var when = new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-    saveRequest({ name: name.value.trim(), treatment: t.name, slot: booking.slot, day: day.value.trim(), phone: p, when: when });
+    var ar = aromaById(getAroma());
+    var stampCount = addStamp();
+    saveRequest({ name: name.value.trim(), treatment: t.name, slot: booking.slot, day: day.value.trim(), phone: p, when: when, aroma: ar ? ar.name : "", ref: getRef(), stamps: stampCount });
 
     var text = "Booking request - " + CONFIG.spa.name + ", " + CONFIG.spa.branch + "\n"
       + "Name: " + name.value.trim() + "\n"
       + "Treatment: " + t.name + " (" + t.time + ")\n"
       + "Preferred time: " + booking.slot + "\n"
       + "Preferred day: " + (day.value.trim() || "Any day") + "\n"
-      + "Phone: " + p;
+      + (ar ? "Aroma: " + ar.name + "\n" : "")
+      + "Phone: " + p + "\n"
+      + "Bring-a-friend code: " + getRef();
     window.open("https://wa.me/" + CONFIG.spa.phone1raw + "?text=" + encodeURIComponent(text), "_blank");
     e.msg.className = "formmsg ok";
     e.msg.textContent = "Opening WhatsApp to the spa. If nothing opens, call " + CONFIG.spa.phone1 + ".";
@@ -364,7 +385,7 @@ function renderDesk() {
     reqs = '<ul class="list">';
     for (var k = 0; k < list.length; k++) {
       var r = list[k];
-      reqs += "<li><strong>" + esc(r.name) + " &middot; " + esc(r.phone) + '</strong><span class="when">' + esc(r.treatment) + " &middot; " + esc(r.slot) + (r.day ? " &middot; " + esc(r.day) : "") + '</span><span class="note">asked ' + esc(r.when) + "</span></li>";
+      reqs += "<li><strong>" + esc(r.name) + " &middot; " + esc(r.phone) + '</strong><span class="when">' + esc(r.treatment) + " &middot; " + esc(r.slot) + (r.day ? " &middot; " + esc(r.day) : "") + (r.aroma ? " &middot; " + esc(r.aroma) : "") + '</span><span class="note">asked ' + esc(r.when) + (r.ref ? " &middot; code " + esc(r.ref) : "") + "</span>" + followUpFor(r) + "</li>";
     }
     reqs += "</ul>";
   }
@@ -739,9 +760,163 @@ function setupVoice(mic, input, note) {
   });
 }
 
+
+/* ---- aroma: the page takes on the scent, and the booking remembers it ---- */
+var AROMA_STORE = "mh_aroma";
+function getAroma() {
+  try { return localStorage.getItem(AROMA_STORE) || ""; } catch (e) { return ""; }
+}
+function aromaById(id) {
+  var list = CONFIG.aromas || [];
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function applyAroma(id) {
+  var a = aromaById(id);
+  if (!a) { document.documentElement.removeAttribute("data-aroma"); return; }
+  document.documentElement.setAttribute("data-aroma", a.id);
+}
+function renderAromas() {
+  var host = document.getElementById("aromaList");
+  if (!host) return;
+  var current = getAroma();
+  var h = "";
+  for (var i = 0; i < CONFIG.aromas.length; i++) {
+    var a = CONFIG.aromas[i];
+    h += '<button class="aroma' + (current === a.id ? " on" : "") + '" type="button" data-aroma="' + a.id + '">'
+      + '<strong><span class="dot" style="background:' + a.accent + '"></span>' + esc(a.name) + "</strong>"
+      + "<span>" + esc(a.note) + "</span></button>";
+  }
+  host.innerHTML = h;
+  host.onclick = function (ev) {
+    var b = ev.target.closest(".aroma");
+    if (!b) return;
+    var id = b.getAttribute("data-aroma");
+    try { localStorage.setItem(AROMA_STORE, id); } catch (e) {}
+    applyAroma(id);
+    renderAromas();
+    var note = document.getElementById("aromaNote");
+    if (note) {
+      var a = aromaById(id);
+      note.textContent = "The page is now " + a.name.toLowerCase() + ". Your booking will carry the same scent, and the suggestion leans towards " + (treatmentById(a.leans) ? treatmentById(a.leans).name.toLowerCase() : "a calm hour") + ".";
+    }
+  };
+}
+
+/* ---- the thirty-second calm ---- */
+var calm = { timer: null, ctx: null, osc: null, gain: null, end: 0 };
+function calmTone(on) {
+  try {
+    if (on) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!calm.ctx) calm.ctx = new Ctx();
+      if (calm.ctx.state === "suspended") calm.ctx.resume();
+      calm.osc = calm.ctx.createOscillator();
+      calm.gain = calm.ctx.createGain();
+      calm.osc.type = "sine";
+      calm.osc.frequency.value = 174;
+      calm.gain.gain.value = 0;
+      calm.osc.connect(calm.gain);
+      calm.gain.connect(calm.ctx.destination);
+      calm.osc.start();
+      calm.gain.gain.linearRampToValueAtTime(0.035, calm.ctx.currentTime + 2.5);
+    } else if (calm.osc) {
+      try {
+        calm.gain.gain.linearRampToValueAtTime(0, calm.ctx.currentTime + 1.2);
+        calm.osc.stop(calm.ctx.currentTime + 1.4);
+      } catch (e) {}
+      calm.osc = null;
+    }
+  } catch (e) {}
+}
+function startCalm() {
+  var ring = document.getElementById("calmRing");
+  var count = document.getElementById("calmCount");
+  var btn = document.getElementById("calmStart");
+  var stop = document.getElementById("calmStop");
+  if (!ring || calm.timer) return;
+  calm.end = Date.now() + 30000;
+  ring.classList.add("run");
+  calmTone(true);
+  if (btn) btn.style.display = "none";
+  if (stop) stop.style.display = "inline-flex";
+  count.textContent = "30";
+  calm.timer = window.setInterval(function () {
+    var left = Math.max(0, Math.round((calm.end - Date.now()) / 1000));
+    count.textContent = left > 0 ? String(left) : "0";
+    if (left <= 0) stopCalm(true);
+  }, 250);
+}
+function stopCalm(done) {
+  var ring = document.getElementById("calmRing");
+  var btn = document.getElementById("calmStart");
+  var stop = document.getElementById("calmStop");
+  if (calm.timer) window.clearInterval(calm.timer);
+  calm.timer = null;
+  calmTone(false);
+  if (ring) ring.classList.remove("run");
+  if (btn) btn.style.display = "inline-flex";
+  if (stop) stop.style.display = "none";
+  if (done) {
+    var after = document.getElementById("calmAfter");
+    if (after) after.className = "after on";
+  }
+}
+
+/* ---- stamp card and referral ---- */
+var STAMP_STORE = "mh_stamps";
+var REF_STORE = "mh_ref";
+function getStamps() {
+  try { return parseInt(localStorage.getItem(STAMP_STORE) || "0", 10) || 0; } catch (e) { return 0; }
+}
+function addStamp() {
+  var n = getStamps() + 1;
+  try { localStorage.setItem(STAMP_STORE, String(n)); } catch (e) {}
+  return n;
+}
+function getRef() {
+  var code = "";
+  try { code = localStorage.getItem(REF_STORE) || ""; } catch (e) {}
+  if (!code) {
+    code = "MH" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    try { localStorage.setItem(REF_STORE, code); } catch (e) {}
+  }
+  return code;
+}
+function renderStamps() {
+  var host = document.getElementById("stampCard");
+  if (!host) return;
+  var n = getStamps();
+  var need = CONFIG.loyalty.needed;
+  var shown = Math.min(n, need);
+  var h = "<h2 style=\"margin-bottom:6px\">Your card</h2>"
+    + '<p class="muted" style="font-size:18px">' + esc(CONFIG.loyalty.line) + "</p><div class=\"stamps\">";
+  for (var i = 0; i < need; i++) h += '<span class="stamp' + (i < shown ? " on" : "") + '">' + (i < shown ? "\u2713" : i + 1) + "</span>";
+  h += "</div>";
+  h += '<p class="small" style="margin-bottom:10px">' + (n >= need ? "<strong>Your next massage is free.</strong> Show this card at the desk." : (need - n) + " more to the free one.") + "</p>";
+  h += '<p class="small muted" style="margin-bottom:6px">Bring a friend. Your code goes with every booking:</p>'
+    + '<div class="referral"><code>' + esc(getRef()) + "</code><span class=\"tiny\">They mention it at the desk.</span></div>";
+  host.innerHTML = h;
+}
+
+/* ---- the desk follow-up loop ---- */
+function followUpFor(row) {
+  var out = "";
+  for (var i = 0; i < CONFIG.followUpLoop.length; i++) {
+    var f = CONFIG.followUpLoop[i];
+    var text = f.text.replace("{treatment}", row.treatment || "massage").replace("{slot}", row.slot || "your slot");
+    out += '<div class="loop"><span class="when">' + esc(f.when) + "</span><h3 style=\"font-size:19px;margin-bottom:10px\">" + esc(f.head) + '</h3><p class="msgtext mb0">' + esc(text) + "</p></div>";
+  }
+  return out;
+}
+
 /* ---- boot ---- */
 document.addEventListener("DOMContentLoaded", function () {
   markNav();
+  applyAroma(getAroma());
+  renderAromas();
+  renderStamps();
   renderMenu();
   wireQuiz();
   wireBooking();
