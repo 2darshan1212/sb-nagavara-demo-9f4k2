@@ -78,7 +78,16 @@
     </div>
 
     <div class="step">
-      <div class="step-head"><span class="step-num">4</span><h3>Who is the table for?</h3></div>
+      <div class="step-head"><span class="step-num">4</span><h3>Which table?</h3></div>
+      <p class="step-note" style="margin-top:0">Tap the seat you want. Tables already taken at the time you picked are greyed out and will not open.</p>
+      <div class="tablemap" id="tableMap"></div>
+      <p class="tablemap-picked" id="tableMapPicked">Tap the table you would like.</p>
+      <p class="formmsg" id="tableMapNote"></p>
+      <div class="tablemap-legend"><span><i></i>Free</span><span><i class="taken"></i>Taken</span><span><i class="picked"></i>Yours</span></div>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="step-num">5</span><h3>Who is the table for?</h3></div>
       <div class="row2">
         <div class="field">
           <label class="label" for="tableName">Name</label>
@@ -131,6 +140,7 @@
 
 <script src="../assets/config.js?v=1"></script>
 <script src="../assets/app.js?v=1"></script>
+<script src="../assets/tablemap.js?v=1"></script>
 </body>
 </html>
 
