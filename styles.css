@@ -105,3 +105,10 @@ footer .tiny{margin:0}
 .bubble .b{font-weight:700}
 .phone-foot{font-size:11.5px;color:var(--ink2);margin:8px 2px 0}
 
+
+/* chat preview */
+.chat{display:flex;flex-direction:column;gap:7px}
+.bub{margin:0;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;max-width:88%}
+.bub.in{background:#fff;border-bottom-left-radius:4px;align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.bub.out{background:#dcf3d8;border-bottom-right-radius:4px;align-self:flex-end}
+.caption{font-size:12.5px;color:var(--ink2);border-left:3px solid var(--gold);padding-left:10px;margin:10px 0 0}
