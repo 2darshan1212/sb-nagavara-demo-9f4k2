@@ -3,6 +3,7 @@
 var CONFIG = {
   centre: {
     initials: "AC",
+    slug: "aras",
     name: "Ara's Coaching Centre",
     tagline: "Small batches, careful teaching, near Hebbal",
     address: "31, 10th A Cross Road, near Young Scholars Academy, Kanaka Nagar, Hebbal",
