@@ -14,8 +14,8 @@ var CONFIG = {
     hours: "Mon to Sat, 7:00 am to 8:30 pm",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Kaizen+Academy+FAZ+Avenue+6th+Cross+Rashad+Nagar+Govindapura+Main+Road+Bengaluru+560045"
   },
-  heroTitle: "For a PUC day scholar, the whole day has to be planned.",
-  heroLede: "Coaching for PUC day scholars in Nagavara: results, faculty and batch size before you visit, the day planned from college to revision, and a centre minutes from home.",
+  heroTitle: "The day a PUC student actually has, planned hour by hour.",
+  heroLede: "College in the morning, the academy in the afternoon, revision at home in the evening. Kaizen Academy teaches the PUC day scholar's whole day, not just the two hours in class.",
   admissions: { year: "2027-28", seatsLeft: 4 },
   disclaimer: "Fees, batch timings, results, seat counts, batch size and office hours on this site are example figures. They are replaced with the academy's real numbers.",
   courses: [
