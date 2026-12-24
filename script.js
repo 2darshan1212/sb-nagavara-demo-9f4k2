@@ -42,7 +42,7 @@ I18N.en = {
   heroNote: "30 seconds. Opens WhatsApp with your details already filled in.",
   reviews: "335 Google reviews",
   coursesTitle: "Courses",
-  coursesNote: "Fees, batch timings and results are filled in with the centre. Nothing here is estimated.",
+  coursesNote: "These are sample figures. The centre’s real fees, batch timings and results replace them.",
   fee: "Fees",
   batch: "Batch timings",
   result: "Results",
@@ -100,7 +100,7 @@ I18N.en = {
   ownerNote: "Demo requests sent from this phone. Stored in this browser only.",
   ownerClear: "Clear list",
   ownerEmpty: "No enquiries yet.",
-  footNote: "Rating, review count and address as shown on the centre\u2019s Google listing. Fees, batch timings, results, seat count and office hours are placeholders to be filled in by the centre."
+  footNote: "Rating, review count and address are as shown on the centre’s Google listing. Every fee, batch timing, result, seat count and office hour here is a sample, replaced with the centre’s real numbers.",
 };
 
 I18N.hi = {
@@ -114,7 +114,7 @@ I18N.hi = {
   heroNote: "30 सेकंड। WhatsApp खुलेगा, आपकी डिटेल पहले से भरी होगी।",
   reviews: "335 Google रिव्यू",
   coursesTitle: "कोर्स",
-  coursesNote: "फीस, बैच टाइमिंग और रिजल्ट सेंटर के साथ भरे जाते हैं। यहाँ कुछ भी अंदाज़े से नहीं लिखा है।",
+  coursesNote: "ये नमूना आंकड़े हैं। सेंटर की असली फीस, बैच टाइमिंग और रिजल्ट इन्हें बदल देते हैं।",
   fee: "फीस",
   batch: "बैच टाइमिंग",
   result: "रिजल्ट",
@@ -172,7 +172,7 @@ I18N.hi = {
   ownerNote: "इस फोन से भेजे गए डेमो रिक्वेस्ट। सिर्फ़ इस ब्राउज़र में सेव।",
   ownerClear: "लिस्ट साफ़ करें",
   ownerEmpty: "अभी कोई इंक्वायरी नहीं।",
-  footNote: "रेटिंग, रिव्यू संख्या और पता सेंटर की Google लिस्टिंग जैसा है। फीस, बैच टाइमिंग, रिजल्ट, सीट संख्या और ऑफिस समय खाली जगह हैं जो सेंटर भरेगा।",
+  footNote: "रेटिंग, रिव्यू संख्या और पता सेंटर की Google लिस्टिंग जैसा है। यहाँ की हर फीस, बैच टाइमिंग, रिजल्ट, सीट संख्या और ऑफिस समय नमूना है, जिसे सेंटर के असली आंकड़े बदलते हैं।",
   ans_fees: "फीस हर कोर्स और बैच के लिए अलग होती है। अपनी क्लास की सही फीस सेंटर पर पूछें, और यह भी पूछें कि किश्तों में जमा हो सकती है या नहीं।",
   ans_timings: "हर क्लास का बैच समय अलग होता है। सेंटर पर पूछें कि आपकी क्लास का अभी कौन सा बैच चल रहा है, और सुबह या शाम का बैच खाली है या नहीं।",
   ans_syllabus: "सेंटर पर पूछें कि बैच में अब तक कौन से चैप्टर हो चुके हैं और परीक्षा से पहले क्या पूरा होगा।",
@@ -193,7 +193,7 @@ I18N.kn = {
   heroNote: "30 ಸೆಕೆಂಡ್. WhatsApp ತೆರೆಯುತ್ತದೆ, ನಿಮ್ಮ ವಿವರ ಈಗಾಗಲೇ ತುಂಬಿರುತ್ತದೆ.",
   reviews: "335 Google ವಿಮರ್ಶೆಗಳು",
   coursesTitle: "ಕೋರ್ಸ್‌ಗಳು",
-  coursesNote: "ಶುಲ್ಕ, ಬ್ಯಾಚ್ ಸಮಯ ಮತ್ತು ಫಲಿತಾಂಶಗಳನ್ನು ಕೇಂದ್ರದೊಂದಿಗೆ ತುಂಬಲಾಗುತ್ತದೆ. ಇಲ್ಲಿ ಏನೂ ಅಂದಾಜಿನಿಂದ ಬರೆದಿಲ್ಲ.",
+  coursesNote: "ಇವು ಮಾದರಿ ಅಂಕಿಗಳು. ಕೇಂದ್ರದ ನಿಜದ ಶುಲ್ಕ, ಬ್ಯಾಚ್ ಸಮಯ ಮತ್ತು ಫಲಿತಾಂಶ ಇವುಗಳ ಜಾಗದಲ್ಲಿ ಬರುತ್ತವೆ.",
   fee: "ಶುಲ್ಕ",
   batch: "ಬ್ಯಾಚ್ ಸಮಯ",
   result: "ಫಲಿತಾಂಶ",
@@ -251,7 +251,7 @@ I18N.kn = {
   ownerNote: "ಈ ಫೋನಿನಿಂದ ಕಳುಹಿಸಿದ ಡೆಮೊ ವಿನಂತಿಗಳು. ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.",
   ownerClear: "ಪಟ್ಟಿ ಖಾಲಿ ಮಾಡಿ",
   ownerEmpty: "ಇನ್ನೂ ಯಾವುದೇ ವಿಚಾರಣೆ ಇಲ್ಲ.",
-  footNote: "ರೇಟಿಂಗ್, ವಿಮರ್ಶೆ ಸಂಖ್ಯೆ ಮತ್ತು ವಿಳಾಸ ಕೇಂದ್ರದ Google ಲಿಸ್ಟಿಂಗ್‌ನಂತೆ. ಶುಲ್ಕ, ಬ್ಯಾಚ್ ಸಮಯ, ಫಲಿತಾಂಶ, ಸೀಟು ಸಂಖ್ಯೆ ಮತ್ತು ಕಚೇರಿ ಸಮಯ ಕೇಂದ್ರ ತುಂಬಬೇಕಾದ ಖಾಲಿ ಜಾಗ.",
+  footNote: "ರೇಟಿಂಗ್, ವಿಮರ್ಶೆ ಸಂಖ್ಯೆ ಮತ್ತು ವಿಳಾಸ ಕೇಂದ್ರದ Google ಲಿಸ್ಟಿಂಗ್‌ನಂತೆ. ಇಲ್ಲಿನ ಪ್ರತಿ ಶುಲ್ಕ, ಬ್ಯಾಚ್ ಸಮಯ, ಫಲಿತಾಂಶ, ಸೀಟು ಸಂಖ್ಯೆ ಮತ್ತು ಕಚೇರಿ ಸಮಯ ಮಾದರಿ, ಕೇಂದ್ರದ ನಿಜದ ಅಂಕಿಗಳಿಂದ ಬದಲಾಗುತ್ತವೆ.",
   ans_fees: "ಶುಲ್ಕ ಪ್ರತಿ ಕೋರ್ಸ್ ಮತ್ತು ಬ್ಯಾಚ್‌ಗೆ ಬೇರೆ ಬೇರೆ ಇರುತ್ತದೆ. ನಿಮ್ಮ ತರಗತಿಯ ನಿಖರ ಶುಲ್ಕವನ್ನು ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ, ಮತ್ತು ಕಂತುಗಳಲ್ಲಿ ಕಟ್ಟಬಹುದೇ ಎಂದೂ ಕೇಳಿ.",
   ans_timings: "ಪ್ರತಿ ತರಗತಿಗೆ ಬೇರೆ ಬ್ಯಾಚ್ ಸಮಯ ಇರುತ್ತದೆ. ನಿಮ್ಮ ತರಗತಿಯ ಯಾವ ಬ್ಯಾಚ್ ಈಗ ನಡೆಯುತ್ತಿದೆ, ಬೆಳಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ಬ್ಯಾಚ್ ಖಾಲಿ ಇದೆಯೇ ಎಂದು ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ.",
   ans_syllabus: "ಬ್ಯಾಚ್‌ನಲ್ಲಿ ಇಲ್ಲಿಯವರೆಗೆ ಯಾವ ಪಾಠಗಳು ಮುಗಿದಿವೆ, ಪರೀಕ್ಷೆಯ ಮೊದಲು ಏನು ಮುಗಿಸುತ್ತಾರೆ ಎಂದು ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ.",
