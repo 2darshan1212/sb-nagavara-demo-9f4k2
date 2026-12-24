@@ -157,6 +157,11 @@ input.bad{border-color:#c0392b;background:#fdf0ee}
 .sizes{display:flex;gap:8px;flex-wrap:wrap}
 .sizes button{font-family:inherit;font-size:16px;font-weight:600;min-width:56px;min-height:48px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--white);color:var(--aubergine);cursor:pointer}
 .sizes button.on{background:var(--aubergine);color:var(--sand);border-color:var(--aubergine)}
+.stage{position:relative;width:100%;max-width:430px;margin:10px auto 0;aspect-ratio:1/1;border-radius:var(--r-lg);overflow:hidden;
+  background:radial-gradient(62% 62% at 50% 34%,#4a1f2e 0%,#2b1220 72%)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.stage-hint{text-align:center;font-size:12.5px;color:var(--ink-3);margin:8px 0 0}
+.stage.flat{display:none}
 .plate-wrap{position:relative;margin:8px auto 0;max-width:340px}
 .plate-wrap svg{width:100%;height:auto}
 .fill-bar{height:10px;border-radius:var(--pill);background:var(--sand);overflow:hidden;margin:14px 0 6px}

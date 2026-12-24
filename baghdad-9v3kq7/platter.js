@@ -107,6 +107,13 @@ function paintPlateArt() {
 function paintPlatter() {
   paintPlatterSlots();
   paintPlateArt();
+  if (window.Platter3D && Platter3D.alive()) {
+    Platter3D.sync(platter.pick);
+    var art = document.getElementById("plateArt");
+    if (art) art.style.display = "none";
+    var hint = document.getElementById("stageHint");
+    if (hint) hint.textContent = platterFeeds() ? "Drag to turn it, pinch to zoom" : "Add a plate and it lands on the tray";
+  }
   var feeds = platterFeeds(), size = platter.size, total = platterTotal();
   var bar = document.getElementById("fillBar");
   if (bar) bar.style.width = Math.min(100, Math.round((feeds / size) * 100)) + "%";
@@ -146,6 +153,8 @@ function platterToCart() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  var stage = document.getElementById("platter3d");
+  if (stage && window.Platter3D) Platter3D.start(stage);
   renderSizes();
   renderPlatterMenu();
   var preset = document.getElementById("platterPreset");

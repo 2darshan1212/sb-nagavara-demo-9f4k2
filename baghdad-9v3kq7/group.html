@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Group order | Little Baghdad, Kammanahalli</title>
+<meta name="description" content="One link for the whole table. Everyone adds their own plates, it adds into one order with each name against their food.">
+<meta name="theme-color" content="#2b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Little Baghdad">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap head">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M8 31c0-8.8 7.2-16 16-16s16 7.2 16 16"/><path d="M4 31h40"/><path d="M24 15V9"/><circle cx="24" cy="7" r="1.7" fill="currentColor" stroke="none"/><path d="M14 38h20"/></svg>
+      <span><span class="brand-name">Little Baghdad</span><span class="brand-sub">Arabian kitchen &middot; Kammanahalli</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Order</a>
+      <a href="platter.html">Family platter</a>
+      <a href="group.html">Group order</a>
+      <a href="index.html#money">The cut</a>
+      <a href="kitchen.html">Kitchen</a>
+      <a href="settings.html">Owner</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-primary btn-sm" href="menu.html">Order</a>
+      <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="band-sand" style="padding:7px 0">
+  <div class="wrap"><p class="tiny" style="margin:0">Demo page for Little Baghdad. Dish prices from their Zomato listing. The group order is carried inside the link, not synced live.</p></div>
+</div>
+
+<section class="section" style="padding-bottom:14px">
+  <div class="wrap">
+    <p class="eyebrow">Group order</p>
+    <h1 style="font-size:clamp(30px,8vw,44px);margin-bottom:10px">One link, four phones</h1>
+    <p class="muted">Send one link to the family. Everyone opens it on their own phone, adds their own plates, and the whole table comes back as one order with each name against their food.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="card" id="joinCard">
+      <h3 style="margin-bottom:6px">Put your name in</h3>
+      <p class="small muted" style="margin-bottom:4px">Your dishes go under this name on the order the kitchen reads.</p>
+      <form id="joinForm">
+        <label for="joinName">Your name</label>
+        <input id="joinName" type="text" autocomplete="name" placeholder="Darshan">
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:14px">Join the table</button>
+        <p class="formmsg" id="joinMsg"></p>
+      </form>
+    </div>
+
+    <div id="groupBody" class="hide">
+      <div class="card">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+          <h3 style="margin-bottom:6px">The table</h3>
+          <button class="btn btn-ghost btn-sm" type="button" id="groupUpdate">Update the link</button>
+        </div>
+        <div id="groupPeople"></div>
+        <div id="linkBox" class="hide" style="margin-top:14px"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:6px">Your plate</h3>
+        <div id="myPlate"></div>
+      </div>
+
+      <div class="card-sand" style="margin-top:14px">
+        <h3 style="margin-bottom:2px">The order</h3>
+        <div id="groupSum"></div>
+      </div>
+
+      <form id="groupForm" style="margin-top:16px">
+        <div class="card">
+          <h3 style="margin-bottom:2px">Send it to the kitchen</h3>
+          <p class="small muted" style="margin:6px 0 0">One message, with every person against their own plates.</p>
+          <label for="groupName">Name for the order</label>
+          <input id="groupName" type="text" autocomplete="name" placeholder="Who the kitchen should call">
+          <label for="groupPhone">Mobile number</label>
+          <input id="groupPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile">
+          <label for="groupArea">Delivery area</label>
+          <select id="groupArea"></select>
+          <label for="groupNote">Anything the kitchen should know (optional)</label>
+          <input id="groupNote" type="text" placeholder="Ring the bell twice">
+          <button class="btn btn-primary btn-block" id="groupSend" type="submit" style="margin-top:18px" disabled>Send the group order on WhatsApp</button>
+          <p class="formmsg" id="groupMsg"></p>
+        </div>
+      </form>
+
+      <div id="groupDone" class="hide" style="margin-top:16px"></div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-bottom:6px">How this actually works</h3>
+        <p class="small muted" style="margin:0 0 8px">There is no server behind this demo, so the order travels inside the link itself. Your name and your plates are encoded in the address of the page.</p>
+        <p class="small muted" style="margin:0 0 8px">That means: the person who starts sends the link. Everyone opens it, adds their own dishes, then sends the <strong>new</strong> link back to the group. Whoever opens the newest link sees the whole table.</p>
+        <p class="small muted" style="margin:0">It is not live. If two people add at the same time, the last link sent wins, and an older link shows the order as it was when that link was made. Live sync across phones needs a small server, which is the paid part.</p>
+      </div>
+
+      <h2 style="margin:34px 0 4px">What goes on the table</h2>
+      <p class="small muted">Every plate on the menu. Add what you want; the table adds it up.</p>
+      <div id="groupPicker"></div>
+    </div>
+  </div>
+</section>
+
+<div class="cartbar" id="groupBar">
+  <div>
+    <div class="t">The table</div>
+    <div class="v">₹0</div>
+  </div>
+  <a class="btn btn-primary btn-sm" href="#groupForm">Send it</a>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Little Baghdad</h4>
+        <p>44, Kullappa Circle Main Road,<br>Kammanahalli, Bengaluru 560084</p>
+      </div>
+      <div>
+        <h4>Reach the kitchen</h4>
+        <p><a href="tel:+918217363698">+91 82173 63698</a></p>
+        <p>12:30 pm to 12 midnight,<br>every day</p>
+      </div>
+      <div>
+        <h4>On this demo</h4>
+        <p><a href="menu.html">Full menu</a></p>
+        <p><a href="platter.html">3D family platter</a></p>
+        <p><a href="kitchen.html">Kitchen screen</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>Prices, delivery times and GST here are examples. Little Baghdad confirms the real price and time when an order reaches them. Built as a demo, not the restaurant's live site.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="group.js?v=1"></script>
+</body>
+</html>

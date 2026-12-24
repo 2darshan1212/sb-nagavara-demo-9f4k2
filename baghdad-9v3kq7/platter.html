@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Little Baghdad">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
       <a href="index.html">Home</a>
       <a href="menu.html">Order</a>
       <a href="platter.html">Family platter</a>
+      <a href="group.html">Group order</a>
       <a href="index.html#money">The cut</a>
       <a href="kitchen.html">Kitchen</a>
       <a href="settings.html">Owner</a>
@@ -45,7 +46,7 @@
   <div class="wrap">
     <p class="eyebrow">Family platter</p>
     <h1 style="font-size:clamp(32px,8vw,44px);margin-bottom:10px">One table, one order</h1>
-    <p class="muted">How many people are eating? Then pick what goes in the middle. The platter fills as you add, and the price and the cost a head move with it.</p>
+    <p class="muted">How many people are eating? Then pick what goes in the middle. The 3D platter fills as you add, the price and the cost a head move with it, and you can turn the whole tray with a finger.</p>
   </div>
 </section>
 
@@ -55,7 +56,9 @@
       <h3 style="margin-bottom:10px">How many at the table</h3>
       <div class="sizes" id="platterSizes"></div>
       <button class="btn btn-ghost btn-sm" type="button" id="platterPreset" style="margin-top:14px">Load a suggested table</button>
-      <div class="plate-wrap" id="plateArt"></div>
+      <div class="stage" id="platter3d"></div>
+      <p class="stage-hint" id="stageHint">Drag to turn it, pinch to zoom</p>
+      <div class="plate-wrap" id="plateArt" style="display:none"></div>
       <div class="fill-bar"><i id="fillBar"></i></div>
       <p class="small" id="fillWord" style="margin:8px 0 0"></p>
       <div class="plate-items" id="plateItems"></div>
@@ -111,8 +114,10 @@
   </div>
 </footer>
 
-<script src="config.js?v=1"></script>
-<script src="app.js?v=1"></script>
-<script src="platter.js?v=1"></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="three.min.js?v=1"></script>
+<script src="platter3d.js?v=1"></script>
+<script src="platter.js?v=2"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 /* Little Baghdad - offline shell.
    Network first, so a phone on wifi always gets the newest page, with the
    last copy kept for when the signal drops. */
-var CACHE = "lb-v1";
-var SHELL = ["./", "./index.html", "./menu.html", "./platter.html", "./kitchen.html", "./settings.html",
-  "./style.css", "./app.js", "./config.js", "./home.js", "./menu.js", "./platter.js", "./kitchen.js",
+var CACHE = "lb-v2";
+var SHELL = ["./", "./index.html", "./menu.html", "./platter.html", "./group.html", "./kitchen.html", "./settings.html",
+  "./style.css", "./app.js", "./config.js", "./home.js", "./menu.js", "./platter.js", "./platter3d.js", "./group.js", "./kitchen.js",
   "./manifest.webmanifest", "./icon-192.png"];
 
 self.addEventListener("install", function (e) {
