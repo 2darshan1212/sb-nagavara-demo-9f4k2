@@ -107,3 +107,27 @@ CONFIG.student = {
     { name: "Monthly paper", subject: "Mathematics", score: "43 / 50", date: "5 Dec 2026" }
   ]
 };
+
+
+/* Owner dashboard figures, timetable and homework for the sample student.
+   All sample data, labelled as such on the page. */
+CONFIG.admin = {
+  feesCollected: "₹1,42,000",
+  feesPending: "₹38,000",
+  batchTotal: 24
+};
+
+CONFIG.timetable = [
+  { day: "Monday", slots: [ { time: "4:00 - 5:15", subject: "Mathematics", topic: "Current chapter, worked examples" }, { time: "5:30 - 6:45", subject: "Science", topic: "New topic, class notes" } ] },
+  { day: "Tuesday", slots: [ { time: "4:00 - 5:15", subject: "Science", topic: "Problem set in class" }, { time: "5:30 - 6:45", subject: "Mathematics", topic: "Doubt clearing" } ] },
+  { day: "Wednesday", slots: [ { time: "4:00 - 5:15", subject: "Science", topic: "Practical and diagrams" }, { time: "5:30 - 6:45", subject: "Science", topic: "Weekly paper discussion" } ] },
+  { day: "Thursday", slots: [ { time: "4:00 - 5:15", subject: "Mathematics", topic: "Chapter test" }, { time: "5:30 - 6:45", subject: "Science", topic: "New topic" } ] },
+  { day: "Friday", slots: [ { time: "4:00 - 5:15", subject: "Science", topic: "Revision and questions" }, { time: "5:30 - 6:45", subject: "Mathematics", topic: "Past paper practice" } ] },
+  { day: "Saturday", slots: [ { time: "9:00 - 11:00", subject: "All subjects", topic: "Full length paper, marked in class" } ] }
+];
+
+CONFIG.homework = [
+  { subject: "Mathematics", task: "Exercise 4.2, questions 1 to 8", due: "Tomorrow" },
+  { subject: "Science", task: "Write up the practical in the record book", due: "Thursday" },
+  { subject: "Science", task: "Revise last week's test paper", due: "Saturday" }
+];

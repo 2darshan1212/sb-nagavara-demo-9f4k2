@@ -238,3 +238,32 @@ input.bad,select.bad{border-color:#b3261e;background:#fdf1ee}
   .menu-btn{padding:9px 11px;font-size:12px}
   .hero h1{font-size:28px}
 }
+
+/* admin + student + report - warm */
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.big-stat{text-align:right}
+.big-stat span{display:block;font-size:32px;font-weight:700;line-height:1}
+.big-stat small{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+@media (max-width:820px){.stat-grid{grid-template-columns:1fr}}
+.bar{height:9px;background:#f2e7db;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar.big{height:13px}
+.bar i{display:block;height:100%;background:var(--terra);border-radius:99px}
+.bar.alt i{background:var(--sage)}
+.batch-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.batch-row:last-child{border-bottom:0}
+.batch-name strong{display:block;font-size:14.5px}
+.batch-name span{font-size:12.5px;color:var(--ink-3)}
+@media (max-width:640px){.batch-row{grid-template-columns:1fr;gap:6px}}
+.day-block{padding:10px 0;border-bottom:1px solid var(--line)}
+.day-block:last-child{border-bottom:0}
+.day-block h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--terra);margin-bottom:8px}
+.slot-row{display:flex;gap:12px;padding:4px 0}
+.slot-time{font-size:12.5px;color:var(--ink-3);min-width:92px}
+.slot-sub strong{display:block;font-size:14.5px}
+.slot-sub em{font-style:normal;font-size:13px;color:var(--ink-2)}
+.hw-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hw-row:last-child{border-bottom:0}
+.hw-row strong{display:block;font-size:14.5px}
+.due{font-size:12px;font-weight:700;color:var(--terra);white-space:nowrap}
+.report-body{font-size:15.5px;line-height:1.65;color:var(--ink-2)}
