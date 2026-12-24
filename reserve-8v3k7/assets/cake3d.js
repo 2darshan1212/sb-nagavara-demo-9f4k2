@@ -45,11 +45,11 @@ function writingTexture(text) {
     ctx.fillStyle = INK;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    var font = "italic 600 150px Georgia, 'Times New Roman', serif";
+    var font = "italic 600 180px Georgia, 'Times New Roman', serif";
     ctx.font = font;
     // shrink to fit two lines
     var lines = [msg];
-    if (ctx.measureText(msg).width > size * 0.78) {
+    if (ctx.measureText(msg).width > size * 0.86) {
       var words = msg.split(" ");
       if (words.length > 1) {
         var mid = Math.ceil(words.length / 2);
@@ -57,9 +57,9 @@ function writingTexture(text) {
       }
       var w = Math.max(ctx.measureText(lines[0]).width, ctx.measureText(lines[1] || "").width);
       var scale = Math.min(1, (size * 0.76) / w);
-      ctx.font = "italic 600 " + Math.round(150 * scale) + "px Georgia, 'Times New Roman', serif";
+      ctx.font = "italic 600 " + Math.round(180 * scale) + "px Georgia, 'Times New Roman', serif";
     }
-    var lh = 150;
+    var lh = 180;
     var top = size / 2 - ((lines.length - 1) * lh) / 2;
     for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], size / 2, top + i * lh);
   }
@@ -91,8 +91,8 @@ export function mount(host, state) {
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 60);
-  camera.position.set(0, 2.35, 4.5);
-  camera.lookAt(0, 0.75, 0);
+  camera.position.set(0, 3.05, 4.05);
+  camera.lookAt(0, 0.82, 0);
 
   // warm key light, soft fill
   var key = new THREE.DirectionalLight(0xffe6c8, 2.6);
