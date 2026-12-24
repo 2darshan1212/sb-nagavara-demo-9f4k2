@@ -516,6 +516,8 @@ function callGroq(messages) {
 
 /* ---- keep repeated contact details in sync with CONFIG ---- */
 function fillConfig() {
+  var mk = document.querySelector(".mark");
+  if (mk && CONFIG.centre.initials) mk.textContent = CONFIG.centre.initials;
   var bn = document.querySelector(".brand-name");
   if (bn) bn.textContent = CONFIG.centre.name;
   var bs = document.querySelector(".brand-sub");
