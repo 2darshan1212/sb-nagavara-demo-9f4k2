@@ -191,6 +191,7 @@ function pickCake(id) {
   renderFlavours();
   renderSizes();
   renderCakeCard();
+  sync3d();
   var box = $("#cakeStep2");
   if (box) box.classList.remove("is-dim");
 }
@@ -243,6 +244,45 @@ function renderCakeSlots() {
     return '<button class="slot" type="button" data-slot="' + esc(t) + '" aria-pressed="' + (cake.slot === t) + '">' + esc(t) + "</button>";
   }).join("");
 }
+/* The 3D cake: loaded only when its stage scrolls into view, updated on every
+   choice. If the import or WebGL fails, the drawn cake above stays and the
+   stage hides itself without a message. */
+var cake3dLoaded = false;
+function cakeState() {
+  return { id: cake.id, flavour: cake.flavour, size: cake.size, message: cake.message };
+}
+function sync3d() {
+  if (window.__cake3d) { try { window.__cake3d.update(cakeState()); } catch (e) {} }
+}
+function ensure3d() {
+  if (cake3dLoaded) return;
+  var stage = $("#cake3d");
+  if (!stage) return;
+  cake3dLoaded = true;
+  try {
+    import(base() + "assets/cake3d.js").then(function (m) {
+      var inst = m.mount(stage, cakeState());
+      if (inst) {
+        window.__cake3d = inst;
+        var step = $("#cakeStep2");
+        if (step) step.classList.add("has3d");
+        stage.setAttribute("data-ready", "1");
+      } else {
+        stage.style.display = "none";
+      }
+    }).catch(function () { stage.style.display = "none"; });
+  } catch (e) { stage.style.display = "none"; }
+}
+function watch3d() {
+  var stage = $("#cake3d");
+  if (!stage) return;
+  if (!("IntersectionObserver" in window)) { ensure3d(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); ensure3d(); } });
+  }, { rootMargin: "140px" });
+  io.observe(stage);
+}
+
 function wireCake() {
   var grid = $("#cakeGrid");
   if (!grid) return;
@@ -267,6 +307,7 @@ function wireCake() {
       var count = $("#msgCount");
       if (count) count.textContent = cake.message.length + " / " + CONFIG.messageMax;
       renderCakeCard();
+      sync3d();
     });
   }
   var flavourHost = $("#cakeFlavours");
@@ -274,14 +315,14 @@ function wireCake() {
     var b = e.target.closest("[data-flavour]");
     if (!b) return;
     cake.flavour = b.getAttribute("data-flavour");
-    renderFlavours(); renderCakeCard();
+    renderFlavours(); renderCakeCard(); sync3d();
   });
   var sizeHost = $("#cakeSizes");
   if (sizeHost) sizeHost.addEventListener("click", function (e) {
     var b = e.target.closest("[data-size]");
     if (!b) return;
     cake.size = Number(b.getAttribute("data-size"));
-    renderSizes(); renderCakeCard();
+    renderSizes(); renderCakeCard(); sync3d();
   });
   var slotHost = $("#cakeSlots");
   if (slotHost) slotHost.addEventListener("click", function (e) {
@@ -299,6 +340,7 @@ function wireCake() {
   var call = $("#cakeCall");
   if (call) call.addEventListener("click", function () { submitCake(true); });
   renderCakeCard();
+  watch3d();
 }
 function cakeError() {
   if (!cake.id) return "Pick a cake first.";
