@@ -1026,6 +1026,7 @@ function renderGuests() {
     };
   }
   renderSplit();
+  if (typeof syncTablePlate === "function") syncTablePlate();
 }
 function splitBy() {
   var g = getGuests(), out = [];
@@ -1084,6 +1085,7 @@ function wireTableOrder() {
   var banner = document.getElementById("tableNo");
   if (banner) banner.textContent = "Table " + tableNo();
   renderGuests();
+  buildTablePlateSection();
   var call = document.getElementById("callWaiter"), bill = document.getElementById("callBill");
   if (call) call.onclick = function () { serviceRequest("assist"); };
   if (bill) bill.onclick = function () { serviceRequest("bill"); };
@@ -1337,7 +1339,7 @@ function renderDishSheet() {
 }
 
 /* ---- the 3D plate and dish views, loaded only when needed ---- */
-var wg3d = { loading: false, failed: false, thali: null, dish: null, watched: false };
+var wg3d = { loading: false, failed: false, thali: null, dish: null, table: null, watched: false };
 function load3D(cb) {
   if (window.WG3D) { cb(); return; }
   if (wg3d.failed) return;
@@ -1353,6 +1355,7 @@ function load3D(cb) {
 function drop3D() {
   if (wg3d.thali) { try { wg3d.thali.dispose(); } catch (e) {} wg3d.thali = null; }
   if (wg3d.dish) { try { wg3d.dish.dispose(); } catch (e) {} wg3d.dish = null; }
+  if (wg3d.table) { try { wg3d.table.dispose(); } catch (e) {} wg3d.table = null; }
   wg3d.failed = true;
   document.body.classList.remove("has3d");
   document.body.classList.remove("pre3d");
@@ -1390,6 +1393,91 @@ function watchPlate() {
      plate comes back. */
   document.body.classList.add("pre3d");
   mountThali3D();
+}
+/* ---- the shared plate on a table page: same scene, same rules ---- */
+function tablePlateKinds() {
+  var lines = cartLines(), customs = getCustom();
+  var want = { dal: null, sabzi: null, bread: null, rice: null, sweet: null };
+  var queue = [], dishes = 0, i, n;
+  for (i = 0; i < customs.length; i++) {
+    if (customs[i].kind === "thali") { queue.push("thali"); dishes++; }
+  }
+  for (i = 0; i < lines.length; i++) {
+    dishes++;
+    for (n = 0; n < lines[i].qty; n++) queue.push(lines[i].dish.cat);
+  }
+  function put(slot, kind) { if (!want[slot]) want[slot] = kind; }
+  for (i = 0; i < queue.length; i++) {
+    var c = queue[i];
+    if (c === "thali") { put("dal", "dal"); put("sabzi", "sabzi"); put("bread", "bread"); put("rice", "rice"); put("sweet", "sweet"); }
+    else if (c === "curries") { if (!want.sabzi) put("sabzi", "curry"); else put("dal", "dal"); }
+    else if (c === "rice") put("rice", "rice");
+    else if (c === "breads") put("bread", "bread");
+    else if (c === "sweets") put("sweet", "sweet");
+    else if (c === "small") { if (!want.sabzi) put("sabzi", "kebab"); else put("dal", "kebab"); }
+  }
+  return { slots: want, dishes: dishes };
+}
+function syncTablePlate() {
+  if (!wg3d.table) return;
+  var k = tablePlateKinds(), s = k.slots;
+  wg3d.table.setSlot("dal", s.dal);
+  wg3d.table.setSlot("sabzi", s.sabzi);
+  wg3d.table.setSlot("bread", s.bread);
+  wg3d.table.setSlot("rice", s.rice);
+  wg3d.table.setSlot("sweet", s.sweet);
+  var cap = document.getElementById("plateCap");
+  if (cap) {
+    var guests = getGuests().length;
+    var shown = 0;
+    for (var key in s) if (s[key]) shown++;
+    cap.textContent = k.dishes
+      ? (k.dishes + (k.dishes === 1 ? " dish" : " dishes") + " chosen by " + guests + (guests === 1 ? " guest" : " guests") + (shown < 5 ? " \u00b7 the plate fills as more goes on" : " \u00b7 the plate is full"))
+      : "Nothing on the table yet. Add a dish and it appears on the plate.";
+  }
+}
+function hideTablePlate() {
+  wg3d.failed = true;
+  document.body.classList.remove("pre3d");
+  document.body.classList.remove("has3d");
+  var sec = document.getElementById("plateSection");
+  if (sec) sec.style.display = "none";
+}
+function mountTablePlate() {
+  var host = document.getElementById("plate3d");
+  if (!host || wg3d.table) return;
+  document.body.classList.add("pre3d");
+  var tries = 0;
+  function attempt() {
+    tries++;
+    if (!window.WG3D) {
+      if (tries > 1 || wg3d.failed) { hideTablePlate(); return; }
+      window.addEventListener("wg3d-ready", attempt, { once: true });
+      return;
+    }
+    if (!window.WG3D.supported) { hideTablePlate(); return; }
+    var inst = window.WG3D.thali(host, { onSlow: function () { if (wg3d.table) { try { wg3d.table.dispose(); } catch (e) {} wg3d.table = null; } hideTablePlate(); } });
+    if (!inst) { hideTablePlate(); return; }
+    wg3d.table = inst;
+    document.body.classList.add("has3d");
+    syncTablePlate();
+  }
+  load3D(attempt);
+}
+function buildTablePlateSection() {
+  if (!tableMode() || !document.getElementById("cartPage") || document.getElementById("plateSection")) return;
+  var cartSection = document.getElementById("cartPage").closest("section");
+  if (!cartSection || !cartSection.parentNode) return;
+  var sec = document.createElement("section");
+  sec.className = "section-sm";
+  sec.id = "plateSection";
+  sec.innerHTML = '<div class="wrap"><p class="eyebrow">On this table</p>'
+    + '<h2 style="margin-bottom:6px">The shared thali, filling up</h2>'
+    + '<p class="muted" id="plateCap">Nothing on the table yet. Add a dish and it appears on the plate.</p>'
+    + '<div class="plate3d" id="plate3d"></div>'
+    + '<p class="tiny plate-hint">Drag to turn the plate. Pinch or scroll to zoom.</p></div>';
+  cartSection.parentNode.insertBefore(sec, cartSection);
+  mountTablePlate();
 }
 var ART3D = { bowl: "curry", pot: "pot", skewer: "kebab", kebab: "kebab", bread: "bread", sweet: "sweet", glass: "glass", cup: "glass", pasta: "curry", pizza: "curry", plate: "curry" };
 function mountDish3D(kind) {
