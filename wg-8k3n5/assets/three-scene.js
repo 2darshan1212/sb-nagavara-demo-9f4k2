@@ -358,6 +358,8 @@ function scene3D(host, opts) {
   }
 
   let frames = 0, fps = 0, lastFps = performance.now(), raf = 0, running = false;
+  const startedAt = performance.now();
+  let slowHits = 0;
   function render() { renderer.render(scene, camera); }
   function loop() {
     if (running) return;
@@ -376,7 +378,15 @@ function scene3D(host, opts) {
       if (now - lastFps > 1000) {
         fps = Math.round((frames * 1000) / (now - lastFps));
         frames = 0; lastFps = now;
-        if (fps > 0 && fps < 10 && !touched) { if (opts.onSlow) opts.onSlow(fps); }
+        /* Give the scene a few seconds to settle before judging it: the first
+           second after mount is busy with layout, fonts and images, and one
+           bad sample there used to switch the 3D off for good. */
+        if (fps > 0 && fps < 8 && !touched && now - startedAt > 3000) {
+          slowHits++;
+          if (slowHits >= 2 && opts.onSlow) opts.onSlow(fps);
+        } else if (fps >= 8) {
+          slowHits = 0;
+        }
       }
       if (auto && spinner) { spinner.rotation.y += dt * 0.00035; }
       renderer.render(scene, camera);
