@@ -1398,12 +1398,23 @@ function mountDish3D(kind) {
   if (wg3d.dish) { try { wg3d.dish.dispose(); } catch (e) {} wg3d.dish = null; }
   host.innerHTML = "";
   host.className = "dish3d";
-  load3D(function () {
-    if (!window.WG3D || !window.WG3D.supported) { host.className = "dish3d off"; return; }
+  /* The sheet can open before the module has finished evaluating. In that case
+     wait for the ready signal and try once more, so a guest who taps a dish
+     straight after the page loads still gets the 3D instead of the flat icon. */
+  var tries = 0;
+  function attempt() {
+    tries++;
+    if (!window.WG3D) {
+      if (tries > 1 || wg3d.failed) { host.className = "dish3d off"; return; }
+      window.addEventListener("wg3d-ready", attempt, { once: true });
+      return;
+    }
+    if (!window.WG3D.supported) { host.className = "dish3d off"; return; }
     var inst = window.WG3D.dish(host, kind, { onSlow: function () { host.className = "dish3d off"; } });
     if (!inst) { host.className = "dish3d off"; return; }
     wg3d.dish = inst;
-  });
+  }
+  load3D(attempt);
 }
 document.addEventListener("DOMContentLoaded", function () {
   if (document.getElementById("plate3d")) { watchPlate(); }
