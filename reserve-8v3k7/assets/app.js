@@ -1,3 +1,4 @@
+@@FILE app.js
 /* 11:11 Reserve demo. One script for every page; each page calls only what it
    has markup for. No API key is needed for anything here. */
 
@@ -497,11 +498,14 @@ function submitTable() {
     return;
   }
   table.code = makeCode();
+  var picked = window.__tablePicked || null;
+  var seatLine = picked ? "Table: Table " + picked.id + ", " + picked.zone : "Table: the cafe will seat us";
   var text = [
     "Hello 11:11 Reserve, a table please.",
     "Day: " + prettyISO(table.day),
     "Time: " + table.slot,
     "Party: " + table.party,
+    seatLine,
     "Name: " + table.name,
     "Phone: " + table.phone,
     "Reference: " + table.code,
@@ -509,7 +513,7 @@ function submitTable() {
   ].join("\n");
   addReq({
     type: "table", name: table.name, phone: table.phone,
-    summary: table.party + (table.party === 1 ? " guest" : " guests"),
+    summary: table.party + (table.party === 1 ? " guest" : " guests") + (picked ? " \u00b7 Table " + picked.id : ""),
     message: "", when: prettyISO(table.day) + ", " + table.slot, code: table.code
   });
   window.open(waUrl(text), "_blank");
@@ -519,7 +523,9 @@ function submitTable() {
     done.style.display = "block";
     $("#tableCode").textContent = table.code;
     $("#tableDoneText").textContent = table.name + ", " + table.party + (table.party === 1 ? " guest" : " guests") +
-      ", " + prettyISO(table.day) + " at " + table.slot + ". The message to the cafe carries the same code.";
+      ", " + prettyISO(table.day) + " at " + table.slot + ". " +
+      (picked ? "Your table: Table " + picked.id + ", " + picked.zone + ". " : "") +
+      "The message to the cafe carries the same code.";
     done.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   // mark the slot taken for this phone
