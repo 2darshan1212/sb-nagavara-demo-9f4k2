@@ -1,4 +1,3 @@
-@@FILE app.js
 /* 11:11 Reserve demo. One script for every page; each page calls only what it
    has markup for. No API key is needed for anything here. */
 
