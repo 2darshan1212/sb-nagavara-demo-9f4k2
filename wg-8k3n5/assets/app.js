@@ -1347,7 +1347,7 @@ function load3D(cb) {
   wg3d.loading = true;
   var s = document.createElement("script");
   s.type = "module";
-  s.src = base() + "assets/three-scene.js?v=4";
+  s.src = base() + "assets/three-scene.js?v=5";
   s.onload = function () { cb(); };
   s.onerror = function () { wg3d.failed = true; document.body.classList.remove("pre3d"); };
   document.head.appendChild(s);
@@ -1468,6 +1468,9 @@ function mountTablePlate() {
   var tries = 0;
   function attempt() {
     tries++;
+    /* one canvas per host: a second mount would stack a fresh empty plate on
+       top of the one that already has dishes on it */
+    host.innerHTML = "";
     if (!window.WG3D) {
       if (tries > 1 || wg3d.failed) { hideTablePlate(); return; }
       window.addEventListener("wg3d-ready", attempt, { once: true });
