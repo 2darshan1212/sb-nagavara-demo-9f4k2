@@ -1339,7 +1339,7 @@ function renderDishSheet() {
 }
 
 /* ---- the 3D plate and dish views, loaded only when needed ---- */
-var wg3d = { loading: false, failed: false, thali: null, dish: null, table: null, watched: false };
+var wg3d = { loading: false, failed: false, thali: null, dish: null, table: null, pending: false, watched: false };
 function load3D(cb) {
   if (window.WG3D) { cb(); return; }
   if (wg3d.failed) return;
@@ -1445,8 +1445,26 @@ function hideTablePlate() {
 }
 function mountTablePlate() {
   var host = document.getElementById("plate3d");
-  if (!host || wg3d.table) return;
+  if (!host || wg3d.table || wg3d.pending) return;
+  wg3d.pending = true;
   document.body.classList.add("pre3d");
+  /* Build the scene once the plate is actually on screen: a scene built while
+     the section was still below the fold could come up with an empty plate. */
+  var started = false;
+  function begin() {
+    if (started) return;
+    started = true; wg3d.pending = false;
+    attempt();
+    /* the cart may already hold dishes, so fill the plate right after it exists */
+    setTimeout(function () { syncTablePlate(); if (wg3d.table && wg3d.table.filled === 0) syncTablePlate(); }, 350);
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); begin(); } }, { threshold: 0.12 });
+    io.observe(host);
+    setTimeout(function () { if (!started) { io.disconnect(); begin(); } }, 2500);
+  } else {
+    begin();
+  }
   var tries = 0;
   function attempt() {
     tries++;
