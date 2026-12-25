@@ -398,6 +398,7 @@ function scene3D(host, opts) {
 
   return {
     setSlot,
+    get filled() { return Object.keys(slots).length; },
     dispose() {
       if (raf) cancelAnimationFrame(raf);
       running = false; visible = false;
